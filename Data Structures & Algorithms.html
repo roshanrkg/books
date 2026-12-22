@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Day 5 · Data Structures &amp; Algorithms (Java) · Offline Study Book</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/github.min.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+:root{--paper:#FFFDF7;--paper-edge:#EFE8D6;--ink:#1d2a22;--muted:#5E7464;--g:#1FAF5B;--g7:#136E39;--g1:#D5F5E1;--y:#FFC233;--y1:#FFF4CC;--b1:#E3F2FD;--r:#E5484D;--r1:#FDECEC;--desk:#E9EFE9}
+html,body{height:100%}
+.bk-body{margin:0;background:var(--desk);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.bk-top{position:relative;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #dfe8e1;z-index:5}
+.bk-back{font-weight:600;color:var(--g7);text-decoration:none;white-space:nowrap}
+.bk-top-title{flex:1;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-top-tools{display:flex;gap:8px}
+.bk-tool{font:600 13px Inter,sans-serif;color:var(--ink);background:#F4FAF6;border:1px solid #D5F5E1;border-radius:999px;padding:7px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bk-progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}.bk-progress i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.bk-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;min-height:0;position:relative}
+.bk-stage{overflow:hidden}.bk-book{margin:0 auto}.bk-book:not(.ready){position:absolute;left:0;top:0;width:100%;visibility:hidden}.bk-book:not(.ready) .bk-page{height:600px}
+.bk-page{background:var(--paper);box-shadow:inset 0 0 0 1px var(--paper-edge);overflow:hidden;display:flex;flex-direction:column}
+.bk-page.--left{background:linear-gradient(to left,#efe7d3 0,var(--paper) 18px)}
+.bk-page.--right{background:linear-gradient(to right,#efe7d3 0,var(--paper) 18px)}
+.bk-inner{position:absolute;top:0;left:0;right:0;bottom:34px;overflow-y:auto;padding:28px 30px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.bk-foot{position:absolute;left:0;right:0;bottom:0;height:34px;box-sizing:border-box;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:6px 30px 10px;border-top:1px solid #eee6d2;letter-spacing:.02em}
+.bk-nav{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dfe8e1}
+.bk-btn{font:700 15px Inter,sans-serif;padding:12px 18px;border-radius:14px;border:2px solid #A8EBC4;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.bk-btn-main{background:var(--g);border-color:var(--g);color:#fff}
+.bk-btn:disabled{opacity:.4;cursor:default}
+.bk-pno{font:600 13px Inter;color:var(--muted);min-width:64px;text-align:center}
+/* typography */
+.bk-prose{font-size:16.5px;line-height:1.7}
+.bk-prose h2{font-family:Fraunces,Georgia,serif;font-size:27px;line-height:1.2;color:var(--g7);margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--y);display:inline-block}
+.bk-prose h2+p>em:only-child,.bk-prose h2+p em:first-child{color:var(--muted)}
+.bk-prose h3{font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--ink);margin:22px 0 6px}
+.bk-prose h4{font-size:16px;margin:16px 0 4px}
+.bk-prose p{margin:10px 0}
+.bk-prose ul,.bk-prose ol{padding-left:22px;margin:10px 0}.bk-prose li{margin:4px 0}
+.bk-prose ul li::marker{color:var(--g)}
+.bk-prose strong{color:#0b2015}
+.bk-prose table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.bk-prose th{background:var(--g7);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+.bk-prose td{padding:7px 10px;border-bottom:1px solid #e7e0cc;vertical-align:top}
+.bk-prose tr:nth-child(even) td{background:#f8f4e8}
+.bk-prose code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#f1ede1;padding:1px 5px;border-radius:5px}
+.bk-prose pre{background:#f7f5ee;border:1px solid #e7e0cc;border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.55;position:relative}
+.bk-prose pre code{background:none;padding:0}
+.bk-prose pre code.language-text{color:#136E39}
+.bk-prose blockquote{border-left:4px solid var(--g);margin:12px 0;padding:4px 14px;color:var(--muted);font-style:italic}
+.bk-prose hr{border:0;border-top:1px dashed #d8cfb6;margin:18px 0}
+.bk-run{position:absolute;top:6px;right:6px;font:700 12px Inter;background:var(--g);color:#fff;border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
+.bk-runout{margin:-6px 0 12px;background:#0f1f16;color:#cfeedd;border-radius:0 0 12px 12px;padding:10px 14px;font:13px 'JetBrains Mono',monospace;white-space:pre-wrap}
+.bk-fig{margin:16px 0;text-align:center;background:#fff;border:1px solid #eee6d2;border-radius:14px;padding:12px}
+.bk-fig svg{max-width:100%;height:auto}
+.bk-chart{position:relative;height:280px;width:100%}
+.bk-fig .mermaid{background:none;border:0;padding:0}
+.bk-fig{cursor:zoom-in}.bk-zoom{position:fixed;inset:0;z-index:40;background:rgba(10,26,18,.85);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}.bk-zoom>div{background:#fff;border-radius:14px;padding:14px;width:min(1100px,100%);max-height:100%;overflow:auto}.bk-zoom svg{width:100%;height:auto;min-width:640px}.bk-zoom .x{position:fixed;top:12px;right:12px;font:700 15px Inter;background:#fff;border:0;border-radius:999px;padding:8px 14px}
+/* boxes */
+.bk-box{border-radius:14px;padding:12px 16px 6px;margin:16px 0;border:1.5px solid;font-size:15.5px}
+.bk-box-h{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;display:flex;gap:6px;align-items:center}
+.bk-box p:first-of-type{margin-top:4px}
+.bk-fact{background:var(--g1);border-color:#73DC9F}.bk-fact .bk-box-h{color:var(--g7)}
+.bk-tip{background:var(--y1);border-color:#FFD86B}.bk-tip .bk-box-h{color:#8a6100}
+.bk-trap{background:var(--r1);border-color:#f3a6a8}.bk-trap .bk-box-h{color:#b4282d}
+.bk-remember{background:var(--b1);border-color:#9fd0f7}.bk-remember .bk-box-h{color:#155e93}
+.bk-seen{background:#F3EEFF;border-color:#c9b7f5}.bk-seen .bk-box-h{color:#5b3ab0}
+.bk-steps{border:1.5px dashed #73DC9F;border-radius:14px;padding:12px 16px;margin:16px 0;background:#fff}
+.bk-steps-h{font-weight:700;color:var(--g7);margin-bottom:4px}
+.bk-steps ol{margin:6px 0}.bk-steps li.hid{display:none}.bk-steps li p{margin:4px 0}
+.bk-reveal{font:700 13px Inter;background:var(--g1);color:var(--g7);border:0;border-radius:10px;padding:8px 12px;cursor:pointer;margin-top:4px}
+.bk-reveal-row{display:flex;flex-wrap:wrap;gap:8px}.bk-reveal-all{font:700 13px Inter;background:#fff;color:var(--g7);border:1.5px solid #A8EBC4;border-radius:10px;padding:8px 12px;cursor:pointer;margin-top:4px}
+.bk-try{border-radius:14px;padding:12px 16px;margin:18px 0;background:#fff;border:2px solid var(--y);box-shadow:0 6px 16px -10px rgba(229,162,10,.6)}
+.bk-try-h{font-weight:800;color:#8a6100;font-size:14px}
+.bk-opts{display:grid;gap:8px;margin-top:8px}
+.bk-opt{text-align:left;font:500 15px Inter;padding:10px 12px;border-radius:10px;border:1.5px solid #e7e0cc;background:#fffdf7;cursor:pointer}
+.bk-opt.ok{background:var(--g1);border-color:var(--g);font-weight:700}.bk-opt.bad{background:var(--r1);border-color:var(--r);text-decoration:line-through}
+.bk-exp{margin-top:8px;font-size:14.5px;color:#2E4536;background:#F4FAF6;border-radius:10px;padding:6px 12px}
+/* opener / end */
+.bk-opener .bk-inner,.bk-end .bk-inner{bottom:0;background:radial-gradient(circle at 85% 10%,#FFF4CC 0,transparent 40%),radial-gradient(circle at 0 100%,#D5F5E1 0,transparent 45%);display:flex;flex-direction:column}
+.bk-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g7)}
+.bk-daynum{font-family:Fraunces,Georgia,serif;font-size:20px;color:#8a6100;margin-top:18px}
+.bk-opener h1,.bk-end h2{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.15;margin:6px 0 10px;color:#0b2015}
+.bk-meta{color:var(--muted);font-weight:600}
+.bk-goals{background:#fff;border:1px solid #e7e0cc;border-radius:14px;padding:12px 16px;margin:18px 0}
+.bk-goals-h{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--g7)}
+.bk-goals ul{list-style:none;padding:0;margin:8px 0 0}.bk-goals li{margin:5px 0}
+.bk-toc-box{margin-top:14px;border:1px solid #d7e9dd;border-radius:14px;padding:12px 14px;background:#fff}
+.bk-mini-toc{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:18px}
+.bk-mini-toc li{break-inside:avoid}
+.bk-mini-toc a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.bk-mini-toc a:hover{background:#eef8f1;color:var(--g7)}
+.bk-mini-toc .n{flex:none;width:22px;height:22px;border-radius:50%;background:#e3f4e9;color:var(--g7);font-size:12px;font-weight:800;display:grid;place-items:center}
+.bk-mini-toc .t{flex:1;min-width:0;text-decoration:underline;text-decoration-color:#bfe3cb;text-underline-offset:3px}
+.bk-mini-toc .pg{flex:none;font-size:12px;color:var(--muted);font-weight:600}
+.bk-toc-more{margin-top:6px;background:none;border:0;padding:6px 8px;color:var(--g7);font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:underline}
+.bk-mini-toc .locked a{color:var(--muted)}.bk-mini-toc .locked .t{text-decoration:none}
+.bk-for{margin-top:auto;padding-top:16px;font-size:12px;color:var(--muted)}
+.bk-end-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+/* drawer */
+.bk-drawer{position:fixed;inset:0;background:rgba(10,26,18,.45);z-index:20;display:flex;justify-content:flex-start}
+.bk-drawer[hidden]{display:none}
+.bk-drawer-card{background:#fff;width:min(380px,88vw);height:100%;overflow-y:auto;padding:16px 18px}
+.bk-drawer-h{display:flex;justify-content:space-between;align-items:center;font-size:17px;margin-bottom:8px}
+.bk-x{border:0;background:#F4FAF6;border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.bk-drawer ol{padding-left:22px}.bk-drawer li{margin:2px 0}
+.bk-drawer li a{display:block;padding:8px 6px;border-radius:8px;color:var(--ink);text-decoration:none}
+.bk-drawer li a:hover,.bk-drawer li.cur a{background:var(--g1)}
+.bk-drawer li.seen a::after{content:" ✓";color:var(--g)}
+.bk-drawer-days{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;border-top:1px solid #eee;padding-top:12px}
+.bk-drawer-days a{font:600 13px Inter;padding:6px 10px;border-radius:999px;border:1px solid #A8EBC4;color:var(--ink);text-decoration:none}.bk-drawer-days a.on{background:var(--g);color:#fff;border-color:var(--g)}
+/* hint */
+.bk-hint{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:rgba(10,26,18,.35)}
+.bk-hint[hidden]{display:none}
+.bk-hint-card{background:#fff;border-radius:20px;padding:22px 24px;max-width:320px;text-align:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.4)}
+.bk-hint-card .small{font-size:13px;color:var(--muted)}
+.bk-hand{font-size:44px;animation:swipe 1.6s ease-in-out infinite}
+@keyframes swipe{0%{transform:translateX(40px)}60%{transform:translateX(-40px);opacity:1}100%{transform:translateX(-40px);opacity:0}}
+.bk-nudge{animation:nudge 1.2s ease-in-out 3}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+/* highlights */
+mark.hl{border-radius:3px;padding:0 1px;cursor:pointer;color:inherit}
+mark.hl-yellow{background:#FFE58A}mark.hl-green{background:#B9F0CF}mark.hl-pink{background:#FFC9DD}
+mark.hl[data-note]::after{content:"✎";font-size:11px;vertical-align:super;color:#8a6100}
+.bk-hlbar{position:fixed;z-index:30;display:flex;gap:6px;background:#11261B;padding:6px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.bk-hlbar[hidden],.bk-hlpop[hidden]{display:none}
+.sw{width:30px;height:30px;border-radius:999px;border:2px solid #fff;cursor:pointer}.sw-yellow{background:#FFE58A}.sw-green{background:#B9F0CF}.sw-pink{background:#FFC9DD}
+.bk-hlnote{font:700 13px Inter;background:#fff;border:0;border-radius:8px;padding:0 10px;cursor:pointer}
+.bk-hlpop{position:fixed;z-index:30;background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px 12px;max-width:280px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);font-size:14px}
+.bk-hlpop .del{margin-top:8px;font:600 13px Inter;border:0;background:var(--r1);color:#b4282d;border-radius:8px;padding:6px 10px;cursor:pointer}
+@media (max-width:640px){.hide-sm{display:none}.bk-inner{padding:20px 18px 10px}.bk-foot{padding:6px 18px 8px}.bk-prose{font-size:16px}.bk-prose h2{font-size:23px}.bk-opener h1,.bk-end h2{font-size:28px}.bk-stage{padding:6px}.bk-mini-toc{columns:1}}
+@media (max-width:420px){.hide-xs{display:none}.bk-btn{padding:12px 14px}}
+</style>
+</head>
+<body class="bk-body">
+
+<header class="bk-top">
+    <a href="#" data-go="0" class="bk-back" title="Back to chapter opener">← <span class="hide-sm">Opener</span></a>
+    <div class="bk-top-title"><b>Day 5</b> <span class="hide-sm">· Data Structures &amp; Algorithms (Java)</span></div>
+    <nav class="bk-mods" aria-label="All study books"><a href="quant_apti.html">Quant Aptitude</a><a href="CS%20Fundamentals%20I.html">CS Fundamentals I</a><a href="Cs%20Fundamentals%20II.html">CS Fundamentals II</a><a href="Data%20Structures%20%26%20Algorithms.html" class="on">DSA</a><a href="Code%20Output%20%26%20Coding%20Problems.html">Code Output</a></nav>
+    <div class="bk-top-tools">
+        <button type="button" class="bk-tool" id="soundBtn" title="Page-turn sound on/off">🔊</button>
+        <button type="button" class="bk-tool" id="modeBtn" title="One page or two pages side by side">📖 <span id="modeLbl">1 page</span></button>
+    </div>
+    <div class="bk-progress"><i id="bar"></i></div>
+</header>
+
+<main class="bk-stage">
+    <div id="hint" class="bk-hint" hidden>
+        <div class="bk-hint-card">
+            <div class="bk-hand">👆</div>
+            <p><b>Swipe left</b> or tap <b>Next ▶</b> to turn the page.</p>
+            <p class="small">Select any text to highlight it or add a note. Tap a diagram to enlarge it.</p>
+            <button type="button" id="hintOk" class="bk-btn bk-btn-main">Got it</button>
+        </div>
+    </div>
+    <div id="book" class="bk-book">
+        <section class="bk-page bk-opener" data-density="hard" data-title="Chapter opener">
+            <div class="bk-inner">
+                <div class="bk-kicker">Software Developer · Offline Study Book</div>
+                <div class="bk-daynum">Day 5 · Java Edition</div>
+                <h1>Data Structures &amp; Algorithms</h1>
+                <div class="bk-meta">⏱ About 90 minutes · 58 study pages (60 total)</div>
+                <div class="bk-goals"><div class="bk-goals-h">By the end of today you will be able to</div>
+                    <ul>
+                        <li>✔ Estimate time and space complexity with Big-O</li>
+                        <li>✔ Pick the right data structure: array, hash map, stack, queue, linked list, tree, heap, graph</li>
+                        <li>✔ Trace searching, sorting, BFS and DFS by hand on small inputs</li>
+                        <li>✔ Recognise two-pointer, sliding window, greedy and DP patterns in test questions</li>
+                    </ul>
+                </div>
+                <div class="bk-toc-box">
+                    <div class="bk-goals-h">In this chapter</div>
+                    <ol class="bk-mini-toc">
+<li><a href="#" data-go="1"><span class="n">1</span><span class="t">Why DSA decides coding &amp; technical tests</span><span class="pg">p. 2 →</span></a></li>
+<li><a href="#" data-go="2"><span class="n">2</span><span class="t">Big-O, Big-Omega and Big-Theta</span><span class="pg">p. 3 →</span></a></li>
+<li><a href="#" data-go="3"><span class="n">3</span><span class="t">Time complexity of loops &amp; growth rates</span><span class="pg">p. 4 →</span></a></li>
+<li><a href="#" data-go="4"><span class="n">4</span><span class="t">Recursion &amp; recurrence relations</span><span class="pg">p. 5 →</span></a></li>
+<li><a href="#" data-go="5"><span class="n">5</span><span class="t">Space complexity &amp; call-stack memory</span><span class="pg">p. 6 →</span></a></li>
+<li><a href="#" data-go="6"><span class="n">6</span><span class="t">Amortized analysis &amp; constraint clues</span><span class="pg">p. 7 →</span></a></li>
+<li><a href="#" data-go="7"><span class="n">7</span><span class="t">Arrays, prefix sums &amp; 2D matrices</span><span class="pg">p. 8 →</span></a></li>
+<li><a href="#" data-go="8"><span class="n">8</span><span class="t">Strings &amp; StringBuilder in Java</span><span class="pg">p. 9 →</span></a></li>
+<li><a href="#" data-go="9"><span class="n">9</span><span class="t">Hash Maps &amp; Hash Sets</span><span class="pg">p. 10 →</span></a></li>
+<li><a href="#" data-go="10"><span class="n">10</span><span class="t">Linked Lists: singly, doubly &amp; sentinel nodes</span><span class="pg">p. 11 →</span></a></li>
+                    </ol>
+                    <button type="button" class="bk-toc-more" onclick="document.getElementById('tocBtn').click()">+ 48 more topics · see all contents →</button>
+                </div>
+                <div class="bk-opener-mods"><span>Jump to book:</span><a href="quant_apti.html">Quantitative Aptitude</a><a href="CS%20Fundamentals%20I.html">CS Fundamentals I</a><a href="Cs%20Fundamentals%20II.html">CS Fundamentals II</a><a href="Data%20Structures%20%26%20Algorithms.html" class="on">Data Structures &amp; Algorithms</a><a href="Code%20Output%20%26%20Coding%20Problems.html">Code Output &amp; Coding Problems</a></div>
+                <div class="bk-for">100% Offline Study Edition · Java</div>
+            </div>
+        </section>
+
+        <section class="bk-page" data-page="0" data-title="Why DSA decides coding &amp; technical tests">
+            <div class="bk-inner bk-prose" data-p="0"><h2>Why DSA decides coding &amp; technical tests</h2>
+<p><em>Every fresher developer screening test checks two things: can you pick the right data structure, and will your solution run fast enough on large inputs?</em></p>
+<p>When an input size jumps from <code>n = 100</code> to <code>n = 100,000</code>, a brute-force nested loop can go from 1 millisecond to timing out. Understanding <strong>Data Structures &amp; Algorithms (DSA)</strong> lets you predict performance before writing a single line of code.</p>
+<h3>What Day 5 covers</h3>
+<table>
+<thead><tr><th>Section</th><th>Core Focus</th><th>Typical Test Questions</th></tr></thead>
+<tbody>
+<tr><td>Complexity</td><td>Big-O time &amp; space, loops, recursion</td><td>"What is the time complexity of this code?"</td></tr>
+<tr><td>Data Structures</td><td>Arrays, HashMaps, Stacks, Queues, Trees, Heaps, Graphs</td><td>"Which structure gives O(1) lookup / min access?"</td></tr>
+<tr><td>Algorithms</td><td>Binary search, sorting, BFS, DFS, shortest paths</td><td>"Trace the 3rd pass / visit order by hand"</td></tr>
+<tr><td>Patterns</td><td>Two pointers, sliding window, backtracking, greedy, DP</td><td>"Recognise the optimal approach for this problem"</td></tr>
+</tbody>
+</table>
+<aside class="bk-box bk-fact"><div class="bk-box-h"><span>📌</span> How to study this chapter</div><p>Every algorithm here includes <strong>Java code</strong> you can copy, <strong>step-by-step hand traces</strong> (cover the steps and predict the next value before revealing), and <strong>Try it now</strong> MCQs.</p></aside>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>If <code>n = 100,000</code>, an <code>O(n²)</code> solution performs roughly how many operations?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">10⁵ operations</button><button type="button" class="bk-opt" data-ok="1">10¹⁰ operations (likely TLE)</button><button type="button" class="bk-opt" data-ok="0">1.6 × 10⁶ operations</button></div>
+<div class="bk-exp" hidden><p>(10⁵)² = 10¹⁰ operations. Since modern judges execute ~10⁸ simple operations per second, O(n²) will Time Limit Exceed (TLE).</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>2 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="1" data-title="Big-O, Big-Omega and Big-Theta">
+            <div class="bk-inner bk-prose" data-p="1"><h2>Big-O, Big-Omega and Big-Theta</h2>
+<p><em>Stopwatch timings vary across laptops; asymptotic notation measures how work scales as input size <code>n</code> grows.</em></p>
+<table>
+<thead><tr><th>Notation</th><th>Bound Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>O(f(n))</strong> Big-O</td><td>Upper bound</td><td>Worst-case growth: never slower than <code>c · f(n)</code></td></tr>
+<tr><td><strong>Ω(f(n))</strong> Big-Omega</td><td>Lower bound</td><td>Best-case / minimum work needed</td></tr>
+<tr><td><strong>Θ(f(n))</strong> Big-Theta</td><td>Tight bound</td><td>Grows at the exact same rate above and below</td></tr>
+</tbody>
+</table>
+<h3>Two simplification rules for Big-O</h3>
+<ol>
+<li><strong>Drop constant factors:</strong> <code>3n² + 5n</code> → ignore the <code>3</code>.</li>
+<li><strong>Drop lower-order terms:</strong> <code>n² + 100n + 50</code> → keep only the dominant term <code>O(n²)</code>.</li>
+</ol>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 1 — Simplify T(n) = 4n³ + 200n log n + 9000</div><ol>
+<li data-step="0"><p>Identify all terms: <code>4n³</code>, <code>200n log n</code>, and constant <code>9000</code>.</p></li>
+<li data-step="1"><p>As <code>n → ∞</code>, <code>n³</code> dominates both <code>n log n</code> and <code>9000</code>.</p></li>
+<li data-step="2"><p>Drop the constant multiplier <code>4</code>. <strong>Answer: O(n³).</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Two different inputs</div><p>If an algorithm loops over array A of length <code>n</code> and separately over array B of length <code>m</code>, the complexity is <code>O(n + m)</code>, <strong>not</strong> <code>O(n)</code>. If nested, it is <code>O(n · m)</code>.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>3 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="2" data-title="Time complexity of loops &amp; growth rates">
+            <div class="bk-inner bk-prose" data-p="2"><h2>Time complexity of loops &amp; growth rates</h2>
+<p><em>Most MCQ questions show a 5-line loop and ask for its Big-O. Knowing the standard growth hierarchy makes them instant.</em></p>
+<figure class="bk-fig"><div class="bk-chart"><canvas data-chart="{&quot;type&quot;:&quot;line&quot;,&quot;data&quot;:{&quot;labels&quot;:[&quot;n=1&quot;,&quot;n=2&quot;,&quot;n=4&quot;,&quot;n=8&quot;,&quot;n=16&quot;,&quot;n=32&quot;],&quot;datasets&quot;:[{&quot;label&quot;:&quot;O(log n)&quot;,&quot;data&quot;:[0,1,2,3,4,5],&quot;fill&quot;:false},{&quot;label&quot;:&quot;O(n)&quot;,&quot;data&quot;:[1,2,4,8,16,32],&quot;fill&quot;:false},{&quot;label&quot;:&quot;O(n log n)&quot;,&quot;data&quot;:[0,2,8,24,64,160],&quot;fill&quot;:false},{&quot;label&quot;:&quot;O(n^2)&quot;,&quot;data&quot;:[1,4,16,64,256,1024],&quot;fill&quot;:false}]}}"></canvas></div></figure>
+<h3>Loop patterns at a glance</h3>
+<pre class="code" data-run="java"><code class="language-java">// 1. O(log n): loop variable multiplies/divides by constant
+for (int i = 1; i &lt; n; i *= 2) { /* k steps where 2^k &gt;= n */ }
+
+// 2. O(sqrt(n)): condition involves i * i
+for (int i = 1; i * i &lt;= n; i++) { /* primality / divisors */ }
+
+// 3. O(n^2) even with dependent inner loop: 1 + 2 + ... + n = n(n+1)/2
+for (int i = 0; i &lt; n; i++)
+    for (int j = i; j &lt; n; j++) { }
+
+// 4. O(n log n): outer O(n) or harmonic series n + n/2 + n/3 + ... + 1
+for (int i = 1; i &lt;= n; i++)
+    for (int j = i; j &lt;= n; j += i) { /* Sieve / divisor sum */ }</code></pre>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>What is the time complexity of <code>for (int i = 1; i &lt;= n; i++) for (int j = 1; j &lt;= n; j *= 2) {}</code>?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">O(n²)</button><button type="button" class="bk-opt" data-ok="1">O(n log n)</button><button type="button" class="bk-opt" data-ok="0">O(log² n)</button></div>
+<div class="bk-exp" hidden><p>Outer loop runs <code>n</code> times; inner loop doubles <code>j</code> so it runs <code>log₂ n</code> times per outer step → <code>O(n log n)</code>.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>4 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="3" data-title="Recursion &amp; recurrence relations">
+            <div class="bk-inner bk-prose" data-p="3"><h2>Recursion &amp; recurrence relations</h2>
+<p><em>To find the complexity of recursive code, count the total nodes in its recursion tree (work per node × number of nodes).</em></p>
+<figure class="bk-fig"><pre class="mermaid">flowchart TD
+  A["T(n): work n"] --> B["T(n/2): work n/2"]
+  A --> C["T(n/2): work n/2"]
+  B --> D["T(n/4)"]
+  B --> E["T(n/4)"]
+  C --> F["T(n/4)"]
+  C --> G["T(n/4)"]</pre></figure>
+<h3>Common recurrences to memorise</h3>
+<table>
+<thead><tr><th>Recurrence</th><th>Example</th><th>Time Complexity</th></tr></thead>
+<tbody>
+<tr><td><code>T(n) = T(n-1) + O(1)</code></td><td>Factorial, linear scan</td><td><code>O(n)</code></td></tr>
+<tr><td><code>T(n) = T(n/2) + O(1)</code></td><td>Binary Search</td><td><code>O(log n)</code></td></tr>
+<tr><td><code>T(n) = 2T(n/2) + O(1)</code></td><td>Full binary tree traversal</td><td><code>O(n)</code></td></tr>
+<tr><td><code>T(n) = 2T(n/2) + O(n)</code></td><td>Merge Sort</td><td><code>O(n log n)</code></td></tr>
+<tr><td><code>T(n) = T(n-1) + T(n-2) + O(1)</code></td><td>Naive Fibonacci</td><td><code>O(2ⁿ)</code></td></tr>
+</tbody>
+</table>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 2 — Why naive Fibonacci is O(2ⁿ)</div><ol>
+<li data-step="0"><p><code>fib(n)</code> spawns 2 calls: <code>fib(n-1)</code> and <code>fib(n-2)</code>.</p></li>
+<li data-step="1"><p>At depth <code>k</code>, there are up to <code>2ᵏ</code> calls, and maximum depth is <code>n</code>.</p></li>
+<li data-step="2"><p>Total nodes ≈ <code>1 + 2 + 4 + ... + 2ⁿ</code> = <strong>O(2ⁿ)</strong> (tight bound is <code>O(1.618ⁿ)</code>).</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>5 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="4" data-title="Space complexity &amp; call-stack memory">
+            <div class="bk-inner bk-prose" data-p="4"><h2>Space complexity &amp; call-stack memory</h2>
+<p><em>Tests often trick you by asking for the space complexity of an algorithm that creates no arrays—only recursive calls.</em></p>
+<p><strong>Auxiliary space</strong> is the extra memory used beyond the input itself: variables, new arrays/collections, and the <strong>JVM call stack</strong>.</p>
+<pre class="code" data-run="java"><code class="language-java">// O(n) auxiliary space because of recursion stack frames!
+int sumToN(int n) {
+    if (n &lt;= 0) return 0;
+    return n + sumToN(n - 1);
+}
+
+// O(1) auxiliary space: iterative loop uses two primitives
+int sumIter(int n) {
+    int total = 0;
+    for (int i = 1; i &lt;= n; i++) total += i;
+    return total;
+}</code></pre>
+<aside class="bk-box bk-remember"><div class="bk-box-h"><span>🧠</span> Stack depth = space complexity</div><p>The stack only holds the <strong>currently active path</strong> from root to leaf, not all calls ever made. So DFS on a balanced binary tree uses <code>O(log n)</code> stack space, while DFS on a skewed tree uses <code>O(n)</code>.</p></aside>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>Naive recursive <code>fib(n)</code> takes <code>O(2ⁿ)</code> time. What is its auxiliary space complexity?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">O(2ⁿ)</button><button type="button" class="bk-opt" data-ok="1">O(n)</button><button type="button" class="bk-opt" data-ok="0">O(1)</button></div>
+<div class="bk-exp" hidden><p>Frames are popped as calls return; the deepest active chain is <code>n → n-1 → ... → 0</code>, so stack space is <code>O(n)</code>.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>6 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="5" data-title="Amortized analysis &amp; constraint clues">
+            <div class="bk-inner bk-prose" data-p="5"><h2>Amortized analysis &amp; constraint clues</h2>
+<p><em>Why does Java's <code>ArrayList.add()</code> count as <code>O(1)</code> even though resizing copies the whole array?</em></p>
+<p>When an <code>ArrayList</code> fills up, Java allocates a new array roughly <strong>1.5×</strong> (or 2× in classic theory) larger and copies elements. Because resizing happens exponentially rarely (at sizes 1, 2, 4, 8, …, n), the total copy work across <code>n</code> insertions is <code>1 + 2 + 4 + ... + n &lt; 2n</code>, averaging to <strong>O(1) amortized</strong> per insertion.</p>
+<h3>Constraint-to-Complexity Cheat Table</h3>
+<p>Assuming ~10⁸ operations per second in Java:</p>
+<table>
+<thead><tr><th>Max <code>n</code> in problem</th><th>Target Complexity</th><th>Likely Pattern</th></tr></thead>
+<tbody>
+<tr><td><code>n ≤ 15</code></td><td><code>O(2ⁿ)</code> or <code>O(n!)</code></td><td>Backtracking / bitmask DP</td></tr>
+<tr><td><code>n ≤ 500</code></td><td><code>O(n³)</code></td><td>Floyd-Warshall, interval DP</td></tr>
+<tr><td><code>n ≤ 5,000</code></td><td><code>O(n²)</code></td><td>2D DP, nested loops</td></tr>
+<tr><td><code>n ≤ 10⁵</code></td><td><code>O(n log n)</code> or <code>O(n)</code></td><td>Sorting, Binary Search, Heap, Two Pointers, HashMap</td></tr>
+<tr><td><code>n ≥ 10⁹</code></td><td><code>O(log n)</code> or <code>O(1)</code></td><td>Binary search on answer, math formula</td></tr>
+</tbody>
+</table></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>7 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="6" data-title="Arrays, prefix sums &amp; 2D matrices">
+            <div class="bk-inner bk-prose" data-p="6"><h2>Arrays, prefix sums &amp; 2D matrices</h2>
+<p><em>Arrays store elements in contiguous memory, giving instant <code>O(1)</code> random access by index—but costly <code>O(n)</code> middle insertions.</em></p>
+<table>
+<thead><tr><th>Operation</th><th>Static <code>int[]</code></th><th><code>ArrayList&lt;Integer&gt;</code></th></tr></thead>
+<tbody>
+<tr><td>Access <code>arr[i]</code> / <code>get(i)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>Append at end</td><td>N/A (fixed)</td><td><code>O(1)</code> amortized</td></tr>
+<tr><td>Insert / delete at index <code>i</code></td><td><code>O(n)</code> (manual shift)</td><td><code>O(n)</code></td></tr>
+<tr><td>Search (unsorted / sorted)</td><td><code>O(n)</code> / <code>O(log n)</code></td><td><code>O(n)</code> / <code>O(log n)</code></td></tr>
+</tbody>
+</table>
+<h3>1D Prefix Sum: O(1) range sum queries</h3>
+<pre class="code" data-run="java"><code class="language-java">int[] pref = new int[nums.length + 1];
+for (int i = 0; i &lt; nums.length; i++) {
+    pref[i + 1] = pref[i] + nums[i];
+}
+// Sum of subarray [L..R] inclusive in O(1):
+int rangeSum = pref[R + 1] - pref[L];</code></pre>
+<aside class="bk-box bk-tip"><div class="bk-box-h"><span>💡</span> Row-major traversal</div><p>In Java, traversing a 2D array <code>mat[r][c]</code> row-by-row (outer loop <code>r</code>, inner loop <code>c</code>) is faster than column-by-column due to CPU cache locality.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>8 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="7" data-title="Strings &amp; StringBuilder in Java">
+            <div class="bk-inner bk-prose" data-p="7"><h2>Strings &amp; StringBuilder in Java</h2>
+<p><em>Concatenating a Java <code>String</code> inside a loop is a classic hidden <code>O(n²)</code> trap.</em></p>
+<p>In Java, <code>String</code> is <strong>immutable</strong>. Every <code>s += ch</code> allocates a brand-new <code>String</code> and copies all previous characters: <code>1 + 2 + ... + n = O(n²)</code> time and garbage memory.</p>
+<pre class="code" data-run="java"><code class="language-java">// BAD: O(n^2)
+String s = "";
+for (int i = 0; i &lt; n; i++) s += 'a';
+
+// GOOD: O(n) using StringBuilder
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i &lt; n; i++) sb.append('a');
+String result = sb.toString();</code></pre>
+<h3>Frequency array trick for lowercase ASCII</h3>
+<p>Instead of a <code>HashMap&lt;Character, Integer&gt;</code>, an <code>int[26]</code> array gives faster <code>O(1)</code> space &amp; lookups for <code>'a'..'z'</code>:</p>
+<pre class="code" data-run="java"><code class="language-java">int[] freq = new int[26];
+for (char c : word.toCharArray()) freq[c - 'a']++;</code></pre>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Never compare Strings with ==</div><p><code>a == b</code> checks object reference identity. Always use <code>a.equals(b)</code> to compare characters!</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>9 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="8" data-title="Hash Maps &amp; Hash Sets">
+            <div class="bk-inner bk-prose" data-p="8"><h2>Hash Maps &amp; Hash Sets</h2>
+<p><em>Whenever a brute-force solution searches for a complement or checks "have I seen this before?", a HashMap/HashSet cuts <code>O(n²)</code> to <code>O(n)</code>.</em></p>
+<p>Java's <code>HashMap</code> computes <code>hashCode()</code> to map keys into buckets. Average <code>put</code>, <code>get</code>, and <code>containsKey</code> take <strong>O(1)</strong>. When multiple keys hit the same bucket (<strong>hash collision</strong>), Java stores them in a linked list (switching to a balanced Red-Black tree in Java 8+ once a bucket exceeds 8 items, making worst-case per bucket <code>O(log n)</code> for comparable keys).</p>
+<pre class="code" data-run="java"><code class="language-java">// Two Sum in O(n) time, O(n) space
+int[] twoSum(int[] nums, int target) {
+    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        int need = target - nums[i];
+        if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+        seen.put(nums[i], i);
+    }
+    return new int[]{};
+}</code></pre>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>Which Java Map preserves insertion order, and which keeps keys sorted?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">LinkedHashMap preserves insertion order; TreeMap keeps keys sorted (O(log n))</button><button type="button" class="bk-opt" data-ok="0">TreeMap preserves insertion order; HashMap keeps keys sorted</button><button type="button" class="bk-opt" data-ok="0">HashMap preserves insertion order; LinkedHashMap sorts keys</button></div>
+<div class="bk-exp" hidden><p><code>LinkedHashMap</code> maintains a doubly-linked list for insertion order (<code>O(1)</code>), while <code>TreeMap</code> is a Red-Black BST keeping keys sorted (<code>O(log n)</code>).</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>10 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="9" data-title="Linked Lists: singly, doubly &amp; sentinel nodes">
+            <div class="bk-inner bk-prose" data-p="9"><h2>Linked Lists: singly, doubly &amp; sentinel nodes</h2>
+<p><em>Linked lists trade <code>O(1)</code> random access for <code>O(1)</code> pointer rewiring when you already hold a node reference.</em></p>
+<table>
+<thead><tr><th>Operation</th><th>Array / ArrayList</th><th>Singly Linked List</th><th>Doubly Linked List</th></tr></thead>
+<tbody>
+<tr><td>Access k-th element</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>Insert/delete at head</td><td><code>O(n)</code></td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>Delete given node ref</td><td><code>O(n)</code></td><td><code>O(n)</code> (needs prev)</td><td><code>O(1)</code></td></tr>
+</tbody>
+</table>
+<h3>The Dummy (Sentinel) Node Pattern</h3>
+<p>Creating <code>ListNode dummy = new ListNode(0);</code> eliminates null-pointer edge cases when the head itself might change (e.g., merging or deleting).</p>
+<pre class="code" data-run="java"><code class="language-java">class ListNode {
+    int val; ListNode next;
+    ListNode(int v) { val = v; }
+}
+ListNode mergeTwoLists(ListNode a, ListNode b) {
+    ListNode dummy = new ListNode(0), tail = dummy;
+    while (a != null &amp;&amp; b != null) {
+        if (a.val &lt;= b.val) { tail.next = a; a = a.next; }
+        else { tail.next = b; b = b.next; }
+        tail = tail.next;
+    }
+    tail.next = (a != null) ? a : b;
+    return dummy.next;
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>11 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="10" data-title="Linked List classics: reverse, middle &amp; cycle">
+            <div class="bk-inner bk-prose" data-p="10"><h2>Linked List classics: reverse, middle &amp; cycle</h2>
+<p><em>Three pointer tricks solve almost every linked-list interview or screening question in <code>O(n)</code> time and <code>O(1)</code> space.</em></p>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
+<rect x="20" y="45" width="70" height="38" rx="8" fill="#D5F5E1" stroke="#1FAF5B" stroke-width="2"/><text x="55" y="69" text-anchor="middle" font-weight="700">1</text>
+<rect x="130" y="45" width="70" height="38" rx="8" fill="#D5F5E1" stroke="#1FAF5B" stroke-width="2"/><text x="165" y="69" text-anchor="middle" font-weight="700">2</text>
+<rect x="240" y="45" width="70" height="38" rx="8" fill="#FFF4CC" stroke="#FFC233" stroke-width="2"/><text x="275" y="69" text-anchor="middle" font-weight="700">3 (slow)</text>
+<rect x="350" y="45" width="70" height="38" rx="8" fill="#D5F5E1" stroke="#1FAF5B" stroke-width="2"/><text x="385" y="69" text-anchor="middle" font-weight="700">4</text>
+<rect x="460" y="45" width="70" height="38" rx="8" fill="#E3F2FD" stroke="#54B5F6" stroke-width="2"/><text x="495" y="69" text-anchor="middle" font-weight="700">5 (fast)</text>
+<line x1="90" y1="64" x2="128" y2="64" stroke="#136E39" stroke-width="2"/><line x1="200" y1="64" x2="238" y2="64" stroke="#136E39" stroke-width="2"/>
+<line x1="310" y1="64" x2="348" y2="64" stroke="#136E39" stroke-width="2"/><line x1="420" y1="64" x2="458" y2="64" stroke="#136E39" stroke-width="2"/>
+<text x="300" y="112" text-anchor="middle" fill="#5E7464">slow moves 1 step, fast moves 2 steps → when fast hits end, slow is at middle!</text>
+</svg></figure>
+<pre class="code" data-run="java"><code class="language-java">// Iterative in-place reversal: O(n) time, O(1) space
+ListNode reverse(ListNode head) {
+    ListNode prev = null, curr = head;
+    while (curr != null) {
+        ListNode next = curr.next;
+        curr.next = prev;
+        prev = curr;
+        curr = next;
+    }
+    return prev;
+}
+
+// Floyd's cycle detection
+boolean hasCycle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null &amp;&amp; fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) return true;
+    }
+    return false;
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>12 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="11" data-title="Stacks: LIFO, ArrayDeque &amp; parentheses">
+            <div class="bk-inner bk-prose" data-p="11"><h2>Stacks: LIFO, ArrayDeque &amp; parentheses</h2>
+<p><em>Stacks remember the most recent unmatched item—ideal for brackets, undo history, function calls, and postfix evaluation.</em></p>
+<p>A stack follows <strong>LIFO (Last-In, First-Out)</strong>: <code>push</code>, <code>pop</code>, and <code>peek</code> all run in <strong>O(1)</strong>.</p>
+<aside class="bk-box bk-tip"><div class="bk-box-h"><span>💡</span> Use ArrayDeque, not java.util.Stack</div><p>Java's legacy <code>Stack</code> class synchronizes every call (slower) and extends <code>Vector</code>. Prefer <code>Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();</code>.</p></aside>
+<pre class="code" data-run="java"><code class="language-java">boolean isValid(String s) {
+    Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();
+    for (char c : s.toCharArray()) {
+        if (c == '(') st.push(')');
+        else if (c == '{') st.push('}');
+        else if (c == '[') st.push(']');
+        else if (st.isEmpty() || st.pop() != c) return false;
+    }
+    return st.isEmpty();
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 3 — Evaluate postfix: <code>5 1 2 + 4 * + 3 -</code></div><ol>
+<li data-step="0"><p>Push <code>5, 1, 2</code> → stack: <code>[5, 1, 2]</code>.</p></li>
+<li data-step="1"><p>Read <code>+</code>: pop <code>2</code> and <code>1</code>, push <code>1+2 = 3</code> → <code>[5, 3]</code>.</p></li>
+<li data-step="2"><p>Push <code>4</code>, read <code>*</code>: pop <code>4, 3</code>, push <code>12</code> → <code>[5, 12]</code>.</p></li>
+<li data-step="3"><p>Read <code>+</code> → <code>[17]</code>; push <code>3</code>, read <code>-</code> → <code>17 - 3 = </code><strong>14</strong>.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>13 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="12" data-title="Monotonic Stack: Next Greater Element">
+            <div class="bk-inner bk-prose" data-p="12"><h2>Monotonic Stack: Next Greater Element</h2>
+<p><em>When asked "for each element, find the next greater/smaller element to its right", a monotonic stack drops <code>O(n²)</code> down to <code>O(n)</code>.</em></p>
+<p>We store <strong>indices</strong> of unresolved elements in decreasing order of value. When a larger element arrives, it resolves every smaller element waiting on top of the stack. Each element is pushed once and popped at most once → <strong>O(n) total</strong>.</p>
+<pre class="code" data-run="java"><code class="language-java">int[] nextGreater(int[] nums) {
+    int n = nums.length;
+    int[] ans = new int[n];
+    Arrays.fill(ans, -1);
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;(); // decreasing values
+    for (int i = 0; i &lt; n; i++) {
+        while (!st.isEmpty() &amp;&amp; nums[i] &gt; nums[st.peek()]) {
+            ans[st.pop()] = nums[i];
+        }
+        st.push(i);
+    }
+    return ans;
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 4 — Trace <code>[2, 1, 5, 3, 6]</code></div><ol>
+<li data-step="0"><p><code>i=0 (2)</code>: stack <code>[0]</code>. <code>i=1 (1)</code>: <code>1 &lt; 2</code>, push → stack <code>[0, 1]</code>.</p></li>
+<li data-step="1"><p><code>i=2 (5)</code>: <code>5 &gt; 1</code> (ans[1]=5), <code>5 &gt; 2</code> (ans[0]=5), push 2 → stack <code>[2]</code>.</p></li>
+<li data-step="2"><p><code>i=3 (3)</code>: push 3 → stack <code>[2, 3]</code>. <code>i=4 (6)</code>: ans[3]=6, ans[2]=6, push 4.</p></li>
+<li data-step="3"><p><strong>Answer: <code>[5, 5, 6, 6, -1]</code>.</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>14 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="13" data-title="Queues, Circular Queues &amp; Deques">
+            <div class="bk-inner bk-prose" data-p="13"><h2>Queues, Circular Queues &amp; Deques</h2>
+<p><em>Queues process items in arrival order (FIFO)—the engine behind BFS, task scheduling, and rate limiters.</em></p>
+<table>
+<thead><tr><th>Structure</th><th>Operations</th><th>Java Implementation</th></tr></thead>
+<tbody>
+<tr><td>Queue (FIFO)</td><td><code>offer()</code> at tail, <code>poll()</code> at head in <code>O(1)</code></td><td><code>Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();</code></td></tr>
+<tr><td>Circular Queue</td><td>Fixed array with <code>(idx + 1) % cap</code> wrap-around</td><td>Avoids shifting elements on dequeue</td></tr>
+<tr><td>Deque (Double-Ended)</td><td>Add/remove both ends in <code>O(1)</code></td><td><code>Deque&lt;Integer&gt; dq = new ArrayDeque&lt;&gt;();</code></td></tr>
+</tbody>
+</table>
+<h3>Classic question: Implement a Queue using Two Stacks</h3>
+<ul>
+<li>Push new elements onto <code>inStack</code> in <code>O(1)</code>.</li>
+<li>On <code>poll()</code>/<code>peek()</code>: if <code>outStack</code> is empty, pour all elements from <code>inStack</code> into <code>outStack</code> (reversing their order). Each element moves at most once → <strong>O(1) amortized</strong>!</li>
+</ul>
+<aside class="bk-box bk-fact"><div class="bk-box-h"><span>📌</span> Sliding Window Maximum</div><p>A <strong>monotonic decreasing Deque</strong> finds the maximum in every window of size <code>k</code> in <code>O(n)</code> time (used on Day 5 sliding-window problems).</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>15 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="14" data-title="Trees &amp; Binary Tree terminology">
+            <div class="bk-inner bk-prose" data-p="14"><h2>Trees &amp; Binary Tree terminology</h2>
+<p><em>Trees model hierarchy and enable <code>O(log n)</code> searching when kept balanced.</em></p>
+<figure class="bk-fig"><pre class="mermaid">graph TD
+  R((10)) --> A((5))
+  R --> B((15))
+  A --> C((2))
+  A --> D((7))
+  B --> E((12))
+  B --> F((20))</pre></figure>
+<table>
+<thead><tr><th>Term</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td><strong>Height</strong></td><td>Longest path (edges or nodes) from root down to a leaf</td></tr>
+<tr><td><strong>Full Binary Tree</strong></td><td>Every node has either <strong>0 or 2</strong> children</td></tr>
+<tr><td><strong>Complete Binary Tree</strong></td><td>All levels full except possibly last, filled <strong>left to right</strong> (used by Heaps!)</td></tr>
+<tr><td><strong>Balanced Binary Tree</strong></td><td>For every node, <code>|height(left) - height(right)| ≤ 1</code></td></tr>
+</tbody>
+</table>
+<p>In a binary tree of height <code>h</code> (root at level 0), maximum nodes = <code>2^(h+1) - 1</code>. Conversely, a balanced tree with <code>n</code> nodes has height <code>⌊log₂ n⌋</code>.</p>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>A complete binary tree has 15 nodes (root at level 0). What is its height in edges?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">4</button><button type="button" class="bk-opt" data-ok="1">3</button><button type="button" class="bk-opt" data-ok="0">15</button></div>
+<div class="bk-exp" hidden><p>Levels 0, 1, 2, 3 hold 1 + 2 + 4 + 8 = 15 nodes. Longest root-to-leaf edge path is 3.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>16 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="15" data-title="Binary Search Trees (BST)">
+            <div class="bk-inner bk-prose" data-p="15"><h2>Binary Search Trees (BST)</h2>
+<p><em>A BST maintains a strict ordering rule at every node so search cuts half the tree at each step.</em></p>
+<p><strong>BST Property:</strong> For every node <code>X</code>, all keys in <code>X.left</code> are <code>&lt; X.val</code>, and all keys in <code>X.right</code> are <code>&gt; X.val</code>.</p>
+<aside class="bk-box bk-remember"><div class="bk-box-h"><span>🧠</span> Golden BST Fact</div><p>An <strong>inorder traversal (Left → Root → Right)</strong> of a valid BST always produces keys in <strong>strictly sorted ascending order</strong>.</p></aside>
+<pre class="code" data-run="java"><code class="language-java">TreeNode searchBST(TreeNode root, int target) {
+    while (root != null &amp;&amp; root.val != target) {
+        root = (target &lt; root.val) ? root.left : root.right;
+    }
+    return root;
+}</code></pre>
+<table>
+<thead><tr><th>BST Operation</th><th>Balanced (AVL / Red-Black / TreeSet)</th><th>Unbalanced Skewed (inserted sorted!)</th></tr></thead>
+<tbody>
+<tr><td>Search / Insert / Delete</td><td><code>O(log n)</code></td><td><code>O(n)</code> (degrades into a linked list)</td></tr>
+</tbody>
+</table>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Validating a BST</div><p>Checking only <code>left.val &lt; root.val &lt; right.val</code> is <strong>wrong</strong>! A node deep in the left subtree could still exceed the root. Always pass <code>(minBound, maxBound)</code> down recursively.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>17 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="16" data-title="Heaps &amp; Priority Queues">
+            <div class="bk-inner bk-prose" data-p="16"><h2>Heaps &amp; Priority Queues</h2>
+<p><em>Need the smallest or largest item repeatedly in <code>O(log n)</code> without re-sorting? Use a Heap.</em></p>
+<p>A binary heap is a <strong>complete binary tree</strong> stored in a plain array. For node at index <code>i</code> (0-based):</p>
+<ul><li>Parent: <code>(i - 1) / 2</code> · Left child: <code>2i + 1</code> · Right child: <code>2i + 2</code></li></ul>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
+<circle cx="150" cy="35" r="20" fill="#D5F5E1" stroke="#1FAF5B" stroke-width="2"/><text x="150" y="40" text-anchor="middle" font-weight="700">2</text>
+<circle cx="90" cy="95" r="20" fill="#E3F2FD" stroke="#54B5F6" stroke-width="2"/><text x="90" y="100" text-anchor="middle" font-weight="700">5</text>
+<circle cx="210" cy="95" r="20" fill="#E3F2FD" stroke="#54B5F6" stroke-width="2"/><text x="210" y="100" text-anchor="middle" font-weight="700">8</text>
+<circle cx="60" cy="150" r="18" fill="#FFF4CC" stroke="#FFC233" stroke-width="2"/><text x="60" y="155" text-anchor="middle" font-weight="700">9</text>
+<circle cx="120" cy="150" r="18" fill="#FFF4CC" stroke="#FFC233" stroke-width="2"/><text x="120" y="155" text-anchor="middle" font-weight="700">7</text>
+<line x1="135" y1="49" x2="104" y2="79" stroke="#136E39" stroke-width="2"/><line x1="165" y1="49" x2="196" y2="79" stroke="#136E39" stroke-width="2"/>
+<line x1="80" y1="112" x2="67" y2="134" stroke="#136E39" stroke-width="2"/><line x1="100" y1="112" x2="113" y2="134" stroke="#136E39" stroke-width="2"/>
+<text x="415" y="55" text-anchor="middle" font-weight="700" fill="#136E39">Array representation (0-indexed)</text>
+<rect x="300" y="75" width="46" height="36" fill="#D5F5E1" stroke="#1FAF5B"/><text x="323" y="98" text-anchor="middle">2</text>
+<rect x="346" y="75" width="46" height="36" fill="#E3F2FD" stroke="#54B5F6"/><text x="369" y="98" text-anchor="middle">5</text>
+<rect x="392" y="75" width="46" height="36" fill="#E3F2FD" stroke="#54B5F6"/><text x="415" y="98" text-anchor="middle">8</text>
+<rect x="438" y="75" width="46" height="36" fill="#FFF4CC" stroke="#FFC233"/><text x="461" y="98" text-anchor="middle">9</text>
+<rect x="484" y="75" width="46" height="36" fill="#FFF4CC" stroke="#FFC233"/><text x="507" y="98" text-anchor="middle">7</text>
+<text x="415" y="135" text-anchor="middle" font-size="12" fill="#5E7464">idx 0: 2, left=1 (5), right=2 (8)</text>
+</svg></figure>
+<table>
+<thead><tr><th>Operation</th><th>Complexity</th><th>Java <code>PriorityQueue</code></th></tr></thead>
+<tbody>
+<tr><td><code>peek()</code> (min or max)</td><td><code>O(1)</code></td><td>Min-heap by default</td></tr>
+<tr><td><code>offer()</code> / <code>poll()</code></td><td><code>O(log n)</code></td><td>Max-heap: <code>new PriorityQueue&lt;&gt;(Collections.reverseOrder())</code></td></tr>
+<tr><td>Build heap (Floyd's heapify)</td><td><strong><code>O(n)</code></strong></td><td><code>new PriorityQueue&lt;&gt;(collection)</code></td></tr>
+</tbody>
+</table></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>18 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="17" data-title="Top-K &amp; Running Median with Heaps">
+            <div class="bk-inner bk-prose" data-p="17"><h2>Top-K &amp; Running Median with Heaps</h2>
+<p><em>Two heap patterns appear constantly in tests because they beat full sorting (<code>O(n log k)</code> instead of <code>O(n log n)</code>).</em></p>
+<h3>Pattern 1: K-th Largest Element (Use a Min-Heap of size k!)</h3>
+<p>Counterintuitive rule: to find the <strong>K largest</strong> items, keep a <strong>min-heap</strong> of size <code>k</code>. Whenever size exceeds <code>k</code>, <code>poll()</code> evicts the smallest—leaving the top <code>k</code> largest inside, with the K-th largest on top!</p>
+<pre class="code" data-run="java"><code class="language-java">int findKthLargest(int[] nums, int k) {
+    PriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();
+    for (int x : nums) {
+        minHeap.offer(x);
+        if (minHeap.size() &gt; k) minHeap.poll();
+    }
+    return minHeap.peek();
+}</code></pre>
+<h3>Pattern 2: Running Median (Two Heaps)</h3>
+<ul>
+<li>Keep lower half in a <strong>max-heap</strong> (<code>lo</code>) and upper half in a <strong>min-heap</strong> (<code>hi</code>).</li>
+<li>Balance sizes so <code>lo.size() == hi.size()</code> or <code>lo.size() == hi.size() + 1</code>. Median is <code>lo.peek()</code> (odd) or average of both tops (even) in <code>O(1)</code>!</li>
+</ul></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>19 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="18" data-title="Tries (Prefix Trees)">
+            <div class="bk-inner bk-prose" data-p="18"><h2>Tries (Prefix Trees)</h2>
+<p><em>When you need fast prefix matching, autocomplete, or dictionary word search in <code>O(L)</code> where <code>L</code> is word length, use a Trie.</em></p>
+<figure class="bk-fig"><pre class="mermaid">graph TD
+  root((root)) -->|c| c((c))
+  c -->|a| ca((a))
+  ca -->|t| cat(("cat ★"))
+  ca -->|r| car(("car ★"))
+  root -->|d| d((d))
+  d -->|o| do((o))
+  do -->|g| dog(("dog ★"))</pre></figure>
+<pre class="code" data-run="java"><code class="language-java">class TrieNode {
+    TrieNode[] next = new TrieNode[26];
+    boolean isWord = false;
+}
+void insert(TrieNode root, String w) {
+    TrieNode cur = root;
+    for (char c : w.toCharArray()) {
+        int idx = c - 'a';
+        if (cur.next[idx] == null) cur.next[idx] = new TrieNode();
+        cur = cur.next[idx];
+    }
+    cur.isWord = true;
+}</code></pre>
+<p>Both <code>insert</code> and <code>startsWith(prefix)</code> take <strong>O(L)</strong> time, independent of how many thousands of words are stored.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>20 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="19" data-title="Graphs &amp; representations (List vs Matrix)">
+            <div class="bk-inner bk-prose" data-p="19"><h2>Graphs &amp; representations (List vs Matrix)</h2>
+<p><em>Graphs model networks, dependencies, maps, and social links using vertices <code>V</code> and edges <code>E</code>.</em></p>
+<figure class="bk-fig"><pre class="mermaid">graph LR
+  0((0)) --- 1((1))
+  0 --- 2((2))
+  1 --- 3((3))
+  2 --- 3</pre></figure>
+<table>
+<thead><tr><th>Feature</th><th>Adjacency List (<code>List&lt;List&lt;Integer&gt;&gt;</code>)</th><th>Adjacency Matrix (<code>int[V][V]</code>)</th></tr></thead>
+<tbody>
+<tr><td>Space</td><td><code>O(V + E)</code> — best for sparse graphs</td><td><code>O(V²)</code> — best for dense graphs</td></tr>
+<tr><td>Check edge <code>(u, v)</code></td><td><code>O(degree(u))</code></td><td><code>O(1)</code></td></tr>
+<tr><td>Iterate neighbors of <code>u</code></td><td><code>O(degree(u))</code></td><td><code>O(V)</code></td></tr>
+</tbody>
+</table>
+<pre class="code" data-run="java"><code class="language-java">List&lt;List&lt;Integer&gt;&gt; adj = new ArrayList&lt;&gt;();
+for (int i = 0; i &lt; V; i++) adj.add(new ArrayList&lt;&gt;());
+// Undirected edge u &lt;-&gt; v
+adj.get(u).add(v);
+adj.get(v).add(u);</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>21 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="20" data-title="Disjoint Set Union (Union-Find)">
+            <div class="bk-inner bk-prose" data-p="20"><h2>Disjoint Set Union (Union-Find)</h2>
+<p><em>When edges arrive dynamically and you keep asking "are A and B in the same component?", Union-Find answers in nearly <code>O(1)</code>.</em></p>
+<p>Two optimizations make Union-Find blazing fast (<strong>O(α(n)) ≈ O(1)</strong> amortized per operation):</p>
+<ol><li><strong>Path compression</strong> in <code>find(x)</code>: point visited nodes directly to the root.</li><li><strong>Union by rank/size</strong>: attach the smaller tree under the larger tree.</li></ol>
+<pre class="code" data-run="java"><code class="language-java">class DSU {
+    int[] parent, rank;
+    DSU(int n) {
+        parent = new int[n]; rank = new int[n];
+        for (int i = 0; i &lt; n; i++) parent[i] = i;
+    }
+    int find(int x) {
+        return parent[x] == x ? x : (parent[x] = find(parent[x]));
+    }
+    boolean union(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra == rb) return false; // already connected (cycle!)
+        if (rank[ra] &lt; rank[rb]) { int t = ra; ra = rb; rb = t; }
+        parent[rb] = ra;
+        if (rank[ra] == rank[rb]) rank[ra]++;
+        return true;
+    }
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>22 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="21" data-title="Picking the right Java data structure">
+            <div class="bk-inner bk-prose" data-p="21"><h2>Picking the right Java data structure</h2>
+<p><em>Half of DSA MCQs simply test whether you match the requirement to the right structure.</em></p>
+<table>
+<thead><tr><th>Requirement</th><th>Best Data Structure</th><th>Java Class</th></tr></thead>
+<tbody>
+<tr><td>Fast random index access</td><td>Dynamic Array</td><td><code>ArrayList&lt;T&gt;</code></td></tr>
+<tr><td>Fast O(1) lookup / counting</td><td>Hash Table</td><td><code>HashMap&lt;K,V&gt;</code> / <code>HashSet&lt;T&gt;</code></td></tr>
+<tr><td>Sorted keys / range queries</td><td>Balanced BST (Red-Black)</td><td><code>TreeMap&lt;K,V&gt;</code> / <code>TreeSet&lt;T&gt;</code></td></tr>
+<tr><td>Insertion-ordered lookup / LRU</td><td>Hash + Doubly Linked List</td><td><code>LinkedHashMap&lt;K,V&gt;</code></td></tr>
+<tr><td>LIFO / matching brackets</td><td>Stack</td><td><code>ArrayDeque&lt;T&gt;</code></td></tr>
+<tr><td>FIFO / BFS traversal</td><td>Queue</td><td><code>ArrayDeque&lt;T&gt;</code></td></tr>
+<tr><td>Always get min / max / Top-K</td><td>Heap</td><td><code>PriorityQueue&lt;T&gt;</code></td></tr>
+<tr><td>Prefix search / autocomplete</td><td>Trie</td><td>Custom <code>TrieNode[26]</code></td></tr>
+<tr><td>Dynamic connectivity / Kruskal MST</td><td>Disjoint Set</td><td><code>DSU (Union-Find)</code></td></tr>
+</tbody>
+</table>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>You need an <code>O(1)</code> cache that evicts the Least Recently Used (LRU) key when full. Which combination powers it?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">HashMap + Doubly Linked List (or Java LinkedHashMap)</button><button type="button" class="bk-opt" data-ok="0">TreeMap + Stack</button><button type="button" class="bk-opt" data-ok="0">PriorityQueue + Array</button></div>
+<div class="bk-exp" hidden><p>HashMap gives <code>O(1)</code> key lookup; Doubly Linked List moves the accessed node to front and evicts the tail in <code>O(1)</code>.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>23 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="22" data-title="Linear Search &amp; Binary Search template">
+            <div class="bk-inner bk-prose" data-p="22"><h2>Linear Search &amp; Binary Search template</h2>
+<p><em>Binary Search cuts the search space in half every step (<code>O(log n)</code>), but only works on sorted or monotonic data.</em></p>
+<pre class="code" data-run="java"><code class="language-java">int binarySearch(int[] arr, int target) {
+    int lo = 0, hi = arr.length - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2; // prevents int overflow!
+        if (arr[mid] == target) return mid;
+        if (arr[mid] &lt; target) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 5 — Trace target = 23 in <code>[2, 5, 8, 12, 16, 23, 38, 56]</code></div><ol>
+<li data-step="0"><p><code>lo=0, hi=7</code> → <code>mid=3 (arr[3]=12)</code>. Since <code>12 &lt; 23</code>, set <code>lo = 4</code>.</p></li>
+<li data-step="1"><p><code>lo=4, hi=7</code> → <code>mid=5 (arr[5]=23)</code>. Match found!</p></li>
+<li data-step="2"><p><strong>Answer: returns index 5 in just 2 comparisons.</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Why <code>lo + (hi - lo) / 2</code>?</div><p>If <code>lo</code> and <code>hi</code> are both above <code>1.1 × 10⁹</code>, <code>(lo + hi)</code> overflows Java's 32-bit <code>int</code> into a negative number!</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>24 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="23" data-title="Binary Search: Lower Bound &amp; Search on Answer">
+            <div class="bk-inner bk-prose" data-p="23"><h2>Binary Search: Lower Bound &amp; Search on Answer</h2>
+<p><em>When duplicates exist or you need the minimum capacity/speed that satisfies a condition, use Lower Bound binary search.</em></p>
+<pre class="code" data-run="java"><code class="language-java">// First index i where arr[i] &gt;= target (or arr.length if none)
+int lowerBound(int[] arr, int target) {
+    int lo = 0, hi = arr.length;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] &lt; target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}</code></pre>
+<h3>Binary Search on Answer</h3>
+<p>If a predicate <code>canFinish(x)</code> switches monotonically from <code>false, false, ..., true, true</code> (like "Koko Eating Bananas" or "Allocate Minimum Pages"), binary search the answer space <code>[minPossible, maxPossible]</code> in <code>O(n log(maxVal))</code>.</p>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>In <code>[1, 3, 3, 3, 7, 9]</code>, what index does <code>lowerBound(arr, 3)</code> return?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">1 (first occurrence of 3)</button><button type="button" class="bk-opt" data-ok="0">3 (last occurrence of 3)</button><button type="button" class="bk-opt" data-ok="0">2</button></div>
+<div class="bk-exp" hidden><p><code>lowerBound</code> finds the smallest index where <code>arr[i] &gt;= 3</code>, which is index 1.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>25 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="24" data-title="Rotated Sorted Array &amp; Peak Element">
+            <div class="bk-inner bk-prose" data-p="24"><h2>Rotated Sorted Array &amp; Peak Element</h2>
+<p><em>Even when a sorted array is rotated (like <code>[4, 5, 6, 7, 0, 1, 2]</code>), at least one half around <code>mid</code> is ALWAYS sorted!</em></p>
+<pre class="code" data-run="java"><code class="language-java">int searchRotated(int[] a, int target) {
+    int lo = 0, hi = a.length - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == target) return mid;
+        if (a[lo] &lt;= a[mid]) { // left half is sorted
+            if (target &gt;= a[lo] &amp;&amp; target &lt; a[mid]) hi = mid - 1;
+            else lo = mid + 1;
+        } else { // right half is sorted
+            if (target &gt; a[mid] &amp;&amp; target &lt;= a[hi]) lo = mid + 1;
+            else hi = mid - 1;
+        }
+    }
+    return -1;
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 6 — Trace <code>target = 0</code> in <code>[4, 5, 6, 7, 0, 1, 2]</code></div><ol>
+<li data-step="0"><p><code>lo=0, hi=6, mid=3 (7)</code>. Left half <code>[4..7]</code> is sorted (<code>4 &lt;= 7</code>).</p></li>
+<li data-step="1"><p>Is <code>0</code> inside <code>[4..7)</code>? No → move right: <code>lo = 4</code>.</p></li>
+<li data-step="2"><p><code>lo=4, hi=6, mid=5 (1)</code>. Left <code>[0..1]</code> sorted; <code>0</code> is inside <code>[0..1)</code> → <code>hi = 4</code> → found at index <strong>4</strong>.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>26 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="25" data-title="Elementary sorts: Bubble, Selection &amp; Insertion">
+            <div class="bk-inner bk-prose" data-p="25"><h2>Elementary sorts: Bubble, Selection &amp; Insertion</h2>
+<p><em>All three are <code>O(n²)</code> worst-case, <code>O(1)</code> extra space, and frequently tested via "what does the array look like after Pass 2?".</em></p>
+<table>
+<thead><tr><th>Algorithm</th><th>Idea per Pass <code>i</code></th><th>Best Case</th><th>Stable?</th></tr></thead>
+<tbody>
+<tr><td><strong>Bubble Sort</strong></td><td>Swap adjacent out-of-order pairs; largest bubbles to end</td><td><code>O(n)</code> (with swapped flag)</td><td>Yes</td></tr>
+<tr><td><strong>Selection Sort</strong></td><td>Pick minimum of unsorted suffix and swap into <code>a[i]</code></td><td><code>O(n²)</code> (always scans all)</td><td>No</td></tr>
+<tr><td><strong>Insertion Sort</strong></td><td>Insert <code>a[i]</code> into its sorted spot in prefix <code>[0..i-1]</code></td><td><strong><code>O(n)</code></strong> (nearly sorted!)</td><td>Yes</td></tr>
+</tbody>
+</table>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 7 — Insertion Sort on <code>[5, 2, 4, 6, 1]</code></div><ol>
+<li data-step="0"><p>Pass <code>i=1</code> (key=2): shift 5 right → <code>[2, 5, 4, 6, 1]</code>.</p></li>
+<li data-step="1"><p>Pass <code>i=2</code> (key=4): shift 5 right → <code>[2, 4, 5, 6, 1]</code>.</p></li>
+<li data-step="2"><p>Pass <code>i=3</code> (key=6): already in place → <code>[2, 4, 5, 6, 1]</code>.</p></li>
+<li data-step="3"><p>Pass <code>i=4</code> (key=1): shifts 6,5,4,2 right → <strong><code>[1, 2, 4, 5, 6]</code></strong>.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>27 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="26" data-title="Merge Sort: divide, conquer &amp; O(n) merge">
+            <div class="bk-inner bk-prose" data-p="26"><h2>Merge Sort: divide, conquer &amp; O(n) merge</h2>
+<p><em>Merge Sort guarantees <code>O(n log n)</code> even in the worst case and preserves the relative order of equal keys (stable).</em></p>
+<figure class="bk-fig"><pre class="mermaid">flowchart TD
+  A["[38, 27, 43, 3]"] --> B["[38, 27]"]
+  A --> C["[43, 3]"]
+  B --> D["[38]"]
+  B --> E["[27]"]
+  C --> F["[43]"]
+  C --> G["[3]"]
+  D --> H["[27, 38]"]
+  E --> H
+  F --> I["[3, 43]"]
+  G --> I
+  H --> J["[3, 27, 38, 43]"]
+  I --> J</pre></figure>
+<pre class="code" data-run="java"><code class="language-java">void mergeSort(int[] a, int l, int r) {
+    if (l &gt;= r) return;
+    int m = l + (r - l) / 2;
+    mergeSort(a, l, m);
+    mergeSort(a, m + 1, r);
+    merge(a, l, m, r); // allocates temp array: O(n) space
+}</code></pre>
+<aside class="bk-box bk-fact"><div class="bk-box-h"><span>📌</span> Why Merge Sort shines on Linked Lists</div><p>On linked lists, Merge Sort needs <code>O(1)</code> extra data space (just pointer rewiring) instead of <code>O(n)</code> array copies, making it the standard sort for linked lists.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>28 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="27" data-title="Quick Sort: partitioning &amp; pivot trap">
+            <div class="bk-inner bk-prose" data-p="27"><h2>Quick Sort: partitioning &amp; pivot trap</h2>
+<p><em>Quick Sort is in-place (<code>O(log n)</code> stack) and super fast in practice—unless bad pivots trigger <code>O(n²)</code>.</em></p>
+<pre class="code" data-run="java"><code class="language-java">int partition(int[] a, int lo, int hi) {
+    int pivot = a[hi], i = lo;
+    for (int j = lo; j &lt; hi; j++) {
+        if (a[j] &lt;= pivot) {
+            int t = a[i]; a[i] = a[j]; a[j] = t;
+            i++;
+        }
+    }
+    int t = a[i]; a[i] = a[hi]; a[hi] = t;
+    return i; // final sorted position of pivot
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 8 — Lomuto partition on <code>[10, 80, 30, 90, 40]</code> (pivot=40)</div><ol>
+<li data-step="0"><p><code>j=0 (10 &lt;= 40)</code>: swap <code>a[0]</code> with <code>a[0]</code>, <code>i=1</code>.</p></li>
+<li data-step="1"><p><code>j=1 (80)</code> skip; <code>j=2 (30 &lt;= 40)</code>: swap <code>a[1]</code> &amp; <code>a[2]</code> → <code>[10, 30, 80, 90, 40]</code>, <code>i=2</code>.</p></li>
+<li data-step="2"><p><code>j=3 (90)</code> skip. Final swap <code>a[i=2]</code> with pivot <code>a[4]</code> → <strong><code>[10, 30, 40, 90, 80]</code></strong>, returns index 2.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Worst-case O(n²)</div><p>Picking the last/first element as pivot on an <strong>already sorted</strong> array gives <code>0</code> and <code>n-1</code> splits → <code>O(n²)</code>. Randomizing the pivot fixes this.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>29 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="28" data-title="Heap Sort, Counting Sort &amp; Radix Sort">
+            <div class="bk-inner bk-prose" data-p="28"><h2>Heap Sort, Counting Sort &amp; Radix Sort</h2>
+<p><em>Comparison sorts cannot beat <code>Ω(n log n)</code>, but integer/bounded-range sorts can run in linear <code>O(n + k)</code> time!</em></p>
+<ul>
+<li><strong>Heap Sort:</strong> Build max-heap in <code>O(n)</code>, extract max <code>n</code> times in <code>O(log n)</code> → <strong>O(n log n)</strong> worst-case time, <strong>O(1)</strong> auxiliary space, <em>not stable</em>.</li>
+<li><strong>Counting Sort:</strong> Count occurrences in <code>count[maxVal + 1]</code>, then prefix-sum / write out. <strong>O(n + k)</strong> time &amp; space, <em>stable</em>. Great when keys are small integers (e.g. 0..1000).</li>
+<li><strong>Radix Sort:</strong> Runs Counting Sort digit-by-digit from least significant to most significant digit → <strong>O(d · (n + b))</strong> where <code>d</code> is number of digits.</li>
+</ul>
+<pre class="code" data-run="java"><code class="language-java">// Counting sort for values in 0..maxVal
+void countingSort(int[] a, int maxVal) {
+    int[] cnt = new int[maxVal + 1];
+    for (int x : a) cnt[x]++;
+    int idx = 0;
+    for (int v = 0; v &lt;= maxVal; v++)
+        while (cnt[v]-- &gt; 0) a[idx++] = v;
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>30 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="29" data-title="Sorting comparison &amp; Java Arrays.sort()">
+            <div class="bk-inner bk-prose" data-p="29"><h2>Sorting comparison &amp; Java Arrays.sort()</h2>
+<p><em>Tests love asking "which sort is best for nearly-sorted data?" or "which is stable and O(n log n) worst-case?".</em></p>
+<table>
+<thead><tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th></tr></thead>
+<tbody>
+<tr><td>Insertion</td><td><code>O(n)</code></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>Yes</td></tr>
+<tr><td>Merge</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n)</code></td><td>Yes</td></tr>
+<tr><td>Quick</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n²)</code></td><td><code>O(log n)</code></td><td>No</td></tr>
+<tr><td>Heap</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(1)</code></td><td>No</td></tr>
+<tr><td>Counting</td><td><code>O(n+k)</code></td><td><code>O(n+k)</code></td><td><code>O(n+k)</code></td><td><code>O(n+k)</code></td><td>Yes</td></tr>
+</tbody>
+</table>
+<aside class="bk-box bk-fact"><div class="bk-box-h"><span>📌</span> What Java uses under the hood</div><p><code>Arrays.sort(int[])</code> (primitives) uses <strong>Dual-Pivot Quicksort</strong> (fast, <code>O(1)</code> space, unstable). <code>Arrays.sort(T[])</code> and <code>Collections.sort(list)</code> (objects) use <strong>TimSort</strong> (Merge + Insertion hybrid, <strong>stable</strong>, <code>O(n log n)</code>).</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>31 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="30" data-title="Tree traversals: Pre, In &amp; Postorder">
+            <div class="bk-inner bk-prose" data-p="30"><h2>Tree traversals: Pre, In &amp; Postorder</h2>
+<p><em>Every recursive tree problem uses one of these three orders depending on whether you process a node before, between, or after its children.</em></p>
+<figure class="bk-fig"><pre class="mermaid">graph TD
+  A((1)) --> B((2))
+  A --> C((3))
+  B --> D((4))
+  B --> E((5))</pre></figure>
+<ul>
+<li><strong>Preorder (Root, Left, Right):</strong> <code>1, 2, 4, 5, 3</code> — cloning/serializing a tree.</li>
+<li><strong>Inorder (Left, Root, Right):</strong> <code>4, 2, 5, 1, 3</code> — sorted order in a BST.</li>
+<li><strong>Postorder (Left, Right, Root):</strong> <code>4, 5, 2, 3, 1</code> — deleting a tree or computing height/subtree sums bottom-up.</li>
+</ul>
+<pre class="code" data-run="java"><code class="language-java">void inorder(TreeNode root, List&lt;Integer&gt; out) {
+    if (root == null) return;
+    inorder(root.left, out);
+    out.add(root.val);
+    inorder(root.right, out);
+}</code></pre>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>Which two traversals uniquely reconstruct a general binary tree (with distinct values)?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">Inorder + Preorder (or Inorder + Postorder)</button><button type="button" class="bk-opt" data-ok="0">Preorder + Postorder</button><button type="button" class="bk-opt" data-ok="0">Preorder alone</button></div>
+<div class="bk-exp" hidden><p>Preorder/Postorder identifies the root, and Inorder splits left vs right subtrees. Preorder + Postorder alone cannot distinguish a single left child from a single right child.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>32 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="31" data-title="Level-Order BFS &amp; Tree Height / Diameter">
+            <div class="bk-inner bk-prose" data-p="31"><h2>Level-Order BFS &amp; Tree Height / Diameter</h2>
+<p><em>Use a <code>Queue</code> and capture <code>int size = q.size()</code> at the start of each iteration to process one tree level at a time.</em></p>
+<pre class="code" data-run="java"><code class="language-java">List&lt;List&lt;Integer&gt;&gt; levelOrder(TreeNode root) {
+    List&lt;List&lt;Integer&gt;&gt; res = new ArrayList&lt;&gt;();
+    if (root == null) return res;
+    Queue&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;();
+    q.offer(root);
+    while (!q.isEmpty()) {
+        int sz = q.size();
+        List&lt;Integer&gt; lvl = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; sz; i++) {
+            TreeNode cur = q.poll();
+            lvl.add(cur.val);
+            if (cur.left != null) q.offer(cur.left);
+            if (cur.right != null) q.offer(cur.right);
+        }
+        res.add(lvl);
+    }
+    return res;
+}</code></pre>
+<p><strong>Diameter of a Binary Tree (O(n)):</strong> At each node, the longest path passing through it is <code>leftHeight + rightHeight</code>. Update a global <code>maxDiam</code> during a single postorder height calculation!</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>33 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="32" data-title="Graph BFS &amp; shortest path (unweighted)">
+            <div class="bk-inner bk-prose" data-p="32"><h2>Graph BFS &amp; shortest path (unweighted)</h2>
+<p><em>Breadth-First Search explores nodes layer by layer using a Queue—guaranteeing the shortest path (fewest edges) in an unweighted graph.</em></p>
+<figure class="bk-fig"><pre class="mermaid">graph LR
+  0((0)) --- 1((1))
+  0 --- 2((2))
+  1 --- 3((3))
+  2 --- 4((4))
+  3 --- 4</pre></figure>
+<pre class="code" data-run="java"><code class="language-java">int[] bfsDist(int V, List&lt;List&lt;Integer&gt;&gt; adj, int src) {
+    int[] dist = new int[V];
+    Arrays.fill(dist, -1);
+    Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    dist[src] = 0;
+    q.offer(src);
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        for (int v : adj.get(u)) {
+            if (dist[v] == -1) {
+                dist[v] = dist[u] + 1;
+                q.offer(v);
+            }
+        }
+    }
+    return dist;
+}</code></pre>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Mark visited WHEN PUSHING, not popping!</div><p>If you only mark <code>visited</code> after <code>q.poll()</code>, the same node gets queued multiple times by neighbors, causing exponential blowup on dense grids/graphs.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>34 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="33" data-title="Graph DFS, Connected Components &amp; Flood Fill">
+            <div class="bk-inner bk-prose" data-p="33"><h2>Graph DFS, Connected Components &amp; Flood Fill</h2>
+<p><em>Depth-First Search dives as deep as possible along one branch before backtracking—great for exploring connected regions, islands, and cycles.</em></p>
+<pre class="code" data-run="java"><code class="language-java">void dfs(int u, List&lt;List&lt;Integer&gt;&gt; adj, boolean[] vis) {
+    vis[u] = true;
+    for (int v : adj.get(u)) {
+        if (!vis[v]) dfs(v, adj, vis);
+    }
+}
+// Count connected components in O(V + E):
+int components = 0;
+boolean[] vis = new boolean[V];
+for (int i = 0; i &lt; V; i++) {
+    if (!vis[i]) { dfs(i, adj, vis); components++; }
+}</code></pre>
+<h3>Grid Flood Fill (Number of Islands)</h3>
+<p>On an <code>R × C</code> grid, treat each land cell <code>'1'</code> as a node with 4 neighbors (<code>dirs = {{1,0},{-1,0},{0,1},{0,-1}}</code>). Mark visited cells as <code>'0'</code> (or in <code>vis[r][c]</code>) so each cell is visited once → <strong>O(R · C)</strong>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>35 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="34" data-title="Cycle Detection &amp; Topological Sort (Kahn&#x27;s)">
+            <div class="bk-inner bk-prose" data-p="34"><h2>Cycle Detection &amp; Topological Sort (Kahn's)</h2>
+<p><em>Dependency questions ("Course Schedule", build order) boil down to: does a directed graph have a cycle, and if not, what is a valid topological order?</em></p>
+<ul>
+<li><strong>Undirected cycle (DFS):</strong> A cycle exists if we see an already-visited neighbor <code>v != parent</code>.</li>
+<li><strong>Directed cycle (DFS 3-state):</strong> Use <code>0 = unvisited</code>, <code>1 = visiting (in current recursion path)</code>, <code>2 = done</code>. Hitting a <code>1</code> node means a back-edge cycle!</li>
+<li><strong>Kahn's Algorithm (BFS Topological Sort):</strong> Compute <code>indegree[v]</code>, push all <code>0</code>-indegree nodes into a Queue, pop &amp; decrement neighbor indegrees. If processed count &lt; <code>V</code>, a cycle exists!</li>
+</ul>
+<pre class="code" data-run="java"><code class="language-java">List&lt;Integer&gt; topoSort(int V, List&lt;List&lt;Integer&gt;&gt; adj, int[] indeg) {
+    Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    for (int i = 0; i &lt; V; i++) if (indeg[i] == 0) q.offer(i);
+    List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+    while (!q.isEmpty()) {
+        int u = q.poll(); order.add(u);
+        for (int v : adj.get(u)) if (--indeg[v] == 0) q.offer(v);
+    }
+    return order.size() == V ? order : List.of(); // empty if cycle
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>36 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="35" data-title="Shortest Path: Dijkstra&#x27;s Algorithm">
+            <div class="bk-inner bk-prose" data-p="35"><h2>Shortest Path: Dijkstra's Algorithm</h2>
+<p><em>When edges have <strong>non-negative weights</strong>, BFS no longer finds the cheapest path—use Dijkstra with a Min-Heap in <code>O((V + E) log V)</code>.</em></p>
+<pre class="code" data-run="java"><code class="language-java">int[] dijkstra(int V, List&lt;List&lt;int[]&gt;&gt; adj, int src) {
+    int[] dist = new int[V];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[src] = 0;
+    PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingInt(a -&gt; a[0]));
+    pq.offer(new int[]{0, src}); // {distance, node}
+    while (!pq.isEmpty()) {
+        int[] top = pq.poll();
+        int d = top[0], u = top[1];
+        if (d &gt; dist[u]) continue; // skip stale entry
+        for (int[] e : adj.get(u)) {
+            int v = e[0], w = e[1];
+            if (dist[u] + w &lt; dist[v]) {
+                dist[v] = dist[u] + w;
+                pq.offer(new int[]{dist[v], v});
+            }
+        }
+    }
+    return dist;
+}</code></pre>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Negative edge weights</div><p>Dijkstra <strong>fails</strong> on negative edge weights because once a node is settled, it assumes no future path can be shorter. Use <strong>Bellman-Ford</strong> (<code>O(V · E)</code>) when weights can be negative.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>37 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="36" data-title="Two Pointers: Opposite Ends">
+            <div class="bk-inner bk-prose" data-p="36"><h2>Two Pointers: Opposite Ends</h2>
+<p><em>When an array is sorted (or you compare from outside in), two pointers eliminate the inner loop and cut <code>O(n²)</code> down to <code>O(n)</code>.</em></p>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
+<rect x="60" y="38" width="75" height="38" fill="#D5F5E1" stroke="#1FAF5B" stroke-width="2"/><text x="97" y="62" text-anchor="middle" font-weight="700">1</text>
+<rect x="135" y="38" width="75" height="38" fill="#FFFDF7" stroke="#e7e0cc"/><text x="172" y="62" text-anchor="middle">3</text>
+<rect x="210" y="38" width="75" height="38" fill="#FFFDF7" stroke="#e7e0cc"/><text x="247" y="62" text-anchor="middle">4</text>
+<rect x="285" y="38" width="75" height="38" fill="#FFFDF7" stroke="#e7e0cc"/><text x="322" y="62" text-anchor="middle">6</text>
+<rect x="360" y="38" width="75" height="38" fill="#FFFDF7" stroke="#e7e0cc"/><text x="397" y="62" text-anchor="middle">8</text>
+<rect x="435" y="38" width="75" height="38" fill="#E3F2FD" stroke="#54B5F6" stroke-width="2"/><text x="472" y="62" text-anchor="middle" font-weight="700">11</text>
+<text x="97" y="26" text-anchor="middle" fill="#136E39" font-weight="700">L →</text>
+<text x="472" y="26" text-anchor="middle" fill="#155e93" font-weight="700">← R</text>
+<text x="300" y="102" text-anchor="middle" fill="#5E7464">Target = 10: 1 + 11 = 12 &gt; 10 → move R left; 1 + 8 = 9 &lt; 10 → move L right</text>
+</svg></figure>
+<pre class="code" data-run="java"><code class="language-java">int maxArea(int[] height) { // Container With Most Water
+    int l = 0, r = height.length - 1, best = 0;
+    while (l &lt; r) {
+        int area = Math.min(height[l], height[r]) * (r - l);
+        best = Math.max(best, area);
+        if (height[l] &lt; height[r]) l++;
+        else r--;
+    }
+    return best;
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>38 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="37" data-title="Two Pointers: Same Direction &amp; Partitioning">
+            <div class="bk-inner bk-prose" data-p="37"><h2>Two Pointers: Same Direction &amp; Partitioning</h2>
+<p><em>A reader pointer scans every element while a writer pointer builds the valid prefix in-place in <code>O(n)</code> time and <code>O(1)</code> space.</em></p>
+<pre class="code" data-run="java"><code class="language-java">// Remove duplicates from sorted array in-place, return new length
+int removeDuplicates(int[] nums) {
+    if (nums.length == 0) return 0;
+    int write = 1;
+    for (int read = 1; read &lt; nums.length; read++) {
+        if (nums[read] != nums[write - 1]) {
+            nums[write++] = nums[read];
+        }
+    }
+    return write;
+}</code></pre>
+<h3>Dutch National Flag (Sort 0s, 1s, 2s in 1 pass)</h3>
+<p>Maintain 3 regions with <code>lo, mid, hi</code>: swap <code>0</code>s to <code>lo++</code> (and <code>mid++</code>), skip <code>1</code>s (<code>mid++</code>), swap <code>2</code>s to <code>hi--</code> (without incrementing <code>mid</code> since the swapped-in item wasn't inspected yet).</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>39 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="38" data-title="Sliding Window: Fixed Size">
+            <div class="bk-inner bk-prose" data-p="38"><h2>Sliding Window: Fixed Size</h2>
+<p><em>Instead of re-summing <code>k</code> elements from scratch at every index, slide the window by adding the incoming item and subtracting the outgoing item.</em></p>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 115" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
+<rect x="60" y="32" width="75" height="36" fill="#FDECEC" stroke="#E5484D"/><text x="97" y="55" text-anchor="middle">2 (-out)</text>
+<rect x="135" y="28" width="225" height="44" fill="none" stroke="#1FAF5B" stroke-width="3" rx="6"/>
+<rect x="140" y="32" width="70" height="36" fill="#D5F5E1"/><text x="175" y="55" text-anchor="middle" font-weight="700">1</text>
+<rect x="212" y="32" width="70" height="36" fill="#D5F5E1"/><text x="247" y="55" text-anchor="middle" font-weight="700">5</text>
+<rect x="284" y="32" width="72" height="36" fill="#FFF4CC"/><text x="320" y="55" text-anchor="middle" font-weight="700">1 (+in)</text>
+<rect x="365" y="32" width="75" height="36" fill="#FFFDF7" stroke="#e7e0cc"/><text x="402" y="55" text-anchor="middle">3</text>
+<text x="300" y="98" text-anchor="middle" fill="#5E7464">New window sum = old sum + a[i] - a[i - k] → O(1) per slide!</text>
+</svg></figure>
+<pre class="code" data-run="java"><code class="language-java">int maxSubarraySumK(int[] a, int k) {
+    int sum = 0, best = Integer.MIN_VALUE;
+    for (int i = 0; i &lt; a.length; i++) {
+        sum += a[i];
+        if (i &gt;= k) sum -= a[i - k];
+        if (i &gt;= k - 1) best = Math.max(best, sum);
+    }
+    return best;
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>40 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="39" data-title="Sliding Window: Variable Size">
+            <div class="bk-inner bk-prose" data-p="39"><h2>Sliding Window: Variable Size</h2>
+<p><em>Expand <code>right</code> to include elements; shrink <code>left</code> with a <code>while</code> loop whenever the window breaks a constraint.</em></p>
+<pre class="code" data-run="java"><code class="language-java">// Longest Substring Without Repeating Characters: O(n)
+int lengthOfLongestSubstring(String s) {
+    int[] lastIdx = new int[128];
+    Arrays.fill(lastIdx, -1);
+    int left = 0, best = 0;
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        if (lastIdx[c] &gt;= left) left = lastIdx[c] + 1;
+        lastIdx[c] = right;
+        best = Math.max(best, right - left + 1);
+    }
+    return best;
+}</code></pre>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> When Sliding Window FAILS</div><p>Variable-size sliding window for "subarray sum = k" only works when all numbers are <strong>non-negative</strong> (so shrinking always decreases the sum). With negative numbers, use <strong>Prefix Sum + HashMap</strong> instead!</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>41 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="40" data-title="Prefix Sum + HashMap pattern">
+            <div class="bk-inner bk-prose" data-p="40"><h2>Prefix Sum + HashMap pattern</h2>
+<p><em>When an array has negative numbers and you need the count or longest subarray summing to <code>k</code>, combine Prefix Sums with a HashMap.</em></p>
+<p>Since <code>sum(L..R) = prefix[R] - prefix[L-1]</code>, we want <code>prefix[R] - prefix[L-1] == k</code>, which means looking up how many earlier prefixes equal <strong><code>prefix[R] - k</code></strong>.</p>
+<pre class="code" data-run="java"><code class="language-java">int subarraySumEqualsK(int[] nums, int k) {
+    Map&lt;Integer, Integer&gt; count = new HashMap&lt;&gt;();
+    count.put(0, 1); // empty prefix sum = 0 occurs once!
+    int sum = 0, ans = 0;
+    for (int x : nums) {
+        sum += x;
+        ans += count.getOrDefault(sum - k, 0);
+        count.put(sum, count.getOrDefault(sum, 0) + 1);
+    }
+    return ans;
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 9 — Trace <code>[1, 2, 3], k = 3</code></div><ol>
+<li data-step="0"><p>Init <code>map={0:1}</code>. Read 1: <code>sum=1</code>, look up <code>1-3=-2</code> (0) → <code>map={0:1, 1:1}</code>.</p></li>
+<li data-step="1"><p>Read 2: <code>sum=3</code>, look up <code>3-3=0</code> (+1 → ans=1) → <code>map={0:1, 1:1, 3:1}</code>.</p></li>
+<li data-step="2"><p>Read 3: <code>sum=6</code>, look up <code>6-3=3</code> (+1 → ans=2). <strong>Answer: 2</strong> (<code>[1,2]</code> and <code>[3]</code>).</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>42 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="41" data-title="Recursion: base case, trust &amp; call stack">
+            <div class="bk-inner bk-prose" data-p="41"><h2>Recursion: base case, trust &amp; call stack</h2>
+<p><em>Every valid recursive function needs two parts: a terminating <strong>base case</strong> and a recursive step that strictly shrinks toward it.</em></p>
+<pre class="code" data-run="java"><code class="language-java">// Binary exponentiation: compute x^n in O(log n) time!
+double fastPow(double x, long n) {
+    if (n == 0) return 1.0;
+    if (n &lt; 0) return 1.0 / fastPow(x, -n);
+    double half = fastPow(x, n / 2);
+    return (n % 2 == 0) ? half * half : half * half * x;
+}</code></pre>
+<aside class="bk-box bk-remember"><div class="bk-box-h"><span>🧠</span> StackOverflowError in Java</div><p>Java's default thread stack holds roughly 5,000–10,000 frames (and Java does <strong>not</strong> optimize tail recursion). If <code>n = 10⁵</code> in a linear recursion, convert it to an iterative loop.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>43 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="42" data-title="Backtracking: Subsets &amp; Permutations">
+            <div class="bk-inner bk-prose" data-p="42"><h2>Backtracking: Subsets &amp; Permutations</h2>
+<p><em>Backtracking builds candidates step-by-step: <strong>choose → explore → unchoose (undo)</strong>.</em></p>
+<figure class="bk-fig"><pre class="mermaid">graph TD
+  R["[]"] -->|pick 1| A["[1]"]
+  R -->|skip 1| B["[]"]
+  A -->|pick 2| C["[1,2]"]
+  A -->|skip 2| D["[1]"]
+  B -->|pick 2| E["[2]"]
+  B -->|skip 2| F["[]"]</pre></figure>
+<pre class="code" data-run="java"><code class="language-java">void subsets(int[] nums, int idx, List&lt;Integer&gt; cur, List&lt;List&lt;Integer&gt;&gt; res) {
+    if (idx == nums.length) {
+        res.add(new ArrayList&lt;&gt;(cur)); // copy cur!
+        return;
+    }
+    cur.add(nums[idx]);              // 1. choose
+    subsets(nums, idx + 1, cur, res);// 2. explore
+    cur.remove(cur.size() - 1);      // 3. unchoose
+    subsets(nums, idx + 1, cur, res);// skip
+}</code></pre>
+<p><strong>Complexities:</strong> All subsets of <code>n</code> items → <strong>O(n · 2ⁿ)</strong>; all permutations → <strong>O(n · n!)</strong>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>44 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="43" data-title="Backtracking on Constraints &amp; Grids">
+            <div class="bk-inner bk-prose" data-p="43"><h2>Backtracking on Constraints &amp; Grids</h2>
+<p><em>Unlike brute force, backtracking <strong>prunes</strong> invalid branches early—avoiding huge parts of the search tree.</em></p>
+<ul>
+<li><strong>Word Search on Grid:</strong> Mark cell temporarily (e.g., <code>board[r][c] = '#'</code>), recurse into 4 directions if next char matches, then restore <code>board[r][c] = origChar</code>.</li>
+<li><strong>N-Queens:</strong> Place one queen per row; skip any column <code>c</code> if <code>col[c]</code>, <code>diag1[r - c + n]</code>, or <code>diag2[r + c]</code> is already occupied—checking safety in <code>O(1)</code>!</li>
+</ul>
+<aside class="bk-box bk-tip"><div class="bk-box-h"><span>💡</span> Deduplicating subsets / combinations</div><p>Sort the input array first, and skip duplicates at the same recursion level with: <code>if (i &gt; start &amp;&amp; nums[i] == nums[i - 1]) continue;</code>.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>45 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="44" data-title="Greedy Algorithms: when greedy works vs fails">
+            <div class="bk-inner bk-prose" data-p="44"><h2>Greedy Algorithms: when greedy works vs fails</h2>
+<p><em>Greedy makes the locally best choice right now without looking back—fast (<code>O(n log n)</code>), but only valid when proved!</em></p>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 10 — Classic Counterexample: Coin Change</div><ol>
+<li data-step="0"><p>Coins: <code>{1, 3, 4}</code>, Target: <code>6</code>.</p></li>
+<li data-step="1"><p><strong>Greedy</strong> picks largest coin first: <code>4 + 1 + 1 = 3 coins</code>.</p></li>
+<li data-step="2"><p><strong>Optimal (DP)</strong> picks <code>3 + 3 = </code><strong>2 coins</strong>! So greedy fails on arbitrary coin systems.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div>
+<h3>When Greedy DOES work (Activity Selection)</h3>
+<p>To schedule the maximum non-overlapping meetings: <strong>sort by earliest END time</strong>, then greedily pick each meeting whose <code>start &gt;= lastEnd</code>. Sorting by start time or shortest duration can fail!</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>46 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="45" data-title="Greedy Classics: Merge Intervals &amp; Jump Game">
+            <div class="bk-inner bk-prose" data-p="45"><h2>Greedy Classics: Merge Intervals &amp; Jump Game</h2>
+<p><em>Sorting intervals by start time turns messy overlap checks into a single linear sweep.</em></p>
+<pre class="code" data-run="java"><code class="language-java">int[][] mergeIntervals(int[][] intervals) {
+    Arrays.sort(intervals, Comparator.comparingInt(a -&gt; a[0]));
+    List&lt;int[]&gt; res = new ArrayList&lt;&gt;();
+    for (int[] iv : intervals) {
+        if (res.isEmpty() || res.get(res.size() - 1)[1] &lt; iv[0]) {
+            res.add(iv);
+        } else {
+            res.get(res.size() - 1)[1] = Math.max(res.get(res.size() - 1)[1], iv[1]);
+        }
+    }
+    return res.toArray(new int[0][]);
+}</code></pre>
+<p><strong>Jump Game (O(n) Greedy):</strong> Track <code>farthest = Math.max(farthest, i + nums[i])</code>. If at any index <code>i &gt; farthest</code>, you're stuck → return <code>false</code>!</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>47 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="46" data-title="Dynamic Programming: Memoization vs Tabulation">
+            <div class="bk-inner bk-prose" data-p="46"><h2>Dynamic Programming: Memoization vs Tabulation</h2>
+<p><em>DP is simply recursion + caching when subproblems repeat (<strong>overlapping subproblems</strong>) and optimal answers combine (<strong>optimal substructure</strong>).</em></p>
+<table>
+<thead><tr><th>Approach</th><th>Direction</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td><strong>Memoization (Top-Down)</strong></td><td><code>n → 0</code></td><td>Write normal recursion, store results in <code>memo[i]</code> before returning</td></tr>
+<tr><td><strong>Tabulation (Bottom-Up)</strong></td><td><code>0 → n</code></td><td>Fill a <code>dp[]</code> table iteratively from base cases upward (no stack overflow!)</td></tr>
+</tbody>
+</table>
+<pre class="code" data-run="java"><code class="language-java">// Top-Down Memoized Fibonacci: O(n) time, O(n) space
+int fib(int n, int[] memo) {
+    if (n &lt;= 1) return n;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+}</code></pre>
+<aside class="bk-box bk-fact"><div class="bk-box-h"><span>📌</span> 4-Step DP Recipe</div><p>1. Define what <code>dp[i]</code> means in plain English. 2. Write the recurrence transition. 3. Set base cases. 4. Decide loop order (or optimize space).</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>48 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="47" data-title="1D DP: Climbing Stairs &amp; House Robber">
+            <div class="bk-inner bk-prose" data-p="47"><h2>1D DP: Climbing Stairs &amp; House Robber</h2>
+<p><em>When <code>dp[i]</code> depends only on the previous 1 or 2 states, you can compress <code>O(n)</code> array space down to <code>O(1)</code> variables.</em></p>
+<pre class="code" data-run="java"><code class="language-java">// House Robber: max sum with no two adjacent houses
+// Transition: dp[i] = max(skip: dp[i-1], rob: nums[i] + dp[i-2])
+int rob(int[] nums) {
+    int prev2 = 0, prev1 = 0;
+    for (int x : nums) {
+        int cur = Math.max(prev1, prev2 + x);
+        prev2 = prev1;
+        prev1 = cur;
+    }
+    return prev1;
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 11 — Trace House Robber on <code>[2, 7, 9, 3, 1]</code></div><ol>
+<li data-step="0"><p><code>x=2</code>: <code>max(0, 0+2)=2</code>. <code>x=7</code>: <code>max(2, 0+7)=7</code>.</p></li>
+<li data-step="1"><p><code>x=9</code>: <code>max(7, 2+9)=11</code>. <code>x=3</code>: <code>max(11, 7+3)=11</code>.</p></li>
+<li data-step="2"><p><code>x=1</code>: <code>max(11, 11+1)=</code><strong>12</strong> (rob 2 + 9 + 1).</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>49 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="48" data-title="1D DP: Coin Change &amp; Longest Increasing Subsequence">
+            <div class="bk-inner bk-prose" data-p="48"><h2>1D DP: Coin Change &amp; LIS</h2>
+<p><em>Coin Change minimizes coins needed for an amount; LIS finds the longest strictly increasing subsequence.</em></p>
+<pre class="code" data-run="java"><code class="language-java">// Coin Change: minimum coins to make amount (O(amount * coins.length))
+int coinChange(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, amount + 1); // sentinel "infinity"
+    dp[0] = 0;
+    for (int a = 1; a &lt;= amount; a++) {
+        for (int c : coins) {
+            if (c &lt;= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);
+        }
+    }
+    return dp[amount] &gt; amount ? -1 : dp[amount];
+}</code></pre>
+<p><strong>LIS:</strong> Standard DP sets <code>dp[i] = 1 + max(dp[j])</code> for <code>j &lt; i, a[j] &lt; a[i]</code> in <code>O(n²)</code>. Maintaining a tails array with Binary Search reduces LIS to <strong>O(n log n)</strong>!</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>50 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="49" data-title="2D DP: Grid Paths &amp; 0/1 Knapsack">
+            <div class="bk-inner bk-prose" data-p="49"><h2>2D DP: Grid Paths &amp; 0/1 Knapsack</h2>
+<p><em>Use 2D DP when the state depends on two changing parameters—such as <code>(item index i, remaining capacity w)</code>.</em></p>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="12">
+<text x="300" y="22" text-anchor="middle" font-weight="700" fill="#136E39">0/1 Knapsack DP Table: items (wt, val) = (1,1), (3,4), (4,5) · Capacity W = 5</text>
+<rect x="80" y="36" width="70" height="28" fill="#136E39"/><text x="115" y="54" text-anchor="middle" fill="#fff" font-weight="700">i / w</text>
+<rect x="150" y="36" width="60" height="28" fill="#136E39"/><text x="180" y="54" text-anchor="middle" fill="#fff">0</text>
+<rect x="210" y="36" width="60" height="28" fill="#136E39"/><text x="240" y="54" text-anchor="middle" fill="#fff">1</text>
+<rect x="270" y="36" width="60" height="28" fill="#136E39"/><text x="300" y="54" text-anchor="middle" fill="#fff">2</text>
+<rect x="330" y="36" width="60" height="28" fill="#136E39"/><text x="360" y="54" text-anchor="middle" fill="#fff">3</text>
+<rect x="390" y="36" width="60" height="28" fill="#136E39"/><text x="420" y="54" text-anchor="middle" fill="#fff">4</text>
+<rect x="450" y="36" width="60" height="28" fill="#136E39"/><text x="480" y="54" text-anchor="middle" fill="#fff">5</text>
+<rect x="80" y="64" width="70" height="26" fill="#F4FAF6" stroke="#ddd"/><text x="115" y="81" text-anchor="middle">(1,1)</text>
+<rect x="150" y="64" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="180" y="81" text-anchor="middle">0</text>
+<rect x="210" y="64" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="240" y="81" text-anchor="middle">1</text>
+<rect x="270" y="64" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="300" y="81" text-anchor="middle">1</text>
+<rect x="330" y="64" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="360" y="81" text-anchor="middle">1</text>
+<rect x="390" y="64" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="420" y="81" text-anchor="middle">1</text>
+<rect x="450" y="64" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="480" y="81" text-anchor="middle">1</text>
+<rect x="80" y="90" width="70" height="26" fill="#F4FAF6" stroke="#ddd"/><text x="115" y="107" text-anchor="middle">(3,4)</text>
+<rect x="150" y="90" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="180" y="107" text-anchor="middle">0</text>
+<rect x="210" y="90" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="240" y="107" text-anchor="middle">1</text>
+<rect x="270" y="90" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="300" y="107" text-anchor="middle">1</text>
+<rect x="330" y="90" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="360" y="107" text-anchor="middle">4</text>
+<rect x="390" y="90" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="420" y="107" text-anchor="middle">5</text>
+<rect x="450" y="90" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="480" y="107" text-anchor="middle">5</text>
+<rect x="80" y="116" width="70" height="26" fill="#F4FAF6" stroke="#ddd"/><text x="115" y="133" text-anchor="middle">(4,5)</text>
+<rect x="150" y="116" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="180" y="133" text-anchor="middle">0</text>
+<rect x="210" y="116" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="240" y="133" text-anchor="middle">1</text>
+<rect x="270" y="116" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="300" y="133" text-anchor="middle">1</text>
+<rect x="330" y="116" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="360" y="133" text-anchor="middle">4</text>
+<rect x="390" y="116" width="60" height="26" fill="#fff" stroke="#ddd"/><text x="420" y="133" text-anchor="middle">5</text>
+<rect x="450" y="116" width="60" height="26" fill="#D5F5E1" stroke="#1FAF5B" stroke-width="2"/><text x="480" y="133" text-anchor="middle" font-weight="700">6</text>
+<text x="300" y="162" text-anchor="middle" fill="#5E7464">Max value for W=5 is 6 (take wt 1 + wt 4 → val 1 + 5 = 6)</text>
+</svg></figure>
+<pre class="code" data-run="java"><code class="language-java">// 1D space-optimized 0/1 Knapsack: iterate capacity BACKWARDS!
+int knapsack(int[] wt, int[] val, int W) {
+    int[] dp = new int[W + 1];
+    for (int i = 0; i &lt; wt.length; i++)
+        for (int w = W; w &gt;= wt[i]; w--)
+            dp[w] = Math.max(dp[w], val[i] + dp[w - wt[i]]);
+    return dp[W];
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>51 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="50" data-title="2D DP on Strings: LCS &amp; Edit Distance">
+            <div class="bk-inner bk-prose" data-p="50"><h2>2D DP on Strings: LCS &amp; Edit Distance</h2>
+<p><em>String DP defines <code>dp[i][j]</code> as the answer for prefixes <code>s1[0..i-1]</code> and <code>s2[0..j-1]</code>.</em></p>
+<pre class="code" data-run="java"><code class="language-java">int lcs(String a, String b) {
+    int m = a.length(), n = b.length();
+    int[][] dp = new int[m + 1][n + 1];
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (a.charAt(i - 1) == b.charAt(j - 1))
+                dp[i][j] = 1 + dp[i - 1][j - 1];
+            else
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+    return dp[m][n];
+}</code></pre>
+<p><strong>Edit Distance (Levenshtein):</strong> When characters differ, take <code>1 + min(dp[i-1][j] /*delete*/, dp[i][j-1] /*insert*/, dp[i-1][j-1] /*replace*/)</code>. Time &amp; space: <code>O(m · n)</code>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>52 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="51" data-title="Bit Manipulation essentials">
+            <div class="bk-inner bk-prose" data-p="51"><h2>Bit Manipulation essentials</h2>
+<p><em>Four bitwise tricks appear frequently in MCQs and let you check parity, powers of two, or unique elements in <code>O(1)</code> space.</em></p>
+<table>
+<thead><tr><th>Expression</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>(n &amp; 1) == 1</code></td><td>Check if <code>n</code> is odd</td><td><code>5 &amp; 1 = 1</code></td></tr>
+<tr><td><code>n &gt; 0 &amp;&amp; (n &amp; (n - 1)) == 0</code></td><td>Check if <code>n</code> is a power of 2</td><td><code>8 &amp; 7 = 0</code></td></tr>
+<tr><td><code>n &amp;= (n - 1)</code></td><td>Clears the lowest set 1-bit (Brian Kernighan bit count)</td><td><code>12 (1100) → 8 (1000)</code></td></tr>
+<tr><td><code>a ^ a == 0, a ^ 0 == a</code></td><td>Find the single non-duplicate in an array of pairs</td><td>XOR all items!</td></tr>
+</tbody>
+</table>
+<pre class="code" data-run="java"><code class="language-java">int singleNumber(int[] nums) {
+    int ans = 0;
+    for (int x : nums) ans ^= x;
+    return ans;
+}</code></pre></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>53 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="52" data-title="Java DSA test survival tips">
+            <div class="bk-inner bk-prose" data-p="52"><h2>Java DSA test survival tips</h2>
+<p><em>Many Java submissions fail not on the algorithm, but on overflow, boxed comparisons, or slow I/O.</em></p>
+<ul>
+<li><strong>Integer overflow:</strong> Summing 10⁵ numbers up to 10⁹ overflows <code>int</code> (max ~<code>2.14 × 10⁹</code>). Use <code>long</code> for sums, prefix sums, and products.</li>
+<li><strong>Comparing <code>Integer</code> objects:</strong> <code>Integer a = 200, b = 200; a == b</code> is <strong>false</strong>! Always use <code>a.equals(b)</code> or unbox to <code>int</code>.</li>
+<li><strong>PQ / Sort comparator overflow:</strong> Never write <code>(a, b) -&gt; a - b</code> if numbers can be negative/large; use <code>Integer.compare(a, b)</code>.</li>
+<li><strong>Fast I/O:</strong> For 10⁵+ lines, use <code>BufferedReader</code> + <code>StringTokenizer</code> instead of <code>Scanner</code>, and append output to a <code>StringBuilder</code>.</li>
+</ul></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>54 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="53" data-title="Pattern recognition drill: clue → approach">
+            <div class="bk-inner bk-prose" data-p="53"><h2>Pattern recognition drill: clue → approach</h2>
+<p><em>In timed tests, spotting the pattern in the first 30 seconds saves half your coding time.</em></p>
+<table>
+<thead><tr><th>Problem Clue</th><th>First Pattern to Try</th></tr></thead>
+<tbody>
+<tr><td>Sorted array / pair sum / palindrome</td><td><strong>Two Pointers</strong> or <strong>Binary Search</strong></td></tr>
+<tr><td>Contiguous subarray / substring constraint</td><td><strong>Sliding Window</strong> (or <strong>Prefix Sum + HashMap</strong> if negatives)</td></tr>
+<tr><td>Top K / K-th smallest / merge K sorted lists</td><td><strong>Heap (<code>PriorityQueue</code>)</strong></td></tr>
+<tr><td>Next greater / smaller / matching brackets</td><td><strong>Monotonic Stack / Stack</strong></td></tr>
+<tr><td>Shortest path (unweighted / weighted ≥ 0)</td><td><strong>BFS</strong> / <strong>Dijkstra</strong></td></tr>
+<tr><td>Dependencies / course order</td><td><strong>Topological Sort (Kahn's)</strong></td></tr>
+<tr><td>"All combinations / permutations / subsets"</td><td><strong>Backtracking</strong></td></tr>
+<tr><td>"Number of ways" / "Min-Max cost" with choices</td><td><strong>Dynamic Programming</strong></td></tr>
+</tbody>
+</table></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>55 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="54" data-title="Practice Quiz 1: Complexity &amp; Data Structures">
+            <div class="bk-inner bk-prose" data-p="54"><h2>Practice Quiz 1: Complexity &amp; Data Structures</h2>
+<p><em>Test yourself before moving on—tap an option to check your reasoning.</em></p>
+<div class="bk-try"><div class="bk-try-h">Q1. Building a binary heap from an unsorted array of <code>n</code> elements using Floyd's bottom-up heapify takes:</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">O(n)</button><button type="button" class="bk-opt" data-ok="0">O(n log n)</button><button type="button" class="bk-opt" data-ok="0">O(log n)</button></div>
+<div class="bk-exp" hidden><p>Most nodes are near the bottom and sift down only 0–2 levels; the geometric sum converges to <code>O(n)</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q2. Which traversal of a Binary Search Tree yields elements in sorted order?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">Preorder</button><button type="button" class="bk-opt" data-ok="1">Inorder</button><button type="button" class="bk-opt" data-ok="0">Level-order</button></div>
+<div class="bk-exp" hidden><p>Inorder visits Left subtree (&lt; root), then Root, then Right subtree (&gt; root).</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q3. Time complexity of finding the K-th largest element in an array of size <code>n</code> using a min-heap of size <code>k</code>:</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">O(n log n)</button><button type="button" class="bk-opt" data-ok="1">O(n log k)</button><button type="button" class="bk-opt" data-ok="0">O(k log n)</button></div>
+<div class="bk-exp" hidden><p>Each of the <code>n</code> elements incurs at most one <code>O(log k)</code> heap operation.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>56 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="55" data-title="Practice Quiz 2: Searching, Sorting &amp; Graphs">
+            <div class="bk-inner bk-prose" data-p="55"><h2>Practice Quiz 2: Searching, Sorting &amp; Graphs</h2>
+<p><em>Check your grip on sorting stability, worst cases, and graph algorithms.</em></p>
+<div class="bk-try"><div class="bk-try-h">Q4. Which sorting algorithm runs in <code>O(n)</code> on an already-sorted array and is stable?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">Selection Sort</button><button type="button" class="bk-opt" data-ok="1">Insertion Sort</button><button type="button" class="bk-opt" data-ok="0">Heap Sort</button></div>
+<div class="bk-exp" hidden><p>Insertion Sort makes 1 comparison per element with zero shifts when sorted → <code>O(n)</code> and stable.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q5. Why does Dijkstra's algorithm fail when edges can have negative weights?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">A settled node might later be reached cheaper through a negative edge</button><button type="button" class="bk-opt" data-ok="0">PriorityQueue cannot store negative numbers</button><button type="button" class="bk-opt" data-ok="0">Adjacency lists do not support negative weights</button></div>
+<div class="bk-exp" hidden><p>Dijkstra greedily assumes once a vertex is popped from the min-heap, its shortest path is final—broken by negative edges.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q6. Which algorithm detects cycles in a directed graph while producing a valid dependency order?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">Prim's MST</button><button type="button" class="bk-opt" data-ok="1">Kahn's Topological Sort</button><button type="button" class="bk-opt" data-ok="0">Binary Search</button></div>
+<div class="bk-exp" hidden><p>If Kahn's algorithm processes fewer than <code>V</code> vertices, a directed cycle blocked the remaining indegrees from reaching 0.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>57 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="56" data-title="Practice Quiz 3: Patterns, Greedy &amp; DP">
+            <div class="bk-inner bk-prose" data-p="56"><h2>Practice Quiz 3: Patterns, Greedy &amp; DP</h2>
+<p><em>Final check on sliding window, greedy vs DP, and space optimization.</em></p>
+<div class="bk-try"><div class="bk-try-h">Q7. An array contains negative integers and you need to count subarrays with sum = <code>k</code>. Best approach?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">Variable-size Sliding Window</button><button type="button" class="bk-opt" data-ok="1">Prefix Sum + HashMap</button><button type="button" class="bk-opt" data-ok="0">Binary Search</button></div>
+<div class="bk-exp" hidden><p>Negative numbers break the monotonicity needed by sliding window; Prefix Sum + HashMap solves it in <code>O(n)</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q8. In 1D space-optimized 0/1 Knapsack, why must the inner capacity loop iterate backwards (<code>W</code> down to <code>wt[i]</code>)?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">So each item is used at most once instead of multiple times</button><button type="button" class="bk-opt" data-ok="0">To avoid ArrayIndexOutOfBoundsException</button><button type="button" class="bk-opt" data-ok="0">Because Java loops faster backwards</button></div>
+<div class="bk-exp" hidden><p>Going forwards reuses updated values from the same item (Unbounded Knapsack); going backwards reads the previous item's row.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q9. To schedule the maximum number of non-overlapping intervals, sort by:</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">Earliest start time</button><button type="button" class="bk-opt" data-ok="1">Earliest end time</button><button type="button" class="bk-opt" data-ok="0">Shortest duration</button></div>
+<div class="bk-exp" hidden><p>Finishing as early as possible leaves the maximum remaining room for future intervals.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>58 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="57" data-title="Master DSA Cheat Sheet">
+            <div class="bk-inner bk-prose" data-p="57"><h2>Master DSA Cheat Sheet</h2>
+<p><em>Review this page right before your test.</em></p>
+<table>
+<thead><tr><th>Algorithm / Structure</th><th>Time Complexity</th><th>Extra Space</th></tr></thead>
+<tbody>
+<tr><td>Binary Search</td><td><code>O(log n)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>Merge Sort / TimSort</td><td><code>O(n log n)</code> worst</td><td><code>O(n)</code></td></tr>
+<tr><td>Quick Sort</td><td><code>O(n log n)</code> avg, <code>O(n²)</code> worst</td><td><code>O(log n)</code></td></tr>
+<tr><td>Heap Sort</td><td><code>O(n log n)</code> worst</td><td><code>O(1)</code></td></tr>
+<tr><td>BFS / DFS / Topo Sort</td><td><code>O(V + E)</code></td><td><code>O(V)</code></td></tr>
+<tr><td>Dijkstra (Binary Heap)</td><td><code>O((V + E) log V)</code></td><td><code>O(V)</code></td></tr>
+<tr><td>DSU (Path Comp. + Rank)</td><td><code>O(α(n)) ≈ O(1)</code></td><td><code>O(V)</code></td></tr>
+<tr><td>Two Pointers / Sliding Window</td><td><code>O(n)</code></td><td><code>O(1)</code> / <code>O(k)</code></td></tr>
+<tr><td>0/1 Knapsack / LCS / Edit Dist</td><td><code>O(n · W)</code> / <code>O(m · n)</code></td><td><code>O(W)</code> / <code>O(m · n)</code></td></tr>
+</tbody>
+</table>
+<h3>Essential Java Imports &amp; Snippets</h3>
+<ul>
+<li>Stack / Queue / Deque: <code>Deque&lt;Integer&gt; dq = new ArrayDeque&lt;&gt;();</code></li>
+<li>Min-Heap / Max-Heap: <code>PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(Collections.reverseOrder());</code></li>
+<li>Primitive sort vs Object sort: <code>Arrays.sort(arr)</code> vs <code>Arrays.sort(arr, (a,b) -&gt; Integer.compare(a[0], b[0]))</code></li>
+<li>Safe mid &amp; safe compare: <code>lo + (hi - lo) / 2</code>, <code>Integer.compare(a, b)</code>, <code>str1.equals(str2)</code></li>
+</ul></div>
+            <div class="bk-foot"><span>Software Developer · Day 5 (Java)</span><span>59 / 60</span></div>
+        </section>
+
+        <section class="bk-page bk-end" data-density="hard" data-title="End of day">
+            <div class="bk-inner">
+                <div class="bk-daynum">🎉 Day 5 complete</div>
+                <h2>Ready for your DSA test</h2>
+                <p>Re-run the practice quizzes, review the Master Cheat Sheet, and trace sorting/BFS/DP examples by hand until every step feels automatic.</p>
+                <div class="bk-end-btns">
+                    <a class="bk-btn bk-btn-main" href="#" data-go="55">Practice Quiz 1 →</a>
+                    <a class="bk-btn" href="#" data-go="58">Master Cheat Sheet →</a>
+                    <a class="bk-btn" href="#" data-go="0">Back to Opener</a>
+                    <a class="bk-btn" href="Cs%20Fundamentals%20II.html">← CS Fundamentals II</a>
+                    <a class="bk-btn bk-btn-main" href="Code%20Output%20%26%20Coding%20Problems.html">Next: Code Output &amp; Coding Problems →</a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<nav class="bk-nav">
+    <button type="button" id="prev" class="bk-btn">◀ <span class="hide-xs">Previous</span></button>
+    <button type="button" id="tocBtn" class="bk-btn">☰ Contents</button>
+    <span id="pno" class="bk-pno">1 / 60</span>
+    <button type="button" id="next" class="bk-btn bk-btn-main"><span class="hide-xs">Next</span> ▶</button>
+</nav>
+
+<div id="toc" class="bk-drawer" hidden>
+    <div class="bk-drawer-card">
+        <div class="bk-drawer-h"><b>Day 5 contents</b><button type="button" id="tocClose" class="bk-x" aria-label="Close">✕</button></div>
+        <ol>
+            <li><a href="#" data-go="0">Chapter opener</a></li>
+            <li class="" data-li="1"><a href="#" data-go="1">Why DSA decides coding &amp; technical tests</a></li>
+            <li class="" data-li="2"><a href="#" data-go="2">Big-O, Big-Omega and Big-Theta</a></li>
+            <li class="" data-li="3"><a href="#" data-go="3">Time complexity of loops &amp; growth rates</a></li>
+            <li class="" data-li="4"><a href="#" data-go="4">Recursion &amp; recurrence relations</a></li>
+            <li class="" data-li="5"><a href="#" data-go="5">Space complexity &amp; call-stack memory</a></li>
+            <li class="" data-li="6"><a href="#" data-go="6">Amortized analysis &amp; constraint clues</a></li>
+            <li class="" data-li="7"><a href="#" data-go="7">Arrays, prefix sums &amp; 2D matrices</a></li>
+            <li class="" data-li="8"><a href="#" data-go="8">Strings &amp; StringBuilder in Java</a></li>
+            <li class="" data-li="9"><a href="#" data-go="9">Hash Maps &amp; Hash Sets</a></li>
+            <li class="" data-li="10"><a href="#" data-go="10">Linked Lists: singly, doubly &amp; sentinel nodes</a></li>
+            <li class="" data-li="11"><a href="#" data-go="11">Linked List classics: reverse, middle &amp; cycle</a></li>
+            <li class="" data-li="12"><a href="#" data-go="12">Stacks: LIFO, ArrayDeque &amp; parentheses</a></li>
+            <li class="" data-li="13"><a href="#" data-go="13">Monotonic Stack: Next Greater Element</a></li>
+            <li class="" data-li="14"><a href="#" data-go="14">Queues, Circular Queues &amp; Deques</a></li>
+            <li class="" data-li="15"><a href="#" data-go="15">Trees &amp; Binary Tree terminology</a></li>
+            <li class="" data-li="16"><a href="#" data-go="16">Binary Search Trees (BST)</a></li>
+            <li class="" data-li="17"><a href="#" data-go="17">Heaps &amp; Priority Queues</a></li>
+            <li class="" data-li="18"><a href="#" data-go="18">Top-K &amp; Running Median with Heaps</a></li>
+            <li class="" data-li="19"><a href="#" data-go="19">Tries (Prefix Trees)</a></li>
+            <li class="" data-li="20"><a href="#" data-go="20">Graphs &amp; representations (List vs Matrix)</a></li>
+            <li class="" data-li="21"><a href="#" data-go="21">Disjoint Set Union (Union-Find)</a></li>
+            <li class="" data-li="22"><a href="#" data-go="22">Picking the right Java data structure</a></li>
+            <li class="" data-li="23"><a href="#" data-go="23">Linear Search &amp; Binary Search template</a></li>
+            <li class="" data-li="24"><a href="#" data-go="24">Binary Search: Lower Bound &amp; Search on Answer</a></li>
+            <li class="" data-li="25"><a href="#" data-go="25">Rotated Sorted Array &amp; Peak Element</a></li>
+            <li class="" data-li="26"><a href="#" data-go="26">Elementary sorts: Bubble, Selection &amp; Insertion</a></li>
+            <li class="" data-li="27"><a href="#" data-go="27">Merge Sort: divide, conquer &amp; O(n) merge</a></li>
+            <li class="" data-li="28"><a href="#" data-go="28">Quick Sort: partitioning &amp; pivot trap</a></li>
+            <li class="" data-li="29"><a href="#" data-go="29">Heap Sort, Counting Sort &amp; Radix Sort</a></li>
+            <li class="" data-li="30"><a href="#" data-go="30">Sorting comparison &amp; Java Arrays.sort()</a></li>
+            <li class="" data-li="31"><a href="#" data-go="31">Tree traversals: Pre, In &amp; Postorder</a></li>
+            <li class="" data-li="32"><a href="#" data-go="32">Level-Order BFS &amp; Tree Height / Diameter</a></li>
+            <li class="" data-li="33"><a href="#" data-go="33">Graph BFS &amp; shortest path (unweighted)</a></li>
+            <li class="" data-li="34"><a href="#" data-go="34">Graph DFS, Connected Components &amp; Flood Fill</a></li>
+            <li class="" data-li="35"><a href="#" data-go="35">Cycle Detection &amp; Topological Sort (Kahn&#x27;s)</a></li>
+            <li class="" data-li="36"><a href="#" data-go="36">Shortest Path: Dijkstra&#x27;s Algorithm</a></li>
+            <li class="" data-li="37"><a href="#" data-go="37">Two Pointers: Opposite Ends</a></li>
+            <li class="" data-li="38"><a href="#" data-go="38">Two Pointers: Same Direction &amp; Partitioning</a></li>
+            <li class="" data-li="39"><a href="#" data-go="39">Sliding Window: Fixed Size</a></li>
+            <li class="" data-li="40"><a href="#" data-go="40">Sliding Window: Variable Size</a></li>
+            <li class="" data-li="41"><a href="#" data-go="41">Prefix Sum + HashMap pattern</a></li>
+            <li class="" data-li="42"><a href="#" data-go="42">Recursion: base case, trust &amp; call stack</a></li>
+            <li class="" data-li="43"><a href="#" data-go="43">Backtracking: Subsets &amp; Permutations</a></li>
+            <li class="" data-li="44"><a href="#" data-go="44">Backtracking on Constraints &amp; Grids</a></li>
+            <li class="" data-li="45"><a href="#" data-go="45">Greedy Algorithms: when greedy works vs fails</a></li>
+            <li class="" data-li="46"><a href="#" data-go="46">Greedy Classics: Merge Intervals &amp; Jump Game</a></li>
+            <li class="" data-li="47"><a href="#" data-go="47">Dynamic Programming: Memoization vs Tabulation</a></li>
+            <li class="" data-li="48"><a href="#" data-go="48">1D DP: Climbing Stairs &amp; House Robber</a></li>
+            <li class="" data-li="49"><a href="#" data-go="49">1D DP: Coin Change &amp; Longest Increasing Subsequence</a></li>
+            <li class="" data-li="50"><a href="#" data-go="50">2D DP: Grid Paths &amp; 0/1 Knapsack</a></li>
+            <li class="" data-li="51"><a href="#" data-go="51">2D DP on Strings: LCS &amp; Edit Distance</a></li>
+            <li class="" data-li="52"><a href="#" data-go="52">Bit Manipulation essentials</a></li>
+            <li class="" data-li="53"><a href="#" data-go="53">Java DSA test survival tips</a></li>
+            <li class="" data-li="54"><a href="#" data-go="54">Pattern recognition drill: clue → approach</a></li>
+            <li class="" data-li="55"><a href="#" data-go="55">Practice Quiz 1: Complexity &amp; Data Structures</a></li>
+            <li class="" data-li="56"><a href="#" data-go="56">Practice Quiz 2: Searching, Sorting &amp; Graphs</a></li>
+            <li class="" data-li="57"><a href="#" data-go="57">Practice Quiz 3: Patterns, Greedy &amp; DP</a></li>
+            <li class="" data-li="58"><a href="#" data-go="58">Master DSA Cheat Sheet</a></li>
+            <li><a href="#" data-go="59">Day 5 wrap-up</a></li>
+        </ol>
+        <div class="bk-drawer-days">
+            <a href="quant_apti.html">Quantitative Aptitude</a><a href="CS%20Fundamentals%20I.html">CS Fundamentals I</a><a href="Cs%20Fundamentals%20II.html">CS Fundamentals II</a><a href="Data%20Structures%20%26%20Algorithms.html" class="on">Data Structures &amp; Algorithms</a><a href="Code%20Output%20%26%20Coding%20Problems.html">Code Output &amp; Coding Problems</a>
+        </div>
+    </div>
+</div>
+
+<div id="hlbar" class="bk-hlbar" hidden>
+    <button type="button" data-c="yellow" class="sw sw-yellow" title="Yellow"></button>
+    <button type="button" data-c="green" class="sw sw-green" title="Green"></button>
+    <button type="button" data-c="pink" class="sw sw-pink" title="Pink"></button>
+    <button type="button" data-note="1" class="bk-hlnote">✎ Note</button>
+</div>
+<div id="hlpop" class="bk-hlpop" hidden><div class="t"></div><button type="button" class="del">Remove highlight</button></div>
+
+<script src="assets/page-flip.browser.js"></script>
+<script src="assets/highlight.min.js"></script>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/mermaid.min.js"></script>
+<script>
+window.BOOK = {
+    start: 0, total: 60, preview: false,
+    offlineKey: "bk-day5-dsa",
+    highlights: [],
+};
+</script>
+<script>
+(function () {
+    var B = window.BOOK, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    try {
+        var savedHl = store.get(B.offlineKey + '-hl');
+        if (savedHl) B.highlights = JSON.parse(savedHl);
+        var savedP = parseInt(store.get(B.offlineKey + '-page'), 10);
+        if (!isNaN(savedP)) B.start = savedP;
+        var savedSeen = JSON.parse(store.get(B.offlineKey + '-seen') || '[]');
+        savedSeen.forEach(function (idx) { var li = $('#toc li[data-li="' + idx + '"]'); if (li) li.classList.add('seen'); });
+    } catch (e) {}
+    function saveHighlightsLocal() {
+        var items = [];
+        $$('mark.hl').forEach(function (m) {
+            var id = m.dataset.id;
+            if (!id || items.some(function (x) { return x.id === id; })) return;
+            var root = m.closest('[data-p]');
+            var allText = $$('mark.hl[data-id="' + id + '"]').map(function (x) { return x.textContent; }).join('');
+            var color = (m.className.match(/hl-(yellow|green|pink)/) || [])[1] || 'yellow';
+            items.push({ id: id, page: root ? +root.dataset.p : 0, quote: allText, color: color, note: m.dataset.note || null });
+        });
+        store.set(B.offlineKey + '-hl', JSON.stringify(items));
+    }
+
+    /* ---------- in-page widgets (before the book is built, so everything is measured while visible) ---------- */
+    if (window.hljs) $$('.bk-prose pre code').forEach(function (c) { if (!c.classList.contains('language-text')) hljs.highlightElement(c); });
+
+    $$('.bk-steps').forEach(function (s) {
+        var li = $$('li', s), btn = $('.bk-reveal', s), all = $('.bk-reveal-all', s), row = $('.bk-reveal-row', s), i = 1;
+        if (li.length < 2) { row.style.display = 'none'; return; }
+        li.forEach(function (l, k) { if (k > 0) l.classList.add('hid'); });
+        var label = function () { btn.textContent = 'Show next step ▸ (' + i + '/' + li.length + ')'; };
+        btn.addEventListener('click', function () { li[i].classList.remove('hid'); i++; if (i >= li.length) row.style.display = 'none'; else label(); });
+        all.addEventListener('click', function () { li.forEach(function (l) { l.classList.remove('hid'); }); row.style.display = 'none'; });
+        label();
+    });
+
+    $$('.bk-try').forEach(function (t) {
+        $$('.bk-opt', t).forEach(function (o) {
+            o.addEventListener('click', function () {
+                if (t.dataset.done) return; t.dataset.done = 1;
+                $$('.bk-opt', t).forEach(function (x) { if (x.dataset.ok === '1') x.classList.add('ok'); });
+                if (o.dataset.ok !== '1') o.classList.add('bad');
+                var e = $('.bk-exp', t); if (e) e.hidden = false;
+            });
+        });
+    });
+
+    $$('pre[data-run]').forEach(function (pre) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'bk-run'; b.textContent = '📋 Copy';
+        pre.appendChild(b);
+        b.addEventListener('click', function () {
+            var txt = $('code', pre).innerText;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(function () { b.textContent = '✓ Copied'; setTimeout(function () { b.textContent = '📋 Copy'; }, 1400); }).catch(function () {});
+            }
+        });
+    });
+
+    function charts() {
+        var cs = $$('canvas[data-chart]'); if (!cs.length || !window.Chart) return Promise.resolve();
+        return Promise.resolve().then(function () {
+            var pal = ['#1FAF5B', '#FFC233', '#54B5F6', '#E5484D', '#0F542C', '#9DAEA1'];
+            cs.forEach(function (c) {
+                try {
+                    var cfg = JSON.parse(c.dataset.chart);
+                    (cfg.data && cfg.data.datasets || []).forEach(function (d, i) {
+                        if (!d.backgroundColor) d.backgroundColor = (cfg.type === 'pie' || cfg.type === 'doughnut') ? pal : pal[i % pal.length];
+                        if (!d.borderColor && cfg.type === 'line') d.borderColor = pal[i % pal.length];
+                    });
+                    cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: false }, cfg.options || {});
+                    new Chart(c, cfg);
+                } catch (e) {}
+            });
+        });
+    }
+    function mermaids() {
+        if (!$('.mermaid') || !window.mermaid) return Promise.resolve();
+        return Promise.resolve().then(function () {
+            mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'strict', themeVariables: { primaryColor: '#D5F5E1', primaryBorderColor: '#1FAF5B', primaryTextColor: '#11261B', lineColor: '#136E39', fontFamily: 'Inter, sans-serif', fontSize: '15px' } });
+            return mermaid.run({ querySelector: '.mermaid' }).catch(function () {});
+        });
+    }
+
+    /* ---------- highlights ---------- */
+    function textNodes(root) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, a = []; while ((n = w.nextNode())) a.push(n); return a; }
+    function wrapQuote(root, quote, attrs) {
+        var nodes = textNodes(root), full = '', map = [];
+        nodes.forEach(function (n) { map.push([n, full.length]); full += n.nodeValue; });
+        var norm = function (s) { return s.replace(/\s+/g, ' '); }, idx = norm(full).indexOf(norm(quote));
+        if (idx < 0) return false;
+        // map normalised index back: rebuild with a cursor walk
+        var pos = 0, start = -1, end = -1, ni = 0, prevSpace = false;
+        for (var i = 0; i < full.length; i++) {
+            var sp = /\s/.test(full[i]);
+            if (sp && prevSpace) continue;
+            if (pos === idx && start < 0) start = i;
+            pos++; prevSpace = sp;
+            if (pos === idx + norm(quote).length) { end = i + 1; break; }
+        }
+        if (start < 0 || end < 0) return false;
+        var made = [];
+        map.forEach(function (m) {
+            var n = m[0], s = m[1], e = s + n.nodeValue.length;
+            if (e <= start || s >= end) return;
+            var a = Math.max(start, s) - s, b = Math.min(end, e) - s;
+            if (!n.nodeValue.slice(a, b).trim()) return;
+            var r = document.createRange(); r.setStart(n, a); r.setEnd(n, b);
+            var mk = document.createElement('mark'); mk.className = 'hl hl-' + attrs.color; mk.dataset.id = attrs.id || '';
+            if (attrs.note) mk.dataset.note = attrs.note;
+            try { r.surroundContents(mk); made.push(mk); } catch (x) {}
+        });
+        return made.length > 0;
+    }
+    (B.highlights || []).forEach(function (h) { var root = $('[data-p="' + h.page + '"]'); if (root) wrapQuote(root, h.quote, h); });
+
+    var bar = $('#hlbar'), pop = $('#hlpop'), pending = null;
+    function selInfo() {
+        var s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
+        var r = s.getRangeAt(0), root = (r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement).closest('[data-p]');
+        var q = s.toString().trim(); if (!root || q.length < 2) return null;
+        return { root: root, quote: q.slice(0, 600), rect: r.getBoundingClientRect() };
+    }
+    function showBar() {
+        var i = selInfo(); if (!i) { bar.hidden = true; return; }
+        pending = i; bar.hidden = false;
+        var top = i.rect.top - 52; if (top < 60) top = i.rect.bottom + 10;
+        bar.style.top = top + 'px'; bar.style.left = Math.max(8, Math.min(window.innerWidth - 220, i.rect.left + i.rect.width / 2 - 100)) + 'px';
+    }
+    document.addEventListener('mouseup', function () { setTimeout(showBar, 10); });
+    document.addEventListener('selectionchange', function () { clearTimeout(window.__hlT); window.__hlT = setTimeout(showBar, 450); });
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || !pending) return;
+        var color = b.dataset.c || 'yellow', note = null;
+        if (b.dataset.note) { note = prompt('Your note for this highlight:'); if (note === null) return; }
+        var p = pending, page = +p.root.dataset.p; pending = null; bar.hidden = true; window.getSelection().removeAllRanges();
+        var hid = 'hl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); wrapQuote(p.root, p.quote, { id: hid, color: color, note: note }); saveHighlightsLocal();
+    });
+    document.addEventListener('click', function (e) {
+        var m = e.target.closest('mark.hl');
+        if (!m) { if (!e.target.closest('#hlpop')) pop.hidden = true; return; }
+        var r = m.getBoundingClientRect(); pop.hidden = false;
+        $('.t', pop).textContent = m.dataset.note ? '✎ ' + m.dataset.note : 'Highlighted';
+        pop.style.top = Math.min(window.innerHeight - 120, r.bottom + 8) + 'px'; pop.style.left = Math.max(8, Math.min(window.innerWidth - 290, r.left)) + 'px';
+        pop.dataset.id = m.dataset.id;
+    });
+    $('.del', pop).addEventListener('click', function () {
+        var id = pop.dataset.id; pop.hidden = true; if (!id) return;
+        $$('mark.hl[data-id="' + id + '"]').forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); });
+        saveHighlightsLocal();
+    });
+
+    document.addEventListener('click', function (e) {
+        var f = e.target.closest('.bk-fig'); if (!f || f.querySelector('canvas')) return;
+        var svg = f.querySelector('svg'); if (!svg) return;
+        var z = document.createElement('div'); z.className = 'bk-zoom';
+        z.innerHTML = '<button type="button" class="x">✕ Close</button><div></div>'; z.lastChild.appendChild(svg.cloneNode(true));
+        z.addEventListener('click', function (ev) { if (ev.target === z || ev.target.classList.contains('x')) z.remove(); });
+        document.body.appendChild(z);
+    });
+
+    /* ---------- the book ---------- */
+    var mode = store.get('bk-mode') === '2' && window.innerWidth >= 1100 ? 2 : 1;
+    $('#modeLbl').textContent = mode === 2 ? '2 pages' : '1 page';
+    if (window.innerWidth < 1100) $('#modeBtn').style.display = 'none';
+    var hashP = parseInt((location.hash.match(/p=(\d+)/) || [])[1], 10);
+    var startAt = isNaN(hashP) ? (B.start || 0) : hashP;
+    var el = $('#book'), stage = $('.bk-stage'), pf = null;
+
+    Promise.all([mermaids(), charts()]).then(build);
+
+    function build() {
+        var w = stage.clientWidth - 16, h = stage.clientHeight - 16;
+        var pw = Math.floor(Math.min(mode === 2 ? w / 2 : w, mode === 2 ? 700 : 820)), ph = Math.floor(h);
+        el.classList.add('ready'); el.style.width = (pw * mode) + 'px'; el.style.height = ph + 'px';
+        pf = new St.PageFlip(el, {
+            width: pw, height: ph, size: 'fixed', usePortrait: true, showCover: false, autoSize: false,
+            maxShadowOpacity: 0.45, mobileScrollSupport: true, flippingTime: 650, startPage: Math.min(startAt, B.total - 1),
+            useMouseEvents: matchMedia('(pointer: coarse)').matches, swipeDistance: 40, showPageCorners: true, disableFlipByClick: true,
+        });
+        pf.loadFromHTML($$('.bk-page', el));
+        pf.on('flip', function (e) { onPage(e.data); });
+        pf.on('changeState', function (e) { if (e.data === 'flipping') flipSound(); });
+        onPage(pf.getCurrentPageIndex());
+        hint();
+    }
+
+    var actx = null, muted = store.get('bk-mute') === '1';
+    function flipSound() {
+        if (muted) return;
+        try {
+            actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+            var sr = actx.sampleRate, dur = 0.42, len = Math.floor(sr * dur), buf = actx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+            // paper: soft brown-ish noise with a swell, plus a few tiny crinkles, then the page "settling"
+            var last = 0;
+            for (var k = 0; k < len; k++) {
+                var t = k / len, w = Math.random() * 2 - 1;
+                last = (last + 0.09 * w) / 1.09;                       // darker, paper-like noise
+                var swell = Math.sin(Math.PI * Math.min(1, t / 0.75));  // rise and fall of the swish
+                var env = Math.pow(swell, 1.6) * (t < 0.75 ? 1 : Math.max(0, 1 - (t - 0.75) / 0.25));
+                var crinkle = 0;   // no crinkle clicks: they sounded harsh
+                d[k] = (last * 3.2 + crinkle) * env;
+            }
+            var src = actx.createBufferSource(); src.buffer = buf;
+            var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+            var now = actx.currentTime;
+            bp.frequency.setValueAtTime(500, now);
+            bp.frequency.exponentialRampToValueAtTime(1700, now + dur * 0.55);  // the swish sweeps up as the page lifts
+            bp.frequency.exponentialRampToValueAtTime(800, now + dur);
+            var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 250;
+            var lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;   // take the hiss off the top
+            var g = actx.createGain(); g.gain.value = 0.16;   // soft: about a quarter of the old level
+            src.connect(bp); bp.connect(hp); hp.connect(lp); lp.connect(g); g.connect(actx.destination); src.start(now);
+            // soft landing of the page
+            var o = actx.createOscillator(), og = actx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(140, now + dur * 0.78); o.frequency.exponentialRampToValueAtTime(70, now + dur);
+            og.gain.setValueAtTime(0.0001, now); og.gain.setValueAtTime(0.0001, now + dur * 0.78);
+            og.gain.exponentialRampToValueAtTime(0.025, now + dur * 0.82); og.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.08);
+            o.connect(og); og.connect(actx.destination); o.start(now); o.stop(now + dur + 0.1);
+        } catch (e) {}
+    }
+    var sb = $('#soundBtn');
+    if (sb) { sb.textContent = muted ? '🔇' : '🔊'; sb.addEventListener('click', function () { muted = !muted; store.set('bk-mute', muted ? '1' : '0'); sb.textContent = muted ? '🔇' : '🔊'; if (!muted) flipSound(); }); }
+
+    var saveT;
+    function onPage(i) {
+        $('#pno').textContent = (i + 1) + ' / ' + B.total;
+        $('#bar').style.width = Math.round((i + 1) / B.total * 100) + '%';
+        $('#prev').disabled = i <= 0; $('#next').disabled = i >= B.total - (mode === 2 ? 2 : 1);
+        $$('#toc li').forEach(function (l) { l.classList.toggle('cur', +(l.dataset.li || -1) === i); });
+        var li = $('#toc li[data-li="' + i + '"]'); if (li) li.classList.add('seen');
+        history.replaceState(null, '', '#p=' + i);
+        bar.hidden = true; pop.hidden = true;
+        store.set(B.offlineKey + '-page', String(i));
+        try {
+            var seenArr = JSON.parse(store.get(B.offlineKey + '-seen') || '[]');
+            if (seenArr.indexOf(i) < 0) { seenArr.push(i); store.set(B.offlineKey + '-seen', JSON.stringify(seenArr)); }
+        } catch (e) {}
+    }
+    function go(n) { if (!pf) return; n = Math.max(0, Math.min(B.total - 1, n)); pf.flip(n); }
+    $('#prev').addEventListener('click', function () { pf && pf.flipPrev(); });
+    $('#next').addEventListener('click', function () { pf && pf.flipNext(); });
+    document.addEventListener('keydown', function (e) {
+        if (/input|textarea/i.test(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pf && pf.flipNext(); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pf && pf.flipPrev(); }
+        if (e.key === 'Escape') $('#toc').hidden = true;
+    });
+    ['touchstart', 'mousedown', 'pointerdown'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('.bk-mini-toc a')) e.stopPropagation(); }, true);
+    });
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); $('#toc').hidden = true;
+        var n = +a.dataset.go; if (pf) { pf.turnToPage(n); onPage(n); }
+    });
+    $('#tocBtn').addEventListener('click', function () { $('#toc').hidden = false; var c = $('#toc li.cur'); if (c) c.scrollIntoView({ block: 'center' }); });
+    $('#tocClose').addEventListener('click', function () { $('#toc').hidden = true; });
+    $('#toc').addEventListener('click', function (e) { if (e.target.id === 'toc') $('#toc').hidden = true; });
+    $('#modeBtn').addEventListener('click', function () {
+        store.set('bk-mode', mode === 2 ? '1' : '2');
+        location.hash = 'p=' + (pf ? pf.getCurrentPageIndex() : 0); location.reload();
+    });
+    // a text selection must never start a page turn
+    stage.addEventListener('touchstart', function (e) { var s = window.getSelection(); if ((s && !s.isCollapsed) || e.target.closest('button,a,pre,table,.bk-fig')) e.stopPropagation(); }, true);
+    stage.addEventListener('mousedown', function (e) { if (e.target.closest('button,a')) e.stopPropagation(); }, true);
+    var lastW = window.innerWidth, rT;
+    window.addEventListener('resize', function () {
+        clearTimeout(rT); rT = setTimeout(function () {
+            if (Math.abs(window.innerWidth - lastW) < 80 && pf) return;
+            location.hash = 'p=' + (pf ? pf.getCurrentPageIndex() : 0); location.reload();
+        }, 400);
+    });
+
+    function hint() {
+        if (store.get('bk-hint')) { $('#next').classList.add('bk-nudge'); return; }
+        $('#hint').hidden = false;
+        $('#hintOk').addEventListener('click', function () { $('#hint').hidden = true; store.set('bk-hint', '1'); $('#next').classList.add('bk-nudge'); });
+    }
+})();
+</script>
+</body>
+</html>

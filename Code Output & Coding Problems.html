@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Day 6 · Code Output &amp; Coding Problems · Offline Study Book</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/github.min.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+:root{--paper:#FFFDF7;--paper-edge:#EFE8D6;--ink:#1d2a22;--muted:#5E7464;--g:#1FAF5B;--g7:#136E39;--g1:#D5F5E1;--y:#FFC233;--y1:#FFF4CC;--b1:#E3F2FD;--r:#E5484D;--r1:#FDECEC;--desk:#E9EFE9}
+html,body{height:100%}
+.bk-body{margin:0;background:var(--desk);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.bk-top{position:relative;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #dfe8e1;z-index:5}
+.bk-back{font-weight:600;color:var(--g7);text-decoration:none;white-space:nowrap}
+.bk-top-title{flex:1;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-top-tools{display:flex;gap:8px}
+.bk-tool{font:600 13px Inter,sans-serif;color:var(--ink);background:#F4FAF6;border:1px solid #D5F5E1;border-radius:999px;padding:7px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bk-progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}.bk-progress i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.bk-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;min-height:0;position:relative}
+.bk-stage{overflow:hidden}.bk-book{margin:0 auto}.bk-book:not(.ready){position:absolute;left:0;top:0;width:100%;visibility:hidden}.bk-book:not(.ready) .bk-page{height:600px}
+.bk-page{background:var(--paper);box-shadow:inset 0 0 0 1px var(--paper-edge);overflow:hidden;display:flex;flex-direction:column}
+.bk-page.--left{background:linear-gradient(to left,#efe7d3 0,var(--paper) 18px)}
+.bk-page.--right{background:linear-gradient(to right,#efe7d3 0,var(--paper) 18px)}
+.bk-inner{position:absolute;top:0;left:0;right:0;bottom:34px;overflow-y:auto;padding:28px 30px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.bk-foot{position:absolute;left:0;right:0;bottom:0;height:34px;box-sizing:border-box;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:6px 30px 10px;border-top:1px solid #eee6d2;letter-spacing:.02em}
+.bk-nav{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dfe8e1}
+.bk-btn{font:700 15px Inter,sans-serif;padding:12px 18px;border-radius:14px;border:2px solid #A8EBC4;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.bk-btn-main{background:var(--g);border-color:var(--g);color:#fff}
+.bk-btn:disabled{opacity:.4;cursor:default}
+.bk-pno{font:600 13px Inter;color:var(--muted);min-width:64px;text-align:center}
+/* typography */
+.bk-prose{font-size:16.5px;line-height:1.7}
+.bk-prose h2{font-family:Fraunces,Georgia,serif;font-size:27px;line-height:1.2;color:var(--g7);margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--y);display:inline-block}
+.bk-prose h2+p>em:only-child,.bk-prose h2+p em:first-child{color:var(--muted)}
+.bk-prose h3{font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--ink);margin:22px 0 6px}
+.bk-prose h4{font-size:16px;margin:16px 0 4px}
+.bk-prose p{margin:10px 0}
+.bk-prose ul,.bk-prose ol{padding-left:22px;margin:10px 0}.bk-prose li{margin:4px 0}
+.bk-prose ul li::marker{color:var(--g)}
+.bk-prose strong{color:#0b2015}
+.bk-prose table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+.bk-prose th{background:var(--g7);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+.bk-prose td{padding:7px 10px;border-bottom:1px solid #e7e0cc;vertical-align:top}
+.bk-prose tr:nth-child(even) td{background:#f8f4e8}
+.bk-prose code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#f1ede1;padding:1px 5px;border-radius:5px}
+.bk-prose pre{background:#f7f5ee;border:1px solid #e7e0cc;border-radius:12px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.55;position:relative}
+.bk-prose pre code{background:none;padding:0}
+.bk-prose pre code.language-text{color:#136E39}
+.bk-prose blockquote{border-left:4px solid var(--g);margin:12px 0;padding:4px 14px;color:var(--muted);font-style:italic}
+.bk-prose hr{border:0;border-top:1px dashed #d8cfb6;margin:18px 0}
+.bk-run{position:absolute;top:6px;right:6px;font:700 12px Inter;background:var(--g);color:#fff;border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
+.bk-runout{margin:-6px 0 12px;background:#0f1f16;color:#cfeedd;border-radius:0 0 12px 12px;padding:10px 14px;font:13px 'JetBrains Mono',monospace;white-space:pre-wrap}
+.bk-fig{margin:16px 0;text-align:center;background:#fff;border:1px solid #eee6d2;border-radius:14px;padding:12px}
+.bk-fig svg{max-width:100%;height:auto}
+.bk-chart{position:relative;height:280px;width:100%}
+.bk-fig .mermaid{background:none;border:0;padding:0}
+.bk-fig{cursor:zoom-in}.bk-zoom{position:fixed;inset:0;z-index:40;background:rgba(10,26,18,.85);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}.bk-zoom>div{background:#fff;border-radius:14px;padding:14px;width:min(1100px,100%);max-height:100%;overflow:auto}.bk-zoom svg{width:100%;height:auto;min-width:640px}.bk-zoom .x{position:fixed;top:12px;right:12px;font:700 15px Inter;background:#fff;border:0;border-radius:999px;padding:8px 14px}
+/* boxes */
+.bk-box{border-radius:14px;padding:12px 16px 6px;margin:16px 0;border:1.5px solid;font-size:15.5px}
+.bk-box-h{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;display:flex;gap:6px;align-items:center}
+.bk-box p:first-of-type{margin-top:4px}
+.bk-fact{background:var(--g1);border-color:#73DC9F}.bk-fact .bk-box-h{color:var(--g7)}
+.bk-tip{background:var(--y1);border-color:#FFD86B}.bk-tip .bk-box-h{color:#8a6100}
+.bk-trap{background:var(--r1);border-color:#f3a6a8}.bk-trap .bk-box-h{color:#b4282d}
+.bk-remember{background:var(--b1);border-color:#9fd0f7}.bk-remember .bk-box-h{color:#155e93}
+.bk-seen{background:#F3EEFF;border-color:#c9b7f5}.bk-seen .bk-box-h{color:#5b3ab0}
+.bk-steps{border:1.5px dashed #73DC9F;border-radius:14px;padding:12px 16px;margin:16px 0;background:#fff}
+.bk-steps-h{font-weight:700;color:var(--g7);margin-bottom:4px}
+.bk-steps ol{margin:6px 0}.bk-steps li.hid{display:none}.bk-steps li p{margin:4px 0}
+.bk-reveal{font:700 13px Inter;background:var(--g1);color:var(--g7);border:0;border-radius:10px;padding:8px 12px;cursor:pointer;margin-top:4px}
+.bk-reveal-row{display:flex;flex-wrap:wrap;gap:8px}.bk-reveal-all{font:700 13px Inter;background:#fff;color:var(--g7);border:1.5px solid #A8EBC4;border-radius:10px;padding:8px 12px;cursor:pointer;margin-top:4px}
+.bk-try{border-radius:14px;padding:12px 16px;margin:18px 0;background:#fff;border:2px solid var(--y);box-shadow:0 6px 16px -10px rgba(229,162,10,.6)}
+.bk-try-h{font-weight:800;color:#8a6100;font-size:14px}
+.bk-opts{display:grid;gap:8px;margin-top:8px}
+.bk-opt{text-align:left;font:500 15px Inter;padding:10px 12px;border-radius:10px;border:1.5px solid #e7e0cc;background:#fffdf7;cursor:pointer}
+.bk-opt.ok{background:var(--g1);border-color:var(--g);font-weight:700}.bk-opt.bad{background:var(--r1);border-color:var(--r);text-decoration:line-through}
+.bk-exp{margin-top:8px;font-size:14.5px;color:#2E4536;background:#F4FAF6;border-radius:10px;padding:6px 12px}
+/* opener / end */
+.bk-opener .bk-inner,.bk-end .bk-inner{bottom:0;background:radial-gradient(circle at 85% 10%,#FFF4CC 0,transparent 40%),radial-gradient(circle at 0 100%,#D5F5E1 0,transparent 45%);display:flex;flex-direction:column}
+.bk-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g7)}
+.bk-daynum{font-family:Fraunces,Georgia,serif;font-size:20px;color:#8a6100;margin-top:18px}
+.bk-opener h1,.bk-end h2{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.15;margin:6px 0 10px;color:#0b2015}
+.bk-meta{color:var(--muted);font-weight:600}
+.bk-goals{background:#fff;border:1px solid #e7e0cc;border-radius:14px;padding:12px 16px;margin:18px 0}
+.bk-goals-h{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--g7)}
+.bk-goals ul{list-style:none;padding:0;margin:8px 0 0}.bk-goals li{margin:5px 0}
+.bk-toc-box{margin-top:14px;border:1px solid #d7e9dd;border-radius:14px;padding:12px 14px;background:#fff}
+.bk-mini-toc{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:18px}
+.bk-mini-toc li{break-inside:avoid}
+.bk-mini-toc a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.bk-mini-toc a:hover{background:#eef8f1;color:var(--g7)}
+.bk-mini-toc .n{flex:none;width:22px;height:22px;border-radius:50%;background:#e3f4e9;color:var(--g7);font-size:12px;font-weight:800;display:grid;place-items:center}
+.bk-mini-toc .t{flex:1;min-width:0;text-decoration:underline;text-decoration-color:#bfe3cb;text-underline-offset:3px}
+.bk-mini-toc .pg{flex:none;font-size:12px;color:var(--muted);font-weight:600}
+.bk-toc-more{margin-top:6px;background:none;border:0;padding:6px 8px;color:var(--g7);font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:underline}
+.bk-mini-toc .locked a{color:var(--muted)}.bk-mini-toc .locked .t{text-decoration:none}
+.bk-for{margin-top:auto;padding-top:16px;font-size:12px;color:var(--muted)}
+.bk-end-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+/* drawer */
+.bk-drawer{position:fixed;inset:0;background:rgba(10,26,18,.45);z-index:20;display:flex;justify-content:flex-start}
+.bk-drawer[hidden]{display:none}
+.bk-drawer-card{background:#fff;width:min(380px,88vw);height:100%;overflow-y:auto;padding:16px 18px}
+.bk-drawer-h{display:flex;justify-content:space-between;align-items:center;font-size:17px;margin-bottom:8px}
+.bk-x{border:0;background:#F4FAF6;border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.bk-drawer ol{padding-left:22px}.bk-drawer li{margin:2px 0}
+.bk-drawer li a{display:block;padding:8px 6px;border-radius:8px;color:var(--ink);text-decoration:none}
+.bk-drawer li a:hover,.bk-drawer li.cur a{background:var(--g1)}
+.bk-drawer li.seen a::after{content:" ✓";color:var(--g)}
+.bk-drawer-days{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;border-top:1px solid #eee;padding-top:12px}
+.bk-drawer-days a{font:600 13px Inter;padding:6px 10px;border-radius:999px;border:1px solid #A8EBC4;color:var(--ink);text-decoration:none}.bk-drawer-days a.on{background:var(--g);color:#fff;border-color:var(--g)}
+/* hint */
+.bk-hint{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;background:rgba(10,26,18,.35)}
+.bk-hint[hidden]{display:none}
+.bk-hint-card{background:#fff;border-radius:20px;padding:22px 24px;max-width:320px;text-align:center;box-shadow:0 20px 50px -20px rgba(0,0,0,.4)}
+.bk-hint-card .small{font-size:13px;color:var(--muted)}
+.bk-hand{font-size:44px;animation:swipe 1.6s ease-in-out infinite}
+@keyframes swipe{0%{transform:translateX(40px)}60%{transform:translateX(-40px);opacity:1}100%{transform:translateX(-40px);opacity:0}}
+.bk-nudge{animation:nudge 1.2s ease-in-out 3}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+/* highlights */
+mark.hl{border-radius:3px;padding:0 1px;cursor:pointer;color:inherit}
+mark.hl-yellow{background:#FFE58A}mark.hl-green{background:#B9F0CF}mark.hl-pink{background:#FFC9DD}
+mark.hl[data-note]::after{content:"✎";font-size:11px;vertical-align:super;color:#8a6100}
+.bk-hlbar{position:fixed;z-index:30;display:flex;gap:6px;background:#11261B;padding:6px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.bk-hlbar[hidden],.bk-hlpop[hidden]{display:none}
+.sw{width:30px;height:30px;border-radius:999px;border:2px solid #fff;cursor:pointer}.sw-yellow{background:#FFE58A}.sw-green{background:#B9F0CF}.sw-pink{background:#FFC9DD}
+.bk-hlnote{font:700 13px Inter;background:#fff;border:0;border-radius:8px;padding:0 10px;cursor:pointer}
+.bk-hlpop{position:fixed;z-index:30;background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px 12px;max-width:280px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);font-size:14px}
+.bk-hlpop .del{margin-top:8px;font:600 13px Inter;border:0;background:var(--r1);color:#b4282d;border-radius:8px;padding:6px 10px;cursor:pointer}
+@media (max-width:640px){.hide-sm{display:none}.bk-inner{padding:20px 18px 10px}.bk-foot{padding:6px 18px 8px}.bk-prose{font-size:16px}.bk-prose h2{font-size:23px}.bk-opener h1,.bk-end h2{font-size:28px}.bk-stage{padding:6px}.bk-mini-toc{columns:1}}
+@media (max-width:420px){.hide-xs{display:none}.bk-btn{padding:12px 14px}}
+</style>
+</head>
+<body class="bk-body">
+
+<header class="bk-top">
+    <a href="#" data-go="0" class="bk-back" title="Back to chapter opener">← <span class="hide-sm">Opener</span></a>
+    <div class="bk-top-title"><b>Day 6</b> <span class="hide-sm">· Code Output &amp; Coding Problems</span></div>
+    <nav class="bk-mods" aria-label="All study books"><a href="quant_apti.html">Quant Aptitude</a><a href="CS%20Fundamentals%20I.html">CS Fundamentals I</a><a href="Cs%20Fundamentals%20II.html">CS Fundamentals II</a><a href="Data%20Structures%20%26%20Algorithms.html">DSA</a><a href="Code%20Output%20%26%20Coding%20Problems.html" class="on">Code Output</a></nav>
+    <div class="bk-top-tools">
+        <button type="button" class="bk-tool" id="soundBtn" title="Page-turn sound on/off">🔊</button>
+        <button type="button" class="bk-tool" id="modeBtn" title="One page or two pages side by side">📖 <span id="modeLbl">1 page</span></button>
+    </div>
+    <div class="bk-progress"><i id="bar"></i></div>
+</header>
+
+<main class="bk-stage">
+    <div id="hint" class="bk-hint" hidden>
+        <div class="bk-hint-card">
+            <div class="bk-hand">👆</div>
+            <p><b>Swipe left</b> or tap <b>Next ▶</b> to turn the page.</p>
+            <p class="small">Select any text to highlight it or add a note. Tap a diagram to enlarge it.</p>
+            <button type="button" id="hintOk" class="bk-btn bk-btn-main">Got it</button>
+        </div>
+    </div>
+    <div id="book" class="bk-book">
+        <section class="bk-page bk-opener" data-density="hard" data-title="Chapter opener">
+            <div class="bk-inner">
+                <div class="bk-kicker">Software Developer · Offline Study Book</div>
+                <div class="bk-daynum">Day 6 · Java &amp; Python Traps</div>
+                <h1>Code Output &amp; Coding Problems</h1>
+                <div class="bk-meta">⏱ About 90 minutes · 58 study pages (60 total)</div>
+                <div class="bk-goals"><div class="bk-goals-h">By the end of today you will be able to</div>
+                    <ul>
+                        <li>✔ Trace any short program with a variable table and get the exact output</li>
+                        <li>✔ Avoid the classic traps: off-by-one, integer division, mutability, <code>i++</code> vs <code>++i</code></li>
+                        <li>✔ Solve a coding problem with a 6-step method and read input the way online judges send it</li>
+                        <li>✔ Write, test and analyse 10 standard easy-to-medium problems</li>
+                    </ul>
+                </div>
+                <div class="bk-toc-box">
+                    <div class="bk-goals-h">In this chapter</div>
+                    <ol class="bk-mini-toc">
+<li><a href="#" data-go="1"><span class="n">1</span><span class="t">Why code output &amp; coding problems decide your score</span><span class="pg">p. 2 →</span></a></li>
+<li><a href="#" data-go="2"><span class="n">2</span><span class="t">The Variable Trace Table method</span><span class="pg">p. 3 →</span></a></li>
+<li><a href="#" data-go="3"><span class="n">3</span><span class="t">Tracing conditionals, short-circuiting &amp; precedence</span><span class="pg">p. 4 →</span></a></li>
+<li><a href="#" data-go="4"><span class="n">4</span><span class="t">Tracing loops, break &amp; continue</span><span class="pg">p. 5 →</span></a></li>
+<li><a href="#" data-go="5"><span class="n">5</span><span class="t">Tracing nested loops &amp; counting iterations</span><span class="pg">p. 6 →</span></a></li>
+<li><a href="#" data-go="6"><span class="n">6</span><span class="t">Tracing recursion with call-stack boxes</span><span class="pg">p. 7 →</span></a></li>
+<li><a href="#" data-go="7"><span class="n">7</span><span class="t">Tracing two-branch recursion trees</span><span class="pg">p. 8 →</span></a></li>
+<li><a href="#" data-go="8"><span class="n">8</span><span class="t">Tracing arrays &amp; reference aliasing</span><span class="pg">p. 9 →</span></a></li>
+<li><a href="#" data-go="9"><span class="n">9</span><span class="t">Tracing strings &amp; character arithmetic</span><span class="pg">p. 10 →</span></a></li>
+<li><a href="#" data-go="10"><span class="n">10</span><span class="t">Tracing 2D arrays &amp; matrix boundaries</span><span class="pg">p. 11 →</span></a></li>
+                    </ol>
+                    <button type="button" class="bk-toc-more" onclick="document.getElementById('tocBtn').click()">+ 48 more topics · see all contents →</button>
+                </div>
+                <div class="bk-opener-mods"><span>Jump to book:</span><a href="quant_apti.html">Quantitative Aptitude</a><a href="CS%20Fundamentals%20I.html">CS Fundamentals I</a><a href="Cs%20Fundamentals%20II.html">CS Fundamentals II</a><a href="Data%20Structures%20%26%20Algorithms.html">Data Structures &amp; Algorithms</a><a href="Code%20Output%20%26%20Coding%20Problems.html" class="on">Code Output &amp; Coding Problems</a></div>
+                <div class="bk-for">100% Offline Study Edition · Java &amp; Python</div>
+            </div>
+        </section>
+
+        <section class="bk-page" data-page="0" data-title="Why code output &amp; coding problems decide your score">
+            <div class="bk-inner bk-prose" data-p="0"><h2>Why code output &amp; coding problems decide your score</h2>
+<p><em>Almost every developer aptitude test has two practical hurdles: predicting exact output on 10-line traps, and solving 1–2 easy-to-medium coding problems under a clock.</em></p>
+<p>Code-output questions aren't testing whether you know obscure libraries—they test whether you trace memory, integer division, loop bounds, and references like a computer instead of skimming like a human.</p>
+<table>
+<thead><tr><th>Section</th><th>What You Practice Today</th><th>Skill Built</th></tr></thead>
+<tbody>
+<tr><td>Variable Trace Tables</td><td>Line-by-line tracking of variables, loops &amp; recursion</td><td>Zero-guess exact output</td></tr>
+<tr><td>Classic Output Traps</td><td>Off-by-one, <code>i++</code> vs <code>++i</code>, division, mutability, <code>==</code></td><td>Spotting hidden bugs fast</td></tr>
+<tr><td>6-Step Coding Method</td><td>Constraints, edge cases, brute-to-optimal &amp; Judge I/O</td><td>Avoiding WA / TLE / RE</td></tr>
+<tr><td>10 Standard Problems</td><td>Arrays, strings, stacks, intervals, sliding window, grids</td><td>Ready patterns for Java &amp; Python</td></tr>
+</tbody>
+</table>
+<aside class="bk-box bk-fact"><div class="bk-box-h"><span>📌</span> Golden Rule of Code Tracing</div><p>Never run code "in your head" across more than 3 steps. Draw a tiny <strong>variable table</strong> on rough paper—it takes 15 seconds and eliminates 90% of careless mistakes.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>2 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="1" data-title="The Variable Trace Table method">
+            <div class="bk-inner bk-prose" data-p="1"><h2>The Variable Trace Table method</h2>
+<p><em>A trace table puts every variable in its own column and one row per state change, turning confusing loops into arithmetic.</em></p>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 165" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="12">
+<text x="300" y="20" text-anchor="middle" font-weight="700" fill="#136E39">Trace Table for: a=1, b=2; for i=1..3: a=a+b; b=a-b;</text>
+<rect x="70" y="34" width="90" height="26" fill="#136E39"/><text x="115" y="51" text-anchor="middle" fill="#fff" font-weight="700">Step</text>
+<rect x="160" y="34" width="90" height="26" fill="#136E39"/><text x="205" y="51" text-anchor="middle" fill="#fff" font-weight="700">i</text>
+<rect x="250" y="34" width="90" height="26" fill="#136E39"/><text x="295" y="51" text-anchor="middle" fill="#fff" font-weight="700">a</text>
+<rect x="340" y="34" width="90" height="26" fill="#136E39"/><text x="385" y="51" text-anchor="middle" fill="#fff" font-weight="700">b</text>
+<rect x="430" y="34" width="100" height="26" fill="#136E39"/><text x="480" y="51" text-anchor="middle" fill="#fff" font-weight="700">Output</text>
+<rect x="70" y="60" width="90" height="24" fill="#F4FAF6" stroke="#ddd"/><text x="115" y="76" text-anchor="middle">init</text>
+<rect x="160" y="60" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="205" y="76" text-anchor="middle">-</text>
+<rect x="250" y="60" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="295" y="76" text-anchor="middle">1</text>
+<rect x="340" y="60" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="385" y="76" text-anchor="middle">2</text>
+<rect x="430" y="60" width="100" height="24" fill="#fff" stroke="#ddd"/><text x="480" y="76" text-anchor="middle">-</text>
+<rect x="70" y="84" width="90" height="24" fill="#F4FAF6" stroke="#ddd"/><text x="115" y="100" text-anchor="middle">iter 1</text>
+<rect x="160" y="84" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="205" y="100" text-anchor="middle">1</text>
+<rect x="250" y="84" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="295" y="100" text-anchor="middle">3</text>
+<rect x="340" y="84" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="385" y="100" text-anchor="middle">1</text>
+<rect x="430" y="84" width="100" height="24" fill="#fff" stroke="#ddd"/><text x="480" y="100" text-anchor="middle">-</text>
+<rect x="70" y="108" width="90" height="24" fill="#F4FAF6" stroke="#ddd"/><text x="115" y="124" text-anchor="middle">iter 2</text>
+<rect x="160" y="108" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="205" y="124" text-anchor="middle">2</text>
+<rect x="250" y="108" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="295" y="124" text-anchor="middle">4</text>
+<rect x="340" y="108" width="90" height="24" fill="#fff" stroke="#ddd"/><text x="385" y="124" text-anchor="middle">3</text>
+<rect x="430" y="108" width="100" height="24" fill="#fff" stroke="#ddd"/><text x="480" y="124" text-anchor="middle">-</text>
+<rect x="70" y="132" width="90" height="24" fill="#D5F5E1" stroke="#1FAF5B"/><text x="115" y="148" text-anchor="middle" font-weight="700">iter 3</text>
+<rect x="160" y="132" width="90" height="24" fill="#D5F5E1" stroke="#1FAF5B"/><text x="205" y="148" text-anchor="middle">3</text>
+<rect x="250" y="132" width="90" height="24" fill="#D5F5E1" stroke="#1FAF5B"/><text x="295" y="148" text-anchor="middle" font-weight="700">7</text>
+<rect x="340" y="132" width="90" height="24" fill="#D5F5E1" stroke="#1FAF5B"/><text x="385" y="148" text-anchor="middle" font-weight="700">4</text>
+<rect x="430" y="132" width="100" height="24" fill="#D5F5E1" stroke="#1FAF5B"/><text x="480" y="148" text-anchor="middle" font-weight="700">7 4</text>
+</svg></figure>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 1 — Cross out old values as you go</div><ol>
+<li data-step="0"><p>Notice at iter 1: <code>a</code> becomes <code>1+2 = 3</code> <em>before</em> <code>b = a - b</code> runs, so <code>b = 3 - 2 = 1</code>.</p></li>
+<li data-step="1"><p>At iter 2: <code>a = 3 + 1 = 4</code>, then <code>b = 4 - 1 = 3</code>.</p></li>
+<li data-step="2"><p>At iter 3: <code>a = 4 + 3 = 7</code>, then <code>b = 7 - 3 = 4</code>. Prints <strong><code>7 4</code></strong>.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>3 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="2" data-title="Tracing conditionals, short-circuiting &amp; precedence">
+            <div class="bk-inner bk-prose" data-p="2"><h2>Tracing conditionals, short-circuiting &amp; precedence</h2>
+<p><em>Logical operators <code>&amp;&amp;</code> and <code>||</code> stop evaluating as soon as the answer is known—skipping any side effects on the right side!</em></p>
+<pre class="code" data-run="java"><code class="language-java">int x = 5, y = 10;
+if (x &gt; 3 || ++y &gt; 10) {
+    System.out.println(x + " " + y);
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 2 — Does <code>y</code> become 11?</div><ol>
+<li data-step="0"><p>Left side <code>x &gt; 3</code> (<code>5 &gt; 3</code>) is <code>true</code>.</p></li>
+<li data-step="1"><p>Because <code>true || anything</code> is always <code>true</code>, Java <strong>short-circuits</strong> and never executes <code>++y</code>.</p></li>
+<li data-step="2"><p><strong>Output: <code>5 10</code></strong> (not <code>5 11</code>!).</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div>
+<aside class="bk-box bk-remember"><div class="bk-box-h"><span>🧠</span> Precedence order to remember</div><p><code>()</code> → unary (<code>++</code>, <code>!</code>) → <code>* / %</code> → <code>+ -</code> → comparisons (<code>&lt; &gt; ==</code>) → <code>&amp;&amp;</code> → <code>||</code> → assignment (<code>=</code>). Notice <code>&amp;&amp;</code> binds tighter than <code>||</code>!</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>4 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="3" data-title="Tracing loops, break &amp; continue">
+            <div class="bk-inner bk-prose" data-p="3"><h2>Tracing loops, break &amp; continue</h2>
+<p><em><code>break</code> exits the innermost loop immediately; <code>continue</code> jumps straight to the loop update step (in a <code>for</code> loop) or condition (in a <code>while</code> loop).</em></p>
+<pre class="code" data-run="java"><code class="language-java">int sum = 0;
+for (int i = 1; i &lt;= 6; i++) {
+    if (i % 2 == 0) continue;
+    if (i == 5) break;
+    sum += i;
+}
+System.out.println(sum);</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 3 — Trace <code>sum</code></div><ol>
+<li data-step="0"><p><code>i=1</code>: odd, not 5 → <code>sum = 1</code>.</p></li>
+<li data-step="1"><p><code>i=2</code>: even → <code>continue</code> (<code>i++</code> still runs!).</p></li>
+<li data-step="2"><p><code>i=3</code>: odd → <code>sum = 1 + 3 = 4</code>. <code>i=4</code>: even → <code>continue</code>.</p></li>
+<li data-step="3"><p><code>i=5</code>: hits <code>break</code> → exits loop! <strong>Output: <code>4</code>.</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> The while-loop continue trap</div><p>In a <code>while</code> loop, if you put <code>continue</code> <em>before</em> <code>i++</code>, <code>i</code> never increments and you get an <strong>infinite loop</strong>!</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>5 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="4" data-title="Tracing nested loops &amp; counting iterations">
+            <div class="bk-inner bk-prose" data-p="4"><h2>Tracing nested loops &amp; counting iterations</h2>
+<p><em>Don't guess nested loop counts by multiplying bounds—write down the outer values and count inner runs per outer step.</em></p>
+<pre class="code" data-run="java"><code class="language-java">int count = 0;
+for (int i = 1; i &lt;= 4; i++) {
+    for (int j = 1; j &lt;= i; j++) {
+        if ((i + j) % 2 == 0) count++;
+    }
+}
+System.out.println(count);</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 4 — Row-by-row trace</div><ol>
+<li data-step="0"><p><code>i=1</code>: <code>j=1</code> → <code>1+1=2</code> (even, +1). Count = 1.</p></li>
+<li data-step="1"><p><code>i=2</code>: <code>j=1</code> (3, odd), <code>j=2</code> (4, even +1). Count = 2.</p></li>
+<li data-step="2"><p><code>i=3</code>: <code>j=1</code> (4, +1), <code>j=2</code> (5), <code>j=3</code> (6, +1). Count = 4.</p></li>
+<li data-step="3"><p><code>i=4</code>: <code>j=2</code> (6, +1), <code>j=4</code> (8, +1). <strong>Output: <code>6</code>.</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>6 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="5" data-title="Tracing recursion with call-stack boxes">
+            <div class="bk-inner bk-prose" data-p="5"><h2>Tracing recursion with call-stack boxes</h2>
+<p><em>Every recursive call gets its own private local variables on the call stack. Never overwrite a single variable when tracing recursion—draw a box per call!</em></p>
+<figure class="bk-fig"><pre class="mermaid">flowchart TD
+  A["f(4) prints 4, calls f(2)"] --> B["f(2) prints 2, calls f(0)"]
+  B --> C["f(0) returns"]</pre></figure>
+<pre class="code" data-run="java"><code class="language-java">void mystery(int n) {
+    if (n &lt;= 0) return;
+    System.out.print(n + " ");
+    mystery(n - 1);
+    System.out.print(n + " ");
+}
+// Called with mystery(3)</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 5 — Forward &amp; unwind trace for <code>mystery(3)</code></div><ol>
+<li data-step="0"><p><code>mystery(3)</code> prints <code>3</code>, pauses, calls <code>mystery(2)</code>.</p></li>
+<li data-step="1"><p><code>mystery(2)</code> prints <code>2</code>, pauses, calls <code>mystery(1)</code>.</p></li>
+<li data-step="2"><p><code>mystery(1)</code> prints <code>1</code>, calls <code>mystery(0)</code> (returns), resumes and prints <code>1</code>.</p></li>
+<li data-step="3"><p><code>mystery(2)</code> resumes → prints <code>2</code>; <code>mystery(3)</code> resumes → prints <code>3</code>. <strong>Output: <code>3 2 1 1 2 3</code>.</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>7 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="6" data-title="Tracing two-branch recursion trees">
+            <div class="bk-inner bk-prose" data-p="6"><h2>Tracing two-branch recursion trees</h2>
+<p><em>When a function calls itself twice, draw the full tree and walk it left-to-right (DFS order) so you don't lose track of return values.</em></p>
+<pre class="code" data-run="java"><code class="language-java">int fun(int n) {
+    if (n &lt;= 1) return n;
+    return fun(n - 1) + fun(n - 2) + 1;
+}
+// What does fun(4) return?</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 6 — Bottom-up evaluation of <code>fun(4)</code></div><ol>
+<li data-step="0"><p>Base cases: <code>fun(0) = 0</code>, <code>fun(1) = 1</code>.</p></li>
+<li data-step="1"><p><code>fun(2) = fun(1) + fun(0) + 1 = 1 + 0 + 1 = 2</code>.</p></li>
+<li data-step="2"><p><code>fun(3) = fun(2) + fun(1) + 1 = 2 + 1 + 1 = 4</code>.</p></li>
+<li data-step="3"><p><code>fun(4) = fun(3) + fun(2) + 1 = 4 + 2 + 1 = </code><strong>7</strong>.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div>
+<aside class="bk-box bk-tip"><div class="bk-box-h"><span>💡</span> Evaluate small inputs first!</div><p>For recurrence output questions, compute <code>f(0), f(1), f(2), f(3)</code> in a tiny table instead of expanding the entire tree top-down.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>8 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="7" data-title="Tracing arrays &amp; reference aliasing">
+            <div class="bk-inner bk-prose" data-p="7"><h2>Tracing arrays &amp; reference aliasing</h2>
+<p><em>Assigning <code>int[] b = a;</code> does NOT copy the array—both variables point to the exact same object in heap memory!</em></p>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
+<rect x="40" y="24" width="90" height="32" rx="8" fill="#E3F2FD" stroke="#54B5F6" stroke-width="2"/><text x="85" y="45" text-anchor="middle" font-weight="700">ref a</text>
+<rect x="40" y="76" width="90" height="32" rx="8" fill="#FFF4CC" stroke="#FFC233" stroke-width="2"/><text x="85" y="97" text-anchor="middle" font-weight="700">ref b</text>
+<line x1="130" y1="40" x2="235" y2="62" stroke="#136E39" stroke-width="2"/>
+<line x1="130" y1="92" x2="235" y2="70" stroke="#136E39" stroke-width="2"/>
+<rect x="240" y="42" width="300" height="48" rx="10" fill="#D5F5E1" stroke="#1FAF5B" stroke-width="2"/>
+<text x="390" y="71" text-anchor="middle" font-weight="700">Heap Array: [10, 99, 30]  (b[1]=99 changes a[1]!)</text>
+</svg></figure>
+<pre class="code" data-run="java"><code class="language-java">int[] a = {10, 20, 30};
+int[] b = a;
+b[1] = 99;
+System.out.println(a[1] + " " + b[1]); // prints 99 99!</code></pre>
+<p>To make an independent copy in Java, use <code>int[] b = a.clone();</code> or <code>Arrays.copyOf(a, a.length)</code>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>9 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="8" data-title="Tracing strings &amp; character arithmetic">
+            <div class="bk-inner bk-prose" data-p="8"><h2>Tracing strings &amp; character arithmetic</h2>
+<p><em>In Java, <code>char</code> is an unsigned 16-bit integer (ASCII/Unicode code), so adding two chars produces an <code>int</code> unless cast!</em></p>
+<pre class="code" data-run="java"><code class="language-java">System.out.println('a' + 1);       // 98 (int!)
+System.out.println((char)('a' + 1)); // 'b'
+System.out.println("a" + 1 + 2);   // "a12" (left-to-right string concat)
+System.out.println(1 + 2 + "a");   // "3a"  (1+2 adds first!)</code></pre>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>What does <code>System.out.println('A' + 'B');</code> print in Java?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">AB</button><button type="button" class="bk-opt" data-ok="1">131 (65 + 66)</button><button type="button" class="bk-opt" data-ok="0">6566</button></div>
+<div class="bk-exp" hidden><p>Single quotes are <code>char</code> literals, not <code>String</code>. Adding two <code>char</code>s widens both to <code>int</code>: 65 + 66 = 131.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>10 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="9" data-title="Tracing 2D arrays &amp; matrix boundaries">
+            <div class="bk-inner bk-prose" data-p="9"><h2>Tracing 2D arrays &amp; matrix boundaries</h2>
+<p><em>Matrix output questions often swap rows and columns or walk main/anti-diagonals.</em></p>
+<pre class="code" data-run="java"><code class="language-java">int[][] m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+int sum = 0;
+for (int i = 0; i &lt; m.length; i++) {
+    sum += m[i][i] + m[i][m.length - 1 - i];
+}
+System.out.println(sum);</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 7 — Watch out for the center cell!</div><ol>
+<li data-step="0"><p><code>i=0</code>: <code>m[0][0] + m[0][2] = 1 + 3 = 4</code>.</p></li>
+<li data-step="1"><p><code>i=1</code>: <code>m[1][1] + m[1][1] = 5 + 5 = 10</code> (center <code>5</code> is counted TWICE!).</p></li>
+<li data-step="2"><p><code>i=2</code>: <code>m[2][2] + m[2][0] = 9 + 7 = 16</code>. <strong>Output: <code>30</code>.</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>11 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="10" data-title="Trap 1: Off-by-one errors">
+            <div class="bk-inner bk-prose" data-p="10"><h2>Trap 1: Off-by-one errors</h2>
+<p><em>Using <code>&lt;=</code> instead of <code>&lt;</code>, miscounting inclusive ranges <code>[L..R]</code>, or misreading <code>substring(begin, end)</code> are the #1 cause of wrong answers.</em></p>
+<table>
+<thead><tr><th>Expression</th><th>Length / Count</th><th>Common Mistake</th></tr></thead>
+<tbody>
+<tr><td><code>for (int i = 0; i &lt; n; i++)</code></td><td><code>n</code> iterations (<code>0..n-1</code>)</td><td>Using <code>i &lt;= n</code> gives <code>n+1</code> runs / out-of-bounds</td></tr>
+<tr><td><code>for (int i = L; i &lt;= R; i++)</code></td><td><strong><code>R - L + 1</code></strong> items</td><td>Forgetting the <code>+ 1</code></td></tr>
+<tr><td><code>s.substring(1, 4)</code></td><td>Indices <code>1, 2, 3</code> (length <code>4 - 1 = 3</code>)</td><td>Thinking index 4 is included (<code>end</code> is exclusive!)</td></tr>
+</tbody>
+</table>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>What does <code>"abcdef".substring(2, 5)</code> return in Java?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">"cdef"</button><button type="button" class="bk-opt" data-ok="1">"cde"</button><button type="button" class="bk-opt" data-ok="0">"bcde"</button></div>
+<div class="bk-exp" hidden><p>Index 2 is <code>'c'</code>, 3 is <code>'d'</code>, 4 is <code>'e'</code>; index 5 is excluded.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>12 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="11" data-title="Trap 2: Integer division &amp; negative modulo">
+            <div class="bk-inner bk-prose" data-p="11"><h2>Trap 2: Integer division &amp; negative modulo</h2>
+<p><em><code>5 / 2</code> is <code>2</code> in Java (truncates toward zero), NOT <code>2.5</code>—even if you assign it to a <code>double</code>!</em></p>
+<pre class="code" data-run="java"><code class="language-java">double a = 5 / 2;       // 2.0 ! (int division happened BEFORE widening)
+double b = 5.0 / 2;     // 2.5
+System.out.println(-7 / 2 + " " + (-7 % 3)); // -3 -1 (Java truncates toward 0)</code></pre>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Java vs Python on negative division &amp; modulo!</div><p>In <strong>Java/C++</strong>, <code>-7 / 2 == -3</code> and <code>-7 % 3 == -1</code> (sign matches dividend). In <strong>Python</strong>, <code>-7 // 2 == -4</code> and <code>-7 % 3 == 2</code> (floors toward <code>-∞</code>)!</p></aside>
+<p>To make modulo always non-negative in Java (e.g., circular array index): <code>((x % m) + m) % m</code>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>13 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="12" data-title="Trap 3: Integer overflow &amp; wrap-around">
+            <div class="bk-inner bk-prose" data-p="12"><h2>Trap 3: Integer overflow &amp; wrap-around</h2>
+<p><em>Java does NOT throw an error on integer overflow—it silently wraps from <code>+2,147,483,647</code> to <code>-2,147,483,648</code>!</em></p>
+<pre class="code" data-run="java"><code class="language-java">int max = Integer.MAX_VALUE;
+System.out.println(max + 1); // -2147483648 (Integer.MIN_VALUE!)
+
+int a = 100_000, b = 100_000;
+long bad = a * b;        // overflows BEFORE widening to long!
+long good = (long) a * b; // 10_000_000_000L</code></pre>
+<aside class="bk-box bk-remember"><div class="bk-box-h"><span>🧠</span> Cast BEFORE multiplying</div><p>Just like <code>double a = 5 / 2;</code>, <code>long bad = a * b;</code> multiplies two <code>int</code>s first and overflows before converting to <code>long</code>. Put <code>(long)</code> on one operand!</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>14 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="13" data-title="Trap 4: i++ vs ++i (post vs pre increment)">
+            <div class="bk-inner bk-prose" data-p="13"><h2>Trap 4: <code>i++</code> vs <code>++i</code> (post vs pre increment)</h2>
+<p><em><code>i++</code> returns the OLD value and then increments; <code>++i</code> increments FIRST and returns the NEW value.</em></p>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
+<rect x="25" y="25" width="255" height="72" rx="10" fill="#FFF4CC" stroke="#FFC233" stroke-width="2"/>
+<text x="152" y="50" text-anchor="middle" font-weight="700">y = i++   (Use then Increment)</text>
+<text x="152" y="75" text-anchor="middle">i=5 → y gets 5, then i becomes 6</text>
+<rect x="320" y="25" width="255" height="72" rx="10" fill="#D5F5E1" stroke="#1FAF5B" stroke-width="2"/>
+<text x="447" y="50" text-anchor="middle" font-weight="700">y = ++i   (Increment then Use)</text>
+<text x="447" y="75" text-anchor="middle">i=5 → i becomes 6, then y gets 6</text>
+</svg></figure>
+<pre class="code" data-run="java"><code class="language-java">int i = 5;
+int res = i++ + ++i;
+System.out.println(res + " " + i);</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Example 8 — Trace left-to-right in Java</div><ol>
+<li data-step="0"><p>Java guarantees left-to-right operand evaluation: first <code>i++</code> evaluates to <code>5</code> (now <code>i = 6</code>).</p></li>
+<li data-step="1"><p>Next <code>++i</code> increments <code>i</code> from <code>6</code> to <code>7</code> and evaluates to <code>7</code>.</p></li>
+<li data-step="2"><p><code>res = 5 + 7 = 12</code>, and <code>i = 7</code>. <strong>Output: <code>12 7</code>.</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>15 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="14" data-title="Trap 5: Mutability in Java vs Python">
+            <div class="bk-inner bk-prose" data-p="14"><h2>Trap 5: Mutability in Java vs Python</h2>
+<p><em>Immutable objects (<code>String</code>, <code>Integer</code>, Python <code>tuple</code>) never change in place; mutable objects (<code>ArrayList</code>, <code>StringBuilder</code>, Python <code>list</code>/<code>dict</code>) change for every alias pointing to them.</em></p>
+<pre class="code" data-run="java"><code class="language-java">String s = "hi";
+s.toUpperCase();            // ignored! String is immutable
+System.out.println(s);      // still "hi"
+
+StringBuilder sb = new StringBuilder("hi");
+sb.append("!");             // mutates in place
+System.out.println(sb);     // "hi!"</code></pre>
+<p><strong>Backtracking trap:</strong> Writing <code>res.add(cur);</code> instead of <code>res.add(new ArrayList&lt;&gt;(cur));</code> adds a reference to the mutating <code>cur</code> list—so at the end, <code>res</code> holds empty lists <code>[[], [], ...]</code>!</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>16 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="15" data-title="Trap 6: Java pass-by-value with object references">
+            <div class="bk-inner bk-prose" data-p="15"><h2>Trap 6: Java pass-by-value with object references</h2>
+<p><em>Java is ALWAYS pass-by-value. For objects/arrays, the value passed is a <strong>copy of the reference</strong>!</em></p>
+<pre class="code" data-run="java"><code class="language-java">static void trick(int[] arr) {
+    arr[0] = 99;           // mutates caller's array!
+    arr = new int[]{1, 2}; // reassigns LOCAL copy of reference only
+}
+public static void main(String[] args) {
+    int[] a = {5, 6};
+    trick(a);
+    System.out.println(a[0]); // prints 99, NOT 1!
+}</code></pre>
+<aside class="bk-box bk-fact"><div class="bk-box-h"><span>📌</span> Why <code>swap(int a, int b)</code> doesn't work in Java</div><p>Inside <code>swap(a, b)</code>, only local parameter copies are swapped—the caller's primitive variables never change.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>17 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="16" data-title="Trap 7: == vs .equals() &amp; Integer caching">
+            <div class="bk-inner bk-prose" data-p="16"><h2>Trap 7: <code>==</code> vs <code>.equals()</code> &amp; Integer caching</h2>
+<p><em>Why does <code>Integer a = 100, b = 100; a == b</code> print <code>true</code>, while <code>200 == 200</code> prints <code>false</code>?</em></p>
+<pre class="code" data-run="java"><code class="language-java">Integer a = 100, b = 100;
+Integer c = 200, d = 200;
+System.out.println((a == b) + " " + (c == d) + " " + c.equals(d));
+// Prints: true false true !</code></pre>
+<p>Java caches boxed <code>Integer</code> objects only in the range <strong><code>-128</code> to <code>127</code></strong>. Outside that range, autoboxing creates two distinct objects, so <code>==</code> compares references (<code>false</code>) while <code>.equals()</code> compares values (<code>true</code>).</p>
+<p>Same rule for <code>String</code>: <code>"abc" == new String("abc")</code> is <strong>false</strong>; always use <code>.equals()</code>!</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>18 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="17" data-title="Trap 8: Variable shadowing &amp; modifying during iteration">
+            <div class="bk-inner bk-prose" data-p="17"><h2>Trap 8: Variable shadowing &amp; modifying during iteration</h2>
+<p><em>Two silent bugs: a local variable hiding an instance field, and removing from a collection inside a for-each loop.</em></p>
+<pre class="code" data-run="java"><code class="language-java">class Box {
+    int val = 10;
+    void set(int val) { val = 50; } // shadows field! this.val stays 10
+}
+
+List&lt;Integer&gt; list = new ArrayList&lt;&gt;(List.of(1, 2, 3));
+// for (int x : list) if (x == 2) list.remove(Integer.valueOf(x)); // ConcurrentModificationException!
+list.removeIf(x -&gt; x == 2); // safe!</code></pre>
+<aside class="bk-box bk-tip"><div class="bk-box-h"><span>💡</span> Safe removal while looping</div><p>In Java, use <code>list.removeIf(...)</code> or an explicit <code>Iterator.remove()</code>, or iterate backwards by index.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>19 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="18" data-title="Trap 9: Bitwise (&amp;, |, ^) vs Logical (&amp;&amp;, ||)">
+            <div class="bk-inner bk-prose" data-p="18"><h2>Trap 9: Bitwise (<code>&amp;, |, ^</code>) vs Logical (<code>&amp;&amp;, ||</code>)</h2>
+<p><em>In Java, C++, and Python, <code>^</code> is bitwise XOR—NOT exponentiation! And single <code>&amp;</code> / <code>|</code> do NOT short-circuit.</em></p>
+<pre class="code" data-run="java"><code class="language-java">System.out.println(2 ^ 3);     // 1 (XOR: 10 ^ 11 = 01), NOT 8!
+int x = 0;
+if (false &amp; (++x &gt; 0)) { }     // single &amp; evaluates BOTH sides!
+System.out.println(x);         // prints 1!</code></pre>
+<div class="bk-try"><div class="bk-try-h">🙋 Try it now</div><p>What does <code>System.out.println(5 &amp; 3);</code> print?</p>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">true</button><button type="button" class="bk-opt" data-ok="1">1</button><button type="button" class="bk-opt" data-ok="0">7</button></div>
+<div class="bk-exp" hidden><p>In binary: <code>5 = 101</code>, <code>3 = 011</code>. Bitwise AND <code>101 &amp; 011 = 001 = 1</code>.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>20 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="19" data-title="Trap 10: switch fall-through &amp; ternary precedence">
+            <div class="bk-inner bk-prose" data-p="19"><h2>Trap 10: <code>switch</code> fall-through &amp; ternary precedence</h2>
+<p><em>In classic <code>switch</code> statements, once a <code>case</code> matches, execution keeps falling through all following cases until a <code>break</code>!</em></p>
+<pre class="code" data-run="java"><code class="language-java">int x = 2, res = 0;
+switch (x) {
+    case 1: res += 10;
+    case 2: res += 20;
+    case 3: res += 30; break;
+    default: res += 40;
+}
+System.out.println(res); // 20 + 30 = 50!</code></pre>
+<p><strong>Ternary + String trap:</strong> <code>"Ans: " + (a &gt; b ? a : b)</code> needs parentheses around the ternary—otherwise <code>"Ans: " + a &gt; b</code> won't even compile!</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>21 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="20" data-title="Trap 11: Recursion traps">
+            <div class="bk-inner bk-prose" data-p="20"><h2>Trap 11: Recursion traps</h2>
+<p><em>Passing <code>n--</code> instead of <code>n - 1</code> into a recursive call passes the OLD value forever and causes <code>StackOverflowError</code>!</em></p>
+<pre class="code" data-run="java"><code class="language-java">// INFINITE RECURSION: passes 3, then 3, then 3...
+void bad(int n) {
+    if (n == 0) return;
+    bad(n--); // post-decrement sends n BEFORE subtracting 1!
+}
+// FIX: bad(n - 1) or bad(--n)</code></pre>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Print before vs after recursion</div><p>Placing <code>print</code> <em>before</em> the recursive call prints top-down (<code>3 2 1</code>); placing it <em>after</em> prints bottom-up on unwind (<code>1 2 3</code>).</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>22 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="21" data-title="Trap 12: Python output traps seen in tests">
+            <div class="bk-inner bk-prose" data-p="21"><h2>Trap 12: Python output traps seen in tests</h2>
+<p><em>Even if you code in Java, screening tests often include short Python output MCQs. Watch for these 4 classics:</em></p>
+<table>
+<thead><tr><th>Python Snippet</th><th>Output</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>def f(x, a=[]): a.append(x); return a</code><br><code>f(1); print(f(2))</code></td><td><code>[1, 2]</code></td><td>Default mutable list <code>a=[]</code> is created ONCE at function definition!</td></tr>
+<tr><td><code>a = [1, 2, 3]; b = a; b += [4]</code><br><code>print(a)</code></td><td><code>[1, 2, 3, 4]</code></td><td><code>+=</code> mutates the list in place (shared alias), whereas <code>b = b + [4]</code> creates a new list!</td></tr>
+<tr><td><code>print(-7 // 2, -7 % 3)</code></td><td><code>-4 2</code></td><td>Python floors division toward <code>-∞</code></td></tr>
+<tr><td><code>print(bool("False"))</code></td><td><code>True</code></td><td>Any non-empty string is truthy in Python</td></tr>
+</tbody>
+</table></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>23 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="22" data-title="Trap 13: Java output traps">
+            <div class="bk-inner bk-prose" data-p="22"><h2>Trap 13: Java output traps</h2>
+<p><em>Four Java-specific quirks frequently asked in MCQs:</em></p>
+<ol>
+<li><strong><code>Arrays.toString(arr)</code> vs <code>System.out.println(arr)</code>:</strong> Printing an array directly prints <code>[I@15db9742</code> (memory type/hash), not elements!</li>
+<li><strong>Compound assignment implicit cast:</strong> <code>byte b = 10; b += 5;</code> compiles fine (implicitly casts), whereas <code>b = b + 5;</code> fails to compile (<code>int</code> cannot fit in <code>byte</code>)!</li>
+<li><strong>Overloading vs Overriding:</strong> Method overloading is resolved at <strong>compile time</strong> using the reference type; overriding is resolved at <strong>runtime</strong> using the actual object type.</li>
+<li><strong><code>try-finally</code> return:</strong> A <code>finally</code> block always runs even if <code>try</code> executes <code>return</code> (unless <code>System.exit(0)</code> is called).</li>
+</ol></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>24 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="23" data-title="Code Output Drill 1: Loops &amp; ++i">
+            <div class="bk-inner bk-prose" data-p="23"><h2>Code Output Drill 1: Loops &amp; <code>++i</code></h2>
+<p><em>Grab rough paper, make a variable table, and trace these 3 snippets before tapping.</em></p>
+<div class="bk-try"><div class="bk-try-h">Drill 1. What does this print?</div>
+<pre class="code"><code class="language-java">int a = 3, b = 4;
+int c = a++ * --b + ++a;
+System.out.println(c + " " + a + " " + b);</code></pre>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">14 5 3</button><button type="button" class="bk-opt" data-ok="0">16 5 3</button><button type="button" class="bk-opt" data-ok="0">13 4 3</button></div>
+<div class="bk-exp" hidden><p><code>a++</code> gives <code>3</code> (<code>a=4</code>), <code>--b</code> gives <code>3</code> (<code>b=3</code>), <code>++a</code> gives <code>5</code> (<code>a=5</code>). <code>3 * 3 + 5 = 14</code>. Output: <code>14 5 3</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Drill 2. What is the output?</div>
+<pre class="code"><code class="language-java">int x = 0;
+for (int i = 0; i &lt; 5; i++) {
+    if (i == 2) continue;
+    x += i;
+    if (x &gt; 4) break;
+}
+System.out.println(x);</code></pre>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">4</button><button type="button" class="bk-opt" data-ok="1">8</button><button type="button" class="bk-opt" data-ok="0">7</button></div>
+<div class="bk-exp" hidden><p><code>i=0</code>: x=0. <code>i=1</code>: x=1. <code>i=2</code>: skip. <code>i=3</code>: x=4 (not &gt;4). <code>i=4</code>: x=8 (&gt;4, break). Prints <code>8</code>.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>25 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="24" data-title="Code Output Drill 2: Recursion &amp; Mutability">
+            <div class="bk-inner bk-prose" data-p="24"><h2>Code Output Drill 2: Recursion &amp; Mutability</h2>
+<div class="bk-try"><div class="bk-try-h">Drill 3. What does <code>f(5)</code> print?</div>
+<pre class="code"><code class="language-java">static void f(int n) {
+    if (n &lt;= 0) return;
+    f(n - 2);
+    System.out.print(n + " ");
+}</code></pre>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">5 3 1</button><button type="button" class="bk-opt" data-ok="1">1 3 5</button><button type="button" class="bk-opt" data-ok="0">5 3 1 0</button></div>
+<div class="bk-exp" hidden><p><code>f(5) → f(3) → f(1) → f(-1)</code> (returns). Prints happen on the unwind: <code>1 3 5</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Drill 4. What does this print?</div>
+<pre class="code"><code class="language-java">static void mod(String s, StringBuilder sb) {
+    s = s + "!";
+    sb.append("!");
+}
+// Calling: String s="Hi"; StringBuilder sb=new StringBuilder("Hi");
+// mod(s, sb); System.out.println(s + " " + sb);</code></pre>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">Hi Hi!</button><button type="button" class="bk-opt" data-ok="0">Hi! Hi!</button><button type="button" class="bk-opt" data-ok="0">Hi Hi</button></div>
+<div class="bk-exp" hidden><p><code>s</code> is reassigned locally (String is immutable), while <code>sb</code> is mutated in place.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>26 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="25" data-title="Code Output Drill 3: Strings, Scope &amp; Division">
+            <div class="bk-inner bk-prose" data-p="25"><h2>Code Output Drill 3: Strings, Scope &amp; Division</h2>
+<div class="bk-try"><div class="bk-try-h">Drill 5. What is printed?</div>
+<pre class="code"><code class="language-java">int a = 7, b = 2;
+double x = a / b;
+System.out.println(x + " " + (2 + 3 + "4" + 5 + 6));</code></pre>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">3.0 5456</button><button type="button" class="bk-opt" data-ok="0">3.5 5456</button><button type="button" class="bk-opt" data-ok="0">3.0 23456</button></div>
+<div class="bk-exp" hidden><p><code>7 / 2 = 3</code> → <code>3.0</code>. Left-to-right: <code>2 + 3 = 5</code>, then <code>5 + "4" = "54"</code>, then <code>"54" + 5 + 6 = "5456"</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Drill 6. What does this print?</div>
+<pre class="code"><code class="language-java">int x = 1;
+switch (x) {
+    case 1: x += 2;
+    case 2: x *= 3; break;
+    default: x = 0;
+}
+System.out.println(x);</code></pre>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">3</button><button type="button" class="bk-opt" data-ok="1">9</button><button type="button" class="bk-opt" data-ok="0">0</button></div>
+<div class="bk-exp" hidden><p><code>case 1</code> sets <code>x = 3</code> and has NO <code>break</code>, so it falls through to <code>case 2</code>: <code>x = 3 * 3 = 9</code>.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>27 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="26" data-title="The 6-Step Coding Problem Method">
+            <div class="bk-inner bk-prose" data-p="26"><h2>The 6-Step Coding Problem Method</h2>
+<p><em>Jumping straight into typing code is why people rewrite twice and run out of time. Follow this 6-step workflow on every problem.</em></p>
+<figure class="bk-fig"><pre class="mermaid">flowchart LR
+  S1["1. Read &amp; Constraints"] --> S2["2. Examples &amp; Edges"]
+  S2 --> S3["3. Brute Force"]
+  S3 --> S4["4. Optimize"]
+  S4 --> S5["5. Clean Code"]
+  S5 --> S6["6. Dry-Run Trace"]</pre></figure>
+<ol>
+<li><strong>Read &amp; Constraints:</strong> Note input bounds (<code>n ≤ 10⁵</code> means <code>O(n²)</code> will TLE!) and output format.</li>
+<li><strong>Examples &amp; Edge Cases:</strong> Trace sample inputs by hand; invent empty, single-element, all-negative, and duplicate cases.</li>
+<li><strong>Brute Force First:</strong> State the obvious working solution in 30 seconds so you understand the problem completely.</li>
+<li><strong>Optimize:</strong> Ask "what repeated work am I doing?" (HashMap for lookup, Two Pointers/Sliding Window for subarrays, Sorting/Heap for order).</li>
+<li><strong>Clean Code:</strong> Write modular helpers, handle <code>long</code> overflow, and watch I/O format.</li>
+<li><strong>Dry-Run:</strong> Trace your finished code on a small tricky case before hitting Submit!</li>
+</ol></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>28 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="27" data-title="Steps 1 &amp; 2: Constraints &amp; Edge Cases">
+            <div class="bk-inner bk-prose" data-p="27"><h2>Steps 1 &amp; 2: Constraints &amp; Edge Cases</h2>
+<p><em>Hidden test cases fail almost always on boundary inputs you never tested.</em></p>
+<table>
+<thead><tr><th>Input Type</th><th>Edge Cases to Check Every Time</th></tr></thead>
+<tbody>
+<tr><td>Array / List</td><td>Empty <code>[]</code>, length 1 <code>[x]</code>, all equal <code>[5,5,5]</code>, already sorted, reverse sorted, all negative</td></tr>
+<tr><td>String</td><td>Empty <code>""</code>, single char, uppercase vs lowercase, spaces/punctuation</td></tr>
+<tr><td>Numbers</td><td><code>0</code>, negative numbers, <code>Integer.MAX_VALUE</code> (<code>2×10⁹</code> → use <code>long</code> for sums!)</td></tr>
+<tr><td>Graph / Tree</td><td><code>root == null</code>, single node, disconnected components, self-loop / cycle</td></tr>
+</tbody>
+</table>
+<aside class="bk-box bk-tip"><div class="bk-box-h"><span>💡</span> Always check constraints for data type</div><p>If <code>n ≤ 10⁵</code> and <code>a[i] ≤ 10⁹</code>, the sum can reach <code>10¹⁴</code>—which overflows <code>int</code>. Declare <code>long sum = 0;</code> from the start.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>29 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="28" data-title="Steps 3 &amp; 4: Brute Force to Optimal">
+            <div class="bk-inner bk-prose" data-p="28"><h2>Steps 3 &amp; 4: Brute Force to Optimal</h2>
+<p><em>Every optimization eliminates redundant work from the brute-force nested loop.</em></p>
+<table>
+<thead><tr><th>Brute Force Bottleneck</th><th>Tool That Removes It</th><th>Speedup</th></tr></thead>
+<tbody>
+<tr><td>Inner loop searching for a value <code>x</code></td><td><code>HashMap</code> / <code>HashSet</code> or <code>Binary Search</code></td><td><code>O(n²) → O(n)</code> or <code>O(n log n)</code></td></tr>
+<tr><td>Re-summing contiguous ranges <code>[L..R]</code></td><td>Prefix Sum array or Sliding Window</td><td><code>O(n²) → O(n)</code></td></tr>
+<tr><td>Re-scanning to find current min/max</td><td><code>PriorityQueue</code> (Heap) or Monotonic Stack</td><td><code>O(n²) → O(n log n)</code> or <code>O(n)</code></td></tr>
+<tr><td>Re-computing identical subproblems</td><td>Memoization / DP table</td><td><code>O(2ⁿ) → O(n)</code></td></tr>
+</tbody>
+</table></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>30 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="29" data-title="Steps 5 &amp; 6: Clean Code &amp; Hand Dry-Run">
+            <div class="bk-inner bk-prose" data-p="29"><h2>Steps 5 &amp; 6: Clean Code &amp; Hand Dry-Run</h2>
+<p><em>Before clicking Submit, do a 60-second dry-run on two inputs: one normal sample and one minimal edge case (e.g. size 1).</em></p>
+<ul>
+<li>Check loop boundaries: does <code>i + 1</code> stay inside <code>0..n-1</code>?</li>
+<li>Check initialization: did you initialize <code>max = Integer.MIN_VALUE</code> (not <code>0</code>, which breaks on all-negative arrays!)?</li>
+<li>Check state reset between test cases: if there are <code>T</code> test cases, are counters/maps/arrays reset inside the <code>while (t-- &gt; 0)</code> loop?</li>
+</ul></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>31 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="30" data-title="Online Judge Input in Java: Scanner &amp; BufferedReader">
+            <div class="bk-inner bk-prose" data-p="30"><h2>Online Judge Input in Java: Scanner &amp; BufferedReader</h2>
+<p><em>Unlike LeetCode where you write a single method, HackerRank/CodeChef/TCS tests often give raw <code>System.in</code> input that you must parse yourself!</em></p>
+<pre class="code" data-run="java"><code class="language-java">import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int t = Integer.parseInt(br.readLine().trim());
+        StringBuilder out = new StringBuilder();
+        while (t-- &gt; 0) {
+            int n = Integer.parseInt(br.readLine().trim());
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int[] arr = new int[n];
+            for (int i = 0; i &lt; n; i++) arr[i] = Integer.parseInt(st.nextToken());
+            out.append(solve(arr)).append('
+');
+        }
+        System.out.print(out);
+    }
+}</code></pre>
+<aside class="bk-box bk-fact"><div class="bk-box-h"><span>📌</span> Why BufferedReader + StringBuilder?</div><p><code>Scanner</code> + <code>System.out.println</code> inside a 10⁵ loop can cause TLE in Java. <code>BufferedReader</code> + <code>StringBuilder</code> is 5–10× faster.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>32 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="31" data-title="Online Judge Input Traps (Scanner &amp; EOF)">
+            <div class="bk-inner bk-prose" data-p="31"><h2>Online Judge Input Traps (Scanner &amp; EOF)</h2>
+<p><em>Two input bugs cause mysterious empty strings and <code>NoSuchElementException</code> on online judges:</em></p>
+<h3>1. The <code>nextInt()</code> + <code>nextLine()</code> Newline Bug</h3>
+<p><code>sc.nextInt()</code> reads the digits of the number but leaves the trailing <code>
+</code> in the buffer! The very next <code>sc.nextLine()</code> consumes that leftover empty newline instead of your string!</p>
+<pre class="code" data-run="java"><code class="language-java">int n = sc.nextInt();
+sc.nextLine(); // consume leftover newline!
+String line = sc.nextLine(); // now reads the actual string</code></pre>
+<h3>2. Unknown number of lines (EOF) or blank lines</h3>
+<p>Use <code>while (sc.hasNextInt())</code> or <code>while ((line = br.readLine()) != null)</code>, and skip blank lines with <code>if (line.trim().isEmpty()) continue;</code>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>33 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="32" data-title="Online Judge Input in Python">
+            <div class="bk-inner bk-prose" data-p="32"><h2>Online Judge Input in Python</h2>
+<p><em>Quick reference for reading stdin in Python when tests require Python or you want fast scripting:</em></p>
+<pre class="code" data-run="python"><code class="language-python">import sys
+data = sys.stdin.read().split() # reads ALL tokens fast, ignoring newlines/spaces
+idx = 0
+t = int(data[idx]); idx += 1
+out = []
+for _ in range(t):
+    n = int(data[idx]); idx += 1
+    arr = list(map(int, data[idx:idx + n])); idx += n
+    out.append(str(sum(arr)))
+print("
+".join(out))</code></pre>
+<aside class="bk-box bk-tip"><div class="bk-box-h"><span>💡</span> Why <code>sys.stdin.read().split()</code>?</div><p>Reading all whitespace-separated tokens at once avoids blank-line bugs and trailing-space crashes from <code>input()</code>.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>34 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="33" data-title="Debugging WA, TLE, MLE &amp; RE">
+            <div class="bk-inner bk-prose" data-p="33"><h2>Debugging WA, TLE, MLE &amp; RE</h2>
+<p><em>Each online judge verdict points directly to a specific bug category:</em></p>
+<figure class="bk-fig"><pre class="mermaid">flowchart TD
+  V["Judge Verdict"] --> WA["WA: Wrong Answer"]
+  V --> TLE["TLE: Time Limit"]
+  V --> RE["RE: Runtime Error"]
+  V --> MLE["MLE: Memory Limit"]
+  WA --> WA1["Overflow (use long), off-by-one, or missed edge case"]
+  TLE --> TLE1["O(n^2) on 10^5, slow Scanner, or infinite loop"]
+  RE --> RE1["Index out of bounds, null ref, div by 0, StackOverflow"]
+  MLE --> MLE1["Too large DP table or visited not marked before push"]</pre></figure></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>35 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="34" data-title="Self-Testing &amp; Stress-Testing">
+            <div class="bk-inner bk-prose" data-p="34"><h2>Self-Testing &amp; Stress-Testing</h2>
+<p><em>When you're unsure if a clever greedy/DP formula has an edge-case bug, test it against a simple brute-force function on tiny random inputs!</em></p>
+<pre class="code" data-run="java"><code class="language-java">Random rnd = new Random(42);
+for (int trial = 0; trial &lt; 1000; trial++) {
+    int n = rnd.nextInt(8) + 1;
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = rnd.nextInt(21) - 10;
+    if (brute(a) != optimal(a)) {
+        System.out.println("Mismatch on: " + Arrays.toString(a));
+        break;
+    }
+}</code></pre>
+<p>Generating tiny arrays of length 1–8 immediately catches empty/negative/duplicate edge cases you wouldn't notice by reading.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>36 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="35" data-title="Problem 1 (Concept): Two Sum (Unsorted)">
+            <div class="bk-inner bk-prose" data-p="35"><h2>Problem 1: Two Sum (Unsorted Array)</h2>
+<p><em>Given <code>int[] nums</code> and <code>int target</code>, return the indices of two numbers that add up to <code>target</code>.</em></p>
+<h3>Approach Progression</h3>
+<ul>
+<li><strong>Brute Force (<code>O(n²)</code>):</strong> Try every pair <code>(i, j)</code> with <code>i &lt; j</code>.</li>
+<li><strong>Optimal (<code>O(n)</code> time, <code>O(n)</code> space):</strong> As we scan <code>nums[i]</code>, we only need to know if <code>need = target - nums[i]</code> appeared earlier. Store <code>value → index</code> in a <code>HashMap</code>!</li>
+</ul>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> Same element twice trap</div><p>Check <code>seen.containsKey(need)</code> <strong>BEFORE</strong> calling <code>seen.put(nums[i], i)</code>! Otherwise <code>nums = [3], target = 6</code> would match index 0 with itself.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>37 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="36" data-title="Problem 1 (Solution &amp; Trace): Two Sum">
+            <div class="bk-inner bk-prose" data-p="36"><h2>Problem 1 (Solution &amp; Trace): Two Sum</h2>
+<pre class="code" data-run="java"><code class="language-java">int[] twoSum(int[] nums, int target) {
+    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        int need = target - nums[i];
+        if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+        seen.put(nums[i], i);
+    }
+    return new int[]{-1, -1};
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Trace on <code>nums = [2, 11, 7, 15], target = 9</code></div><ol>
+<li data-step="0"><p><code>i=0 (2)</code>: <code>need=7</code> not in map → <code>map={2:0}</code>.</p></li>
+<li data-step="1"><p><code>i=1 (11)</code>: <code>need=-2</code> not in map → <code>map={2:0, 11:1}</code>.</p></li>
+<li data-step="2"><p><code>i=2 (7)</code>: <code>need=2</code> IS in map at index 0 → returns <strong><code>[0, 2]</code></strong>.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>38 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="37" data-title="Problem 2 (Concept): Valid Palindrome &amp; Anagram">
+            <div class="bk-inner bk-prose" data-p="37"><h2>Problem 2: Valid Palindrome &amp; Anagram</h2>
+<p><em>Two fundamental string warm-ups: checking symmetry ignoring non-alphanumerics, and checking if two strings use the exact same character frequencies.</em></p>
+<ul>
+<li><strong>Valid Palindrome (<code>O(n)</code> time, <code>O(1)</code> space):</strong> Use two pointers <code>l = 0</code>, <code>r = s.length() - 1</code>. Skip characters where <code>!Character.isLetterOrDigit(...)</code>, then compare <code>Character.toLowerCase(...)</code>.</li>
+<li><strong>Valid Anagram (<code>O(n)</code> time, <code>O(1)</code> space):</strong> Increment <code>cnt[c - 'a']++</code> for string <code>s</code> and decrement <code>cnt[c - 'a']--</code> for string <code>t</code>; verify all 26 entries are <code>0</code>.</li>
+</ul></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>39 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="38" data-title="Problem 2 (Solution &amp; Trace): Valid Palindrome &amp; Anagram">
+            <div class="bk-inner bk-prose" data-p="38"><h2>Problem 2 (Solution &amp; Trace): Valid Palindrome</h2>
+<pre class="code" data-run="java"><code class="language-java">boolean isPalindrome(String s) {
+    int l = 0, r = s.length() - 1;
+    while (l &lt; r) {
+        while (l &lt; r &amp;&amp; !Character.isLetterOrDigit(s.charAt(l))) l++;
+        while (l &lt; r &amp;&amp; !Character.isLetterOrDigit(s.charAt(r))) r--;
+        if (Character.toLowerCase(s.charAt(l)) != Character.toLowerCase(s.charAt(r)))
+            return false;
+        l++; r--;
+    }
+    return true;
+}</code></pre>
+<p><strong>Edge cases checked:</strong> <code>""</code> → <code>true</code>; <code>"   "</code> → inner loops stop at <code>l == r</code> and return <code>true</code>; mixed case <code>"Race a car"</code> → <code>false</code>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>40 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="39" data-title="Problem 3 (Concept): Maximum Subarray (Kadane&#x27;s)">
+            <div class="bk-inner bk-prose" data-p="39"><h2>Problem 3: Maximum Subarray (Kadane's Algorithm)</h2>
+<p><em>Find the contiguous subarray (at least 1 element) with the largest sum in <code>O(n)</code> time and <code>O(1)</code> space.</em></p>
+<figure class="bk-fig"><svg role="img" viewBox="0 0 600 115" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
+<rect x="30" y="30" width="68" height="36" fill="#FDECEC" stroke="#E5484D"/><text x="64" y="53" text-anchor="middle">-2</text>
+<rect x="102" y="30" width="68" height="36" fill="#FFFDF7" stroke="#ddd"/><text x="136" y="53" text-anchor="middle">1</text>
+<rect x="174" y="30" width="68" height="36" fill="#FDECEC" stroke="#E5484D"/><text x="208" y="53" text-anchor="middle">-3</text>
+<rect x="246" y="26" width="286" height="44" fill="none" stroke="#1FAF5B" stroke-width="3" rx="6"/>
+<rect x="250" y="30" width="66" height="36" fill="#D5F5E1"/><text x="283" y="53" text-anchor="middle" font-weight="700">4</text>
+<rect x="320" y="30" width="66" height="36" fill="#D5F5E1"/><text x="353" y="53" text-anchor="middle" font-weight="700">-1</text>
+<rect x="390" y="30" width="66" height="36" fill="#D5F5E1"/><text x="423" y="53" text-anchor="middle" font-weight="700">2</text>
+<rect x="460" y="30" width="68" height="36" fill="#D5F5E1"/><text x="494" y="53" text-anchor="middle" font-weight="700">1</text>
+<text x="300" y="98" text-anchor="middle" fill="#5E7464">If running sum drops below x itself, drop the dead weight and start fresh at x!</text>
+</svg></figure>
+<p><strong>Key decision at index <code>i</code>:</strong> <code>cur = Math.max(nums[i], cur + nums[i])</code>; then <code>best = Math.max(best, cur)</code>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>41 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="40" data-title="Problem 3 (Solution &amp; Trace): Kadane&#x27;s Algorithm">
+            <div class="bk-inner bk-prose" data-p="40"><h2>Problem 3 (Solution &amp; Trace): Kadane's Algorithm</h2>
+<pre class="code" data-run="java"><code class="language-java">int maxSubArray(int[] nums) {
+    int cur = nums[0], best = nums[0]; // handles all-negative arrays!
+    for (int i = 1; i &lt; nums.length; i++) {
+        cur = Math.max(nums[i], cur + nums[i]);
+        best = Math.max(best, cur);
+    }
+    return best;
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Trace on <code>[-2, 1, -3, 4, -1, 2, 1]</code></div><ol>
+<li data-step="0"><p><code>i=0</code>: cur=-2, best=-2. <code>i=1 (1)</code>: cur=max(1, -1)=1, best=1.</p></li>
+<li data-step="1"><p><code>i=2 (-3)</code>: cur=max(-3, -2)=-2, best=1. <code>i=3 (4)</code>: cur=max(4, 2)=4, best=4.</p></li>
+<li data-step="2"><p><code>i=4 (-1)</code>: cur=3, best=4. <code>i=5 (2)</code>: cur=5, best=5. <code>i=6 (1)</code>: cur=6, <strong>best=6</strong>.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>42 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="41" data-title="Problem 4 (Concept): Rotate Array by K Steps">
+            <div class="bk-inner bk-prose" data-p="41"><h2>Problem 4: Rotate Array by K Steps</h2>
+<p><em>Rotate <code>nums</code> to the right by <code>k</code> steps in <code>O(n)</code> time and <code>O(1)</code> extra space.</em></p>
+<p>Instead of copying into a new array, use the <strong>3-Reversal Trick</strong> (remember <code>k %= n</code> first in case <code>k &gt;= n</code>!):</p>
+<ol>
+<li>Reverse the whole array <code>[0..n-1]</code>.</li>
+<li>Reverse the first <code>k</code> elements <code>[0..k-1]</code>.</li>
+<li>Reverse the remaining elements <code>[k..n-1]</code>.</li>
+</ol>
+<p>Example <code>[1,2,3,4,5], k=2</code>: reverse all → <code>[5,4,3,2,1]</code> → reverse first 2 → <code>[4,5,3,2,1]</code> → reverse rest → <strong><code>[4,5,1,2,3]</code></strong>.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>43 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="42" data-title="Problem 4 (Solution): Rotate Array">
+            <div class="bk-inner bk-prose" data-p="42"><h2>Problem 4 (Solution): Rotate Array</h2>
+<pre class="code" data-run="java"><code class="language-java">void rotate(int[] nums, int k) {
+    int n = nums.length;
+    k %= n;
+    reverse(nums, 0, n - 1);
+    reverse(nums, 0, k - 1);
+    reverse(nums, k, n - 1);
+}
+void reverse(int[] a, int l, int r) {
+    while (l &lt; r) {
+        int t = a[l]; a[l++] = a[r]; a[r--] = t;
+    }
+}</code></pre>
+<aside class="bk-box bk-trap"><div class="bk-box-h"><span>⚠️</span> What if k = 0 or k &gt; n?</div><p><code>k %= n</code> handles <code>k &gt;= n</code>; and if <code>k == 0</code>, <code>reverse(nums, 0, -1)</code> does nothing, and the 1st + 3rd reversals cancel out cleanly.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>44 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="43" data-title="Problem 5 (Concept): Valid Parentheses &amp; Min Stack">
+            <div class="bk-inner bk-prose" data-p="43"><h2>Problem 5: Valid Parentheses &amp; Min Stack</h2>
+<p><em>Checking balanced brackets and supporting <code>getMin()</code> in <code>O(1)</code> are two staple stack problems.</em></p>
+<ul>
+<li><strong>Valid Parentheses (<code>O(n)</code>):</strong> Push the expected closing bracket on seeing <code>(</code>, <code>{</code>, <code>[</code>; on a closing bracket, pop and verify match (watch out for empty stack!). At the end, stack MUST be empty.</li>
+<li><strong>Min Stack (<code>O(1)</code> all ops):</strong> Maintain a second stack <code>minSt</code> (or store <code>{val, curMin}</code> pairs on one stack) so popping never loses the previous minimum.</li>
+</ul></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>45 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="44" data-title="Problem 5 (Solution): Min Stack in Java">
+            <div class="bk-inner bk-prose" data-p="44"><h2>Problem 5 (Solution): Min Stack in Java</h2>
+<pre class="code" data-run="java"><code class="language-java">class MinStack {
+    private Deque&lt;int[]&gt; st = new ArrayDeque&lt;&gt;(); // {val, minSoFar}
+    public void push(int val) {
+        int min = st.isEmpty() ? val : Math.min(val, st.peek()[1]);
+        st.push(new int[]{val, min});
+    }
+    public void pop() { st.pop(); }
+    public int top() { return st.peek()[0]; }
+    public int getMin() { return st.peek()[1]; }
+}</code></pre>
+<p><strong>Time &amp; Space:</strong> <code>O(1)</code> per operation, <code>O(n)</code> total space.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>46 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="45" data-title="Problem 6 (Concept): First Unique Char &amp; Group Anagrams">
+            <div class="bk-inner bk-prose" data-p="45"><h2>Problem 6: First Unique Char &amp; Group Anagrams</h2>
+<p><em>Hashing turns character-frequency problems into clean <code>O(n)</code> solutions.</em></p>
+<ul>
+<li><strong>First Non-Repeating Char (<code>O(n)</code>):</strong> Pass 1: count <code>freq[c - 'a']++</code>. Pass 2: iterate <code>i = 0..n-1</code> and return the first index where <code>freq[s.charAt(i) - 'a'] == 1</code>.</li>
+<li><strong>Group Anagrams (<code>O(N · K log K)</code> or <code>O(N · K)</code>):</strong> Two strings are anagrams iff they share the same sorted string (or 26-count signature) as a <code>HashMap</code> key!</li>
+</ul></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>47 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="46" data-title="Problem 6 (Solution): Group Anagrams in Java">
+            <div class="bk-inner bk-prose" data-p="46"><h2>Problem 6 (Solution): Group Anagrams in Java</h2>
+<pre class="code" data-run="java"><code class="language-java">List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] strs) {
+    Map&lt;String, List&lt;String&gt;&gt; map = new HashMap&lt;&gt;();
+    for (String s : strs) {
+        char[] arr = s.toCharArray();
+        Arrays.sort(arr);
+        String key = new String(arr);
+        map.computeIfAbsent(key, k -&gt; new ArrayList&lt;&gt;()).add(s);
+    }
+    return new ArrayList&lt;&gt;(map.values());
+}</code></pre>
+<p><strong>Trace:</strong> <code>["eat","tea","tan","ate","nat","bat"]</code> → keys <code>"aet"</code> (3), <code>"ant"</code> (2), <code>"abt"</code> (1).</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>48 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="47" data-title="Problem 7 (Concept): Merge Intervals">
+            <div class="bk-inner bk-prose" data-p="47"><h2>Problem 7: Merge Intervals</h2>
+<p><em>Given intervals <code>[start, end]</code>, merge all overlapping ones in <code>O(n log n)</code> time.</em></p>
+<p><strong>Why sort by start time?</strong> Once sorted by <code>start</code>, an interval <code>[s, e]</code> can ONLY overlap with the most recently merged interval <code>last</code>—and it overlaps iff <code>s &lt;= last[1]</code>. When it does, extend <code>last[1] = Math.max(last[1], e)</code> (note <code>Math.max</code> handles nested intervals like <code>[1,10]</code> and <code>[2,5]</code>!).</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>49 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="48" data-title="Problem 7 (Solution &amp; Trace): Merge Intervals">
+            <div class="bk-inner bk-prose" data-p="48"><h2>Problem 7 (Solution &amp; Trace): Merge Intervals</h2>
+<pre class="code" data-run="java"><code class="language-java">int[][] merge(int[][] ivs) {
+    Arrays.sort(ivs, (a, b) -&gt; Integer.compare(a[0], b[0]));
+    List&lt;int[]&gt; res = new ArrayList&lt;&gt;();
+    for (int[] cur : ivs) {
+        if (res.isEmpty() || res.get(res.size() - 1)[1] &lt; cur[0]) {
+            res.add(cur);
+        } else {
+            int[] last = res.get(res.size() - 1);
+            last[1] = Math.max(last[1], cur[1]);
+        }
+    }
+    return res.toArray(new int[0][]);
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Trace on <code>[[1,4], [2,3], [6,8]]</code></div><ol>
+<li data-step="0"><p>Sorted already. Add <code>[1,4]</code>.</p></li>
+<li data-step="1"><p><code>[2,3]</code>: <code>4 &gt;= 2</code> → overlap! <code>last[1] = max(4, 3) = 4</code> (stays <code>[1,4]</code>).</p></li>
+<li data-step="2"><p><code>[6,8]</code>: <code>4 &lt; 6</code> → no overlap, add <code>[6,8]</code>. <strong>Result: <code>[[1,4], [6,8]]</code>.</strong></p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>50 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="49" data-title="Problem 8 (Concept): Binary Search First &amp; Last Position">
+            <div class="bk-inner bk-prose" data-p="49"><h2>Problem 8: Binary Search First &amp; Last Position</h2>
+<p><em>Find the starting and ending index of <code>target</code> in a sorted array in <code>O(log n)</code>.</em></p>
+<p>Instead of scanning linearly after finding one match (which degrades to <code>O(n)</code> if all elements equal <code>target</code>!), run Binary Search twice:</p>
+<ul>
+<li><strong>Find First:</strong> when <code>a[mid] == target</code>, save <code>ans = mid</code> and keep searching LEFT (<code>hi = mid - 1</code>).</li>
+<li><strong>Find Last:</strong> when <code>a[mid] == target</code>, save <code>ans = mid</code> and keep searching RIGHT (<code>lo = mid + 1</code>).</li>
+</ul></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>51 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="50" data-title="Problem 8 (Solution): First &amp; Last Position in Java">
+            <div class="bk-inner bk-prose" data-p="50"><h2>Problem 8 (Solution): First &amp; Last Position in Java</h2>
+<pre class="code" data-run="java"><code class="language-java">int bound(int[] a, int target, boolean findFirst) {
+    int lo = 0, hi = a.length - 1, ans = -1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == target) {
+            ans = mid;
+            if (findFirst) hi = mid - 1;
+            else lo = mid + 1;
+        } else if (a[mid] &lt; target) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return ans;
+}</code></pre>
+<p><strong>Time &amp; Space:</strong> <code>O(log n)</code> time, <code>O(1)</code> space.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>52 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="51" data-title="Problem 9 (Concept): Longest Substring Without Repeating Chars">
+            <div class="bk-inner bk-prose" data-p="51"><h2>Problem 9: Longest Substring Without Repeating Chars</h2>
+<p><em>Find the length of the longest substring with all unique characters in <code>O(n)</code> time.</em></p>
+<p>Maintain a sliding window <code>[left..right]</code> and an array <code>lastSeen[128]</code> storing the most recent index of every ASCII character. When <code>s.charAt(right)</code> was previously seen at an index <code>&gt;= left</code>, jump <code>left = lastSeen[c] + 1</code> directly—never shrinking past old characters outside the window!</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>53 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="52" data-title="Problem 9 (Solution &amp; Trace): Longest Unique Substring">
+            <div class="bk-inner bk-prose" data-p="52"><h2>Problem 9 (Solution &amp; Trace): Longest Unique Substring</h2>
+<pre class="code" data-run="java"><code class="language-java">int longestUnique(String s) {
+    int[] last = new int[128];
+    Arrays.fill(last, -1);
+    int left = 0, best = 0;
+    for (int right = 0; right &lt; s.length(); right++) {
+        char c = s.charAt(right);
+        left = Math.max(left, last[c] + 1); // never move left backwards!
+        last[c] = right;
+        best = Math.max(best, right - left + 1);
+    }
+    return best;
+}</code></pre>
+<div class="bk-steps"><div class="bk-steps-h">✍️ Trace on <code>"abba"</code> (classic trap!)</div><ol>
+<li data-step="0"><p><code>r=0 ('a')</code>: left=0, best=1. <code>r=1 ('b')</code>: left=0, best=2.</p></li>
+<li data-step="1"><p><code>r=2 ('b')</code>: <code>last['b']+1 = 2</code> → <code>left=2</code>, best=2.</p></li>
+<li data-step="2"><p><code>r=3 ('a')</code>: <code>last['a']+1 = 1</code>, but <code>max(2, 1) = 2</code>! So <code>left</code> stays 2 → len 2. <strong>Answer: 2</strong>.</p></li>
+</ol><div class="bk-reveal-row"><button type="button" class="bk-reveal">Show next step ▸</button><button type="button" class="bk-reveal-all">Show all steps</button></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>54 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="53" data-title="Problem 10 (Concept): Number of Islands (Grid DFS/BFS)">
+            <div class="bk-inner bk-prose" data-p="53"><h2>Problem 10: Number of Islands (Grid DFS/BFS)</h2>
+<p><em>Count connected components of <code>'1'</code>s (4-directionally adjacent) in an <code>R × C</code> grid in <code>O(R · C)</code> time.</em></p>
+<p>Scan every cell <code>(r, c)</code>. Whenever you hit unvisited land <code>'1'</code>, increment <code>islands++</code> and launch DFS/BFS to sink/mark the entire connected island as <code>'0'</code> so it is never counted twice.</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>55 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="54" data-title="Problem 10 (Solution): Number of Islands in Java">
+            <div class="bk-inner bk-prose" data-p="54"><h2>Problem 10 (Solution): Number of Islands in Java</h2>
+<pre class="code" data-run="java"><code class="language-java">int numIslands(char[][] g) {
+    int count = 0;
+    for (int r = 0; r &lt; g.length; r++) {
+        for (int c = 0; c &lt; g[0].length; c++) {
+            if (g[r][c] == '1') { count++; sink(g, r, c); }
+        }
+    }
+    return count;
+}
+void sink(char[][] g, int r, int c) {
+    if (r &lt; 0 || c &lt; 0 || r &gt;= g.length || c &gt;= g[0].length || g[r][c] != '1') return;
+    g[r][c] = '0';
+    sink(g, r + 1, c); sink(g, r - 1, c);
+    sink(g, r, c + 1); sink(g, r, c - 1);
+}</code></pre>
+<aside class="bk-box bk-tip"><div class="bk-box-h"><span>💡</span> Huge grid? Use BFS!</div><p>On a <code>1000 × 1000</code> all-land grid, recursive DFS could hit <code>StackOverflowError</code>; BFS with an <code>ArrayDeque&lt;int[]&gt;</code> avoids call-stack overflow.</p></aside></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>56 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="55" data-title="10-Q Final Quiz (Part 1: Q1–Q5)">
+            <div class="bk-inner bk-prose" data-p="55"><h2>10-Q Final Quiz (Part 1: Q1–Q5)</h2>
+<div class="bk-try"><div class="bk-try-h">Q1. What does <code>int x = 5; System.out.println(x++ + ++x);</code> print?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">11</button><button type="button" class="bk-opt" data-ok="1">12</button><button type="button" class="bk-opt" data-ok="0">10</button></div>
+<div class="bk-exp" hidden><p><code>x++</code> returns 5 (<code>x=6</code>), then <code>++x</code> increments to 7 and returns 7 → <code>5 + 7 = 12</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q2. What does <code>double d = 9 / 2;</code> store?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">4.0</button><button type="button" class="bk-opt" data-ok="0">4.5</button><button type="button" class="bk-opt" data-ok="0">4</button></div>
+<div class="bk-exp" hidden><p><code>9 / 2</code> executes integer division (<code>4</code>) before widening to <code>double</code> (<code>4.0</code>).</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q3. Output of Python: <code>def f(v, a=[]): a.append(v); return a</code> then <code>f(10); print(f(20))</code>?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">[20]</button><button type="button" class="bk-opt" data-ok="1">[10, 20]</button><button type="button" class="bk-opt" data-ok="0">[10]</button></div>
+<div class="bk-exp" hidden><p>Python evaluates default mutable argument <code>[]</code> once at function definition, sharing it across calls.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q4. What does <code>"hi" + 1 + 2</code> evaluate to in Java?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">"hi3"</button><button type="button" class="bk-opt" data-ok="1">"hi12"</button><button type="button" class="bk-opt" data-ok="0">Compile error</button></div>
+<div class="bk-exp" hidden><p>Evaluates left-to-right: <code>"hi" + 1 → "hi1"</code>, then <code>"hi1" + 2 → "hi12"</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q5. Which Java statement avoids the <code>Scanner.nextInt()</code> + <code>nextLine()</code> skip bug?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">Calling sc.nextLine() once to consume the leftover newline</button><button type="button" class="bk-opt" data-ok="0">Using sc.next() instead of sc.nextInt()</button><button type="button" class="bk-opt" data-ok="0">Calling sc.close()</button></div>
+<div class="bk-exp" hidden><p><code>nextInt()</code> leaves the trailing newline in the input buffer; an extra <code>nextLine()</code> clears it.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>57 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="56" data-title="10-Q Final Quiz (Part 2: Q6–Q10)">
+            <div class="bk-inner bk-prose" data-p="56"><h2>10-Q Final Quiz (Part 2: Q6–Q10)</h2>
+<div class="bk-try"><div class="bk-try-h">Q6. What is the output of <code>Integer a = 200, b = 200; System.out.println(a == b);</code>?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">true</button><button type="button" class="bk-opt" data-ok="1">false</button><button type="button" class="bk-opt" data-ok="0">Compile error</button></div>
+<div class="bk-exp" hidden><p>Java only caches boxed <code>Integer</code> values in <code>[-128, 127]</code>; 200 creates two separate objects.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q7. In Kadane's algorithm, initializing <code>best = 0</code> fails when:</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">All numbers in the array are negative</button><button type="button" class="bk-opt" data-ok="0">The array is sorted</button><button type="button" class="bk-opt" data-ok="0">The array has duplicates</button></div>
+<div class="bk-exp" hidden><p>With <code>[-5, -2, -9]</code>, the correct answer is <code>-2</code>, not <code>0</code>. Always initialize to <code>nums[0]</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q8. Why does <code>res.add(cur)</code> fail in backtracking?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">cur is mutated later, leaving all stored references pointing to the final empty list</button><button type="button" class="bk-opt" data-ok="0">ArrayList does not allow nested lists</button><button type="button" class="bk-opt" data-ok="0">It causes StackOverflowError</button></div>
+<div class="bk-exp" hidden><p>Always snapshot with <code>res.add(new ArrayList&lt;&gt;(cur))</code>.</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q9. What does <code>System.out.println(2 ^ 3);</code> print in Java?</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="0">8</button><button type="button" class="bk-opt" data-ok="1">1</button><button type="button" class="bk-opt" data-ok="0">5</button></div>
+<div class="bk-exp" hidden><p><code>^</code> is bitwise XOR (<code>10 ^ 11 = 01 = 1</code>), not exponentiation!</p></div></div>
+
+<div class="bk-try"><div class="bk-try-h">Q10. To rotate an array right by <code>k</code> in <code>O(1)</code> space, you reverse:</div>
+<div class="bk-opts"><button type="button" class="bk-opt" data-ok="1">All elements, then [0..k-1], then [k..n-1] (after k %= n)</button><button type="button" class="bk-opt" data-ok="0">Only the middle element</button><button type="button" class="bk-opt" data-ok="0">[0..k-1] and never touch [k..n-1]</button></div>
+<div class="bk-exp" hidden><p>The 3-reversal algorithm rotates any array in <code>O(n)</code> time and <code>O(1)</code> space.</p></div></div></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>58 / 60</span></div>
+        </section>
+        <section class="bk-page" data-page="57" data-title="Master Code Output &amp; Coding Cheat Sheet">
+            <div class="bk-inner bk-prose" data-p="57"><h2>Master Code Output &amp; Coding Cheat Sheet</h2>
+<p><em>Last-minute checklist before starting your coding &amp; debugging test.</em></p>
+<table>
+<thead><tr><th>Trap Category</th><th>Safe Habit</th></tr></thead>
+<tbody>
+<tr><td><code>i++</code> vs <code>++i</code></td><td>Trace left-to-right; post returns old, pre returns new</td></tr>
+<tr><td>Division &amp; Overflow</td><td>Use <code>5.0 / 2</code> for float, <code>(long) a * b</code> before multiplying</td></tr>
+<tr><td>Strings &amp; Boxed types</td><td>Use <code>.equals()</code>, <code>StringBuilder</code> in loops, cast <code>(char)('a'+1)</code></td></tr>
+<tr><td>Aliasing &amp; Backtracking</td><td><code>clone()</code> / <code>new ArrayList&lt;&gt;(cur)</code> when snapshotting mutable state</td></tr>
+<tr><td>Judge I/O (Java)</td><td><code>BufferedReader</code> + <code>StringTokenizer</code> + <code>StringBuilder</code></td></tr>
+<tr><td>6-Step Coding Flow</td><td>Constraints → Edges → Brute Force → Optimize → Code → Dry-Run</td></tr>
+</tbody>
+</table>
+<h3>10 Must-Know Problems Checklist</h3>
+<p>Two Sum (HashMap) · Valid Palindrome/Anagram · Kadane's Max Subarray · Rotate Array (3-Reverse) · Valid Parentheses &amp; Min Stack · Group Anagrams · Merge Intervals · Binary Search Bounds · Longest Unique Substring · Number of Islands (DFS/BFS).</p></div>
+            <div class="bk-foot"><span>Software Developer · Day 6</span><span>59 / 60</span></div>
+        </section>
+
+        <section class="bk-page bk-end" data-density="hard" data-title="End of day">
+            <div class="bk-inner">
+                <div class="bk-daynum">🎉 Day 6 complete</div>
+                <h2>Ready for code output &amp; live coding</h2>
+                <p>Practice tracing with rough-paper variable tables and review the 10-question final quiz and cheat sheet before your exam.</p>
+                <div class="bk-end-btns">
+                    <a class="bk-btn bk-btn-main" href="#" data-go="56">10-Q Final Quiz →</a>
+                    <a class="bk-btn" href="#" data-go="58">Master Cheat Sheet →</a>
+                    <a class="bk-btn" href="#" data-go="0">Back to Opener</a>
+                    <a class="bk-btn" href="Data%20Structures%20%26%20Algorithms.html">← Data Structures &amp; Algorithms</a>
+                    
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<nav class="bk-nav">
+    <button type="button" id="prev" class="bk-btn">◀ <span class="hide-xs">Previous</span></button>
+    <button type="button" id="tocBtn" class="bk-btn">☰ Contents</button>
+    <span id="pno" class="bk-pno">1 / 60</span>
+    <button type="button" id="next" class="bk-btn bk-btn-main"><span class="hide-xs">Next</span> ▶</button>
+</nav>
+
+<div id="toc" class="bk-drawer" hidden>
+    <div class="bk-drawer-card">
+        <div class="bk-drawer-h"><b>Day 6 contents</b><button type="button" id="tocClose" class="bk-x" aria-label="Close">✕</button></div>
+        <ol>
+            <li><a href="#" data-go="0">Chapter opener</a></li>
+            <li class="" data-li="1"><a href="#" data-go="1">Why code output &amp; coding problems decide your score</a></li>
+            <li class="" data-li="2"><a href="#" data-go="2">The Variable Trace Table method</a></li>
+            <li class="" data-li="3"><a href="#" data-go="3">Tracing conditionals, short-circuiting &amp; precedence</a></li>
+            <li class="" data-li="4"><a href="#" data-go="4">Tracing loops, break &amp; continue</a></li>
+            <li class="" data-li="5"><a href="#" data-go="5">Tracing nested loops &amp; counting iterations</a></li>
+            <li class="" data-li="6"><a href="#" data-go="6">Tracing recursion with call-stack boxes</a></li>
+            <li class="" data-li="7"><a href="#" data-go="7">Tracing two-branch recursion trees</a></li>
+            <li class="" data-li="8"><a href="#" data-go="8">Tracing arrays &amp; reference aliasing</a></li>
+            <li class="" data-li="9"><a href="#" data-go="9">Tracing strings &amp; character arithmetic</a></li>
+            <li class="" data-li="10"><a href="#" data-go="10">Tracing 2D arrays &amp; matrix boundaries</a></li>
+            <li class="" data-li="11"><a href="#" data-go="11">Trap 1: Off-by-one errors</a></li>
+            <li class="" data-li="12"><a href="#" data-go="12">Trap 2: Integer division &amp; negative modulo</a></li>
+            <li class="" data-li="13"><a href="#" data-go="13">Trap 3: Integer overflow &amp; wrap-around</a></li>
+            <li class="" data-li="14"><a href="#" data-go="14">Trap 4: i++ vs ++i (post vs pre increment)</a></li>
+            <li class="" data-li="15"><a href="#" data-go="15">Trap 5: Mutability in Java vs Python</a></li>
+            <li class="" data-li="16"><a href="#" data-go="16">Trap 6: Java pass-by-value with object references</a></li>
+            <li class="" data-li="17"><a href="#" data-go="17">Trap 7: == vs .equals() &amp; Integer caching</a></li>
+            <li class="" data-li="18"><a href="#" data-go="18">Trap 8: Variable shadowing &amp; modifying during iteration</a></li>
+            <li class="" data-li="19"><a href="#" data-go="19">Trap 9: Bitwise (&amp;, |, ^) vs Logical (&amp;&amp;, ||)</a></li>
+            <li class="" data-li="20"><a href="#" data-go="20">Trap 10: switch fall-through &amp; ternary precedence</a></li>
+            <li class="" data-li="21"><a href="#" data-go="21">Trap 11: Recursion traps</a></li>
+            <li class="" data-li="22"><a href="#" data-go="22">Trap 12: Python output traps seen in tests</a></li>
+            <li class="" data-li="23"><a href="#" data-go="23">Trap 13: Java output traps</a></li>
+            <li class="" data-li="24"><a href="#" data-go="24">Code Output Drill 1: Loops &amp; ++i</a></li>
+            <li class="" data-li="25"><a href="#" data-go="25">Code Output Drill 2: Recursion &amp; Mutability</a></li>
+            <li class="" data-li="26"><a href="#" data-go="26">Code Output Drill 3: Strings, Scope &amp; Division</a></li>
+            <li class="" data-li="27"><a href="#" data-go="27">The 6-Step Coding Problem Method</a></li>
+            <li class="" data-li="28"><a href="#" data-go="28">Steps 1 &amp; 2: Constraints &amp; Edge Cases</a></li>
+            <li class="" data-li="29"><a href="#" data-go="29">Steps 3 &amp; 4: Brute Force to Optimal</a></li>
+            <li class="" data-li="30"><a href="#" data-go="30">Steps 5 &amp; 6: Clean Code &amp; Hand Dry-Run</a></li>
+            <li class="" data-li="31"><a href="#" data-go="31">Online Judge Input in Java: Scanner &amp; BufferedReader</a></li>
+            <li class="" data-li="32"><a href="#" data-go="32">Online Judge Input Traps (Scanner &amp; EOF)</a></li>
+            <li class="" data-li="33"><a href="#" data-go="33">Online Judge Input in Python</a></li>
+            <li class="" data-li="34"><a href="#" data-go="34">Debugging WA, TLE, MLE &amp; RE</a></li>
+            <li class="" data-li="35"><a href="#" data-go="35">Self-Testing &amp; Stress-Testing</a></li>
+            <li class="" data-li="36"><a href="#" data-go="36">Problem 1 (Concept): Two Sum (Unsorted)</a></li>
+            <li class="" data-li="37"><a href="#" data-go="37">Problem 1 (Solution &amp; Trace): Two Sum</a></li>
+            <li class="" data-li="38"><a href="#" data-go="38">Problem 2 (Concept): Valid Palindrome &amp; Anagram</a></li>
+            <li class="" data-li="39"><a href="#" data-go="39">Problem 2 (Solution &amp; Trace): Valid Palindrome &amp; Anagram</a></li>
+            <li class="" data-li="40"><a href="#" data-go="40">Problem 3 (Concept): Maximum Subarray (Kadane&#x27;s)</a></li>
+            <li class="" data-li="41"><a href="#" data-go="41">Problem 3 (Solution &amp; Trace): Kadane&#x27;s Algorithm</a></li>
+            <li class="" data-li="42"><a href="#" data-go="42">Problem 4 (Concept): Rotate Array by K Steps</a></li>
+            <li class="" data-li="43"><a href="#" data-go="43">Problem 4 (Solution): Rotate Array</a></li>
+            <li class="" data-li="44"><a href="#" data-go="44">Problem 5 (Concept): Valid Parentheses &amp; Min Stack</a></li>
+            <li class="" data-li="45"><a href="#" data-go="45">Problem 5 (Solution): Min Stack in Java</a></li>
+            <li class="" data-li="46"><a href="#" data-go="46">Problem 6 (Concept): First Unique Char &amp; Group Anagrams</a></li>
+            <li class="" data-li="47"><a href="#" data-go="47">Problem 6 (Solution): Group Anagrams in Java</a></li>
+            <li class="" data-li="48"><a href="#" data-go="48">Problem 7 (Concept): Merge Intervals</a></li>
+            <li class="" data-li="49"><a href="#" data-go="49">Problem 7 (Solution &amp; Trace): Merge Intervals</a></li>
+            <li class="" data-li="50"><a href="#" data-go="50">Problem 8 (Concept): Binary Search First &amp; Last Position</a></li>
+            <li class="" data-li="51"><a href="#" data-go="51">Problem 8 (Solution): First &amp; Last Position in Java</a></li>
+            <li class="" data-li="52"><a href="#" data-go="52">Problem 9 (Concept): Longest Substring Without Repeating Chars</a></li>
+            <li class="" data-li="53"><a href="#" data-go="53">Problem 9 (Solution &amp; Trace): Longest Unique Substring</a></li>
+            <li class="" data-li="54"><a href="#" data-go="54">Problem 10 (Concept): Number of Islands (Grid DFS/BFS)</a></li>
+            <li class="" data-li="55"><a href="#" data-go="55">Problem 10 (Solution): Number of Islands in Java</a></li>
+            <li class="" data-li="56"><a href="#" data-go="56">10-Q Final Quiz (Part 1: Q1–Q5)</a></li>
+            <li class="" data-li="57"><a href="#" data-go="57">10-Q Final Quiz (Part 2: Q6–Q10)</a></li>
+            <li class="" data-li="58"><a href="#" data-go="58">Master Code Output &amp; Coding Cheat Sheet</a></li>
+            <li><a href="#" data-go="59">Day 6 wrap-up</a></li>
+        </ol>
+        <div class="bk-drawer-days">
+            <a href="quant_apti.html">Quantitative Aptitude</a><a href="CS%20Fundamentals%20I.html">CS Fundamentals I</a><a href="Cs%20Fundamentals%20II.html">CS Fundamentals II</a><a href="Data%20Structures%20%26%20Algorithms.html">Data Structures &amp; Algorithms</a><a href="Code%20Output%20%26%20Coding%20Problems.html" class="on">Code Output &amp; Coding Problems</a>
+        </div>
+    </div>
+</div>
+
+<div id="hlbar" class="bk-hlbar" hidden>
+    <button type="button" data-c="yellow" class="sw sw-yellow" title="Yellow"></button>
+    <button type="button" data-c="green" class="sw sw-green" title="Green"></button>
+    <button type="button" data-c="pink" class="sw sw-pink" title="Pink"></button>
+    <button type="button" data-note="1" class="bk-hlnote">✎ Note</button>
+</div>
+<div id="hlpop" class="bk-hlpop" hidden><div class="t"></div><button type="button" class="del">Remove highlight</button></div>
+
+<script src="assets/page-flip.browser.js"></script>
+<script src="assets/highlight.min.js"></script>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/mermaid.min.js"></script>
+<script>
+window.BOOK = {
+    start: 0, total: 60, preview: false,
+    offlineKey: "bk-day6-code",
+    highlights: [],
+};
+</script>
+<script>
+(function () {
+    var B = window.BOOK, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    try {
+        var savedHl = store.get(B.offlineKey + '-hl');
+        if (savedHl) B.highlights = JSON.parse(savedHl);
+        var savedP = parseInt(store.get(B.offlineKey + '-page'), 10);
+        if (!isNaN(savedP)) B.start = savedP;
+        var savedSeen = JSON.parse(store.get(B.offlineKey + '-seen') || '[]');
+        savedSeen.forEach(function (idx) { var li = $('#toc li[data-li="' + idx + '"]'); if (li) li.classList.add('seen'); });
+    } catch (e) {}
+    function saveHighlightsLocal() {
+        var items = [];
+        $$('mark.hl').forEach(function (m) {
+            var id = m.dataset.id;
+            if (!id || items.some(function (x) { return x.id === id; })) return;
+            var root = m.closest('[data-p]');
+            var allText = $$('mark.hl[data-id="' + id + '"]').map(function (x) { return x.textContent; }).join('');
+            var color = (m.className.match(/hl-(yellow|green|pink)/) || [])[1] || 'yellow';
+            items.push({ id: id, page: root ? +root.dataset.p : 0, quote: allText, color: color, note: m.dataset.note || null });
+        });
+        store.set(B.offlineKey + '-hl', JSON.stringify(items));
+    }
+
+    /* ---------- in-page widgets (before the book is built, so everything is measured while visible) ---------- */
+    if (window.hljs) $$('.bk-prose pre code').forEach(function (c) { if (!c.classList.contains('language-text')) hljs.highlightElement(c); });
+
+    $$('.bk-steps').forEach(function (s) {
+        var li = $$('li', s), btn = $('.bk-reveal', s), all = $('.bk-reveal-all', s), row = $('.bk-reveal-row', s), i = 1;
+        if (li.length < 2) { row.style.display = 'none'; return; }
+        li.forEach(function (l, k) { if (k > 0) l.classList.add('hid'); });
+        var label = function () { btn.textContent = 'Show next step ▸ (' + i + '/' + li.length + ')'; };
+        btn.addEventListener('click', function () { li[i].classList.remove('hid'); i++; if (i >= li.length) row.style.display = 'none'; else label(); });
+        all.addEventListener('click', function () { li.forEach(function (l) { l.classList.remove('hid'); }); row.style.display = 'none'; });
+        label();
+    });
+
+    $$('.bk-try').forEach(function (t) {
+        $$('.bk-opt', t).forEach(function (o) {
+            o.addEventListener('click', function () {
+                if (t.dataset.done) return; t.dataset.done = 1;
+                $$('.bk-opt', t).forEach(function (x) { if (x.dataset.ok === '1') x.classList.add('ok'); });
+                if (o.dataset.ok !== '1') o.classList.add('bad');
+                var e = $('.bk-exp', t); if (e) e.hidden = false;
+            });
+        });
+    });
+
+    $$('pre[data-run]').forEach(function (pre) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'bk-run'; b.textContent = '📋 Copy';
+        pre.appendChild(b);
+        b.addEventListener('click', function () {
+            var txt = $('code', pre).innerText;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(function () { b.textContent = '✓ Copied'; setTimeout(function () { b.textContent = '📋 Copy'; }, 1400); }).catch(function () {});
+            }
+        });
+    });
+
+    function charts() {
+        var cs = $$('canvas[data-chart]'); if (!cs.length || !window.Chart) return Promise.resolve();
+        return Promise.resolve().then(function () {
+            var pal = ['#1FAF5B', '#FFC233', '#54B5F6', '#E5484D', '#0F542C', '#9DAEA1'];
+            cs.forEach(function (c) {
+                try {
+                    var cfg = JSON.parse(c.dataset.chart);
+                    (cfg.data && cfg.data.datasets || []).forEach(function (d, i) {
+                        if (!d.backgroundColor) d.backgroundColor = (cfg.type === 'pie' || cfg.type === 'doughnut') ? pal : pal[i % pal.length];
+                        if (!d.borderColor && cfg.type === 'line') d.borderColor = pal[i % pal.length];
+                    });
+                    cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: false }, cfg.options || {});
+                    new Chart(c, cfg);
+                } catch (e) {}
+            });
+        });
+    }
+    function mermaids() {
+        if (!$('.mermaid') || !window.mermaid) return Promise.resolve();
+        return Promise.resolve().then(function () {
+            mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'strict', themeVariables: { primaryColor: '#D5F5E1', primaryBorderColor: '#1FAF5B', primaryTextColor: '#11261B', lineColor: '#136E39', fontFamily: 'Inter, sans-serif', fontSize: '15px' } });
+            return mermaid.run({ querySelector: '.mermaid' }).catch(function () {});
+        });
+    }
+
+    /* ---------- highlights ---------- */
+    function textNodes(root) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, a = []; while ((n = w.nextNode())) a.push(n); return a; }
+    function wrapQuote(root, quote, attrs) {
+        var nodes = textNodes(root), full = '', map = [];
+        nodes.forEach(function (n) { map.push([n, full.length]); full += n.nodeValue; });
+        var norm = function (s) { return s.replace(/\s+/g, ' '); }, idx = norm(full).indexOf(norm(quote));
+        if (idx < 0) return false;
+        // map normalised index back: rebuild with a cursor walk
+        var pos = 0, start = -1, end = -1, ni = 0, prevSpace = false;
+        for (var i = 0; i < full.length; i++) {
+            var sp = /\s/.test(full[i]);
+            if (sp && prevSpace) continue;
+            if (pos === idx && start < 0) start = i;
+            pos++; prevSpace = sp;
+            if (pos === idx + norm(quote).length) { end = i + 1; break; }
+        }
+        if (start < 0 || end < 0) return false;
+        var made = [];
+        map.forEach(function (m) {
+            var n = m[0], s = m[1], e = s + n.nodeValue.length;
+            if (e <= start || s >= end) return;
+            var a = Math.max(start, s) - s, b = Math.min(end, e) - s;
+            if (!n.nodeValue.slice(a, b).trim()) return;
+            var r = document.createRange(); r.setStart(n, a); r.setEnd(n, b);
+            var mk = document.createElement('mark'); mk.className = 'hl hl-' + attrs.color; mk.dataset.id = attrs.id || '';
+            if (attrs.note) mk.dataset.note = attrs.note;
+            try { r.surroundContents(mk); made.push(mk); } catch (x) {}
+        });
+        return made.length > 0;
+    }
+    (B.highlights || []).forEach(function (h) { var root = $('[data-p="' + h.page + '"]'); if (root) wrapQuote(root, h.quote, h); });
+
+    var bar = $('#hlbar'), pop = $('#hlpop'), pending = null;
+    function selInfo() {
+        var s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
+        var r = s.getRangeAt(0), root = (r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement).closest('[data-p]');
+        var q = s.toString().trim(); if (!root || q.length < 2) return null;
+        return { root: root, quote: q.slice(0, 600), rect: r.getBoundingClientRect() };
+    }
+    function showBar() {
+        var i = selInfo(); if (!i) { bar.hidden = true; return; }
+        pending = i; bar.hidden = false;
+        var top = i.rect.top - 52; if (top < 60) top = i.rect.bottom + 10;
+        bar.style.top = top + 'px'; bar.style.left = Math.max(8, Math.min(window.innerWidth - 220, i.rect.left + i.rect.width / 2 - 100)) + 'px';
+    }
+    document.addEventListener('mouseup', function () { setTimeout(showBar, 10); });
+    document.addEventListener('selectionchange', function () { clearTimeout(window.__hlT); window.__hlT = setTimeout(showBar, 450); });
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || !pending) return;
+        var color = b.dataset.c || 'yellow', note = null;
+        if (b.dataset.note) { note = prompt('Your note for this highlight:'); if (note === null) return; }
+        var p = pending, page = +p.root.dataset.p; pending = null; bar.hidden = true; window.getSelection().removeAllRanges();
+        var hid = 'hl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); wrapQuote(p.root, p.quote, { id: hid, color: color, note: note }); saveHighlightsLocal();
+    });
+    document.addEventListener('click', function (e) {
+        var m = e.target.closest('mark.hl');
+        if (!m) { if (!e.target.closest('#hlpop')) pop.hidden = true; return; }
+        var r = m.getBoundingClientRect(); pop.hidden = false;
+        $('.t', pop).textContent = m.dataset.note ? '✎ ' + m.dataset.note : 'Highlighted';
+        pop.style.top = Math.min(window.innerHeight - 120, r.bottom + 8) + 'px'; pop.style.left = Math.max(8, Math.min(window.innerWidth - 290, r.left)) + 'px';
+        pop.dataset.id = m.dataset.id;
+    });
+    $('.del', pop).addEventListener('click', function () {
+        var id = pop.dataset.id; pop.hidden = true; if (!id) return;
+        $$('mark.hl[data-id="' + id + '"]').forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); });
+        saveHighlightsLocal();
+    });
+
+    document.addEventListener('click', function (e) {
+        var f = e.target.closest('.bk-fig'); if (!f || f.querySelector('canvas')) return;
+        var svg = f.querySelector('svg'); if (!svg) return;
+        var z = document.createElement('div'); z.className = 'bk-zoom';
+        z.innerHTML = '<button type="button" class="x">✕ Close</button><div></div>'; z.lastChild.appendChild(svg.cloneNode(true));
+        z.addEventListener('click', function (ev) { if (ev.target === z || ev.target.classList.contains('x')) z.remove(); });
+        document.body.appendChild(z);
+    });
+
+    /* ---------- the book ---------- */
+    var mode = store.get('bk-mode') === '2' && window.innerWidth >= 1100 ? 2 : 1;
+    $('#modeLbl').textContent = mode === 2 ? '2 pages' : '1 page';
+    if (window.innerWidth < 1100) $('#modeBtn').style.display = 'none';
+    var hashP = parseInt((location.hash.match(/p=(\d+)/) || [])[1], 10);
+    var startAt = isNaN(hashP) ? (B.start || 0) : hashP;
+    var el = $('#book'), stage = $('.bk-stage'), pf = null;
+
+    Promise.all([mermaids(), charts()]).then(build);
+
+    function build() {
+        var w = stage.clientWidth - 16, h = stage.clientHeight - 16;
+        var pw = Math.floor(Math.min(mode === 2 ? w / 2 : w, mode === 2 ? 700 : 820)), ph = Math.floor(h);
+        el.classList.add('ready'); el.style.width = (pw * mode) + 'px'; el.style.height = ph + 'px';
+        pf = new St.PageFlip(el, {
+            width: pw, height: ph, size: 'fixed', usePortrait: true, showCover: false, autoSize: false,
+            maxShadowOpacity: 0.45, mobileScrollSupport: true, flippingTime: 650, startPage: Math.min(startAt, B.total - 1),
+            useMouseEvents: matchMedia('(pointer: coarse)').matches, swipeDistance: 40, showPageCorners: true, disableFlipByClick: true,
+        });
+        pf.loadFromHTML($$('.bk-page', el));
+        pf.on('flip', function (e) { onPage(e.data); });
+        pf.on('changeState', function (e) { if (e.data === 'flipping') flipSound(); });
+        onPage(pf.getCurrentPageIndex());
+        hint();
+    }
+
+    var actx = null, muted = store.get('bk-mute') === '1';
+    function flipSound() {
+        if (muted) return;
+        try {
+            actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+            var sr = actx.sampleRate, dur = 0.42, len = Math.floor(sr * dur), buf = actx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+            // paper: soft brown-ish noise with a swell, plus a few tiny crinkles, then the page "settling"
+            var last = 0;
+            for (var k = 0; k < len; k++) {
+                var t = k / len, w = Math.random() * 2 - 1;
+                last = (last + 0.09 * w) / 1.09;                       // darker, paper-like noise
+                var swell = Math.sin(Math.PI * Math.min(1, t / 0.75));  // rise and fall of the swish
+                var env = Math.pow(swell, 1.6) * (t < 0.75 ? 1 : Math.max(0, 1 - (t - 0.75) / 0.25));
+                var crinkle = 0;   // no crinkle clicks: they sounded harsh
+                d[k] = (last * 3.2 + crinkle) * env;
+            }
+            var src = actx.createBufferSource(); src.buffer = buf;
+            var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+            var now = actx.currentTime;
+            bp.frequency.setValueAtTime(500, now);
+            bp.frequency.exponentialRampToValueAtTime(1700, now + dur * 0.55);  // the swish sweeps up as the page lifts
+            bp.frequency.exponentialRampToValueAtTime(800, now + dur);
+            var hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 250;
+            var lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;   // take the hiss off the top
+            var g = actx.createGain(); g.gain.value = 0.16;   // soft: about a quarter of the old level
+            src.connect(bp); bp.connect(hp); hp.connect(lp); lp.connect(g); g.connect(actx.destination); src.start(now);
+            // soft landing of the page
+            var o = actx.createOscillator(), og = actx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(140, now + dur * 0.78); o.frequency.exponentialRampToValueAtTime(70, now + dur);
+            og.gain.setValueAtTime(0.0001, now); og.gain.setValueAtTime(0.0001, now + dur * 0.78);
+            og.gain.exponentialRampToValueAtTime(0.025, now + dur * 0.82); og.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.08);
+            o.connect(og); og.connect(actx.destination); o.start(now); o.stop(now + dur + 0.1);
+        } catch (e) {}
+    }
+    var sb = $('#soundBtn');
+    if (sb) { sb.textContent = muted ? '🔇' : '🔊'; sb.addEventListener('click', function () { muted = !muted; store.set('bk-mute', muted ? '1' : '0'); sb.textContent = muted ? '🔇' : '🔊'; if (!muted) flipSound(); }); }
+
+    var saveT;
+    function onPage(i) {
+        $('#pno').textContent = (i + 1) + ' / ' + B.total;
+        $('#bar').style.width = Math.round((i + 1) / B.total * 100) + '%';
+        $('#prev').disabled = i <= 0; $('#next').disabled = i >= B.total - (mode === 2 ? 2 : 1);
+        $$('#toc li').forEach(function (l) { l.classList.toggle('cur', +(l.dataset.li || -1) === i); });
+        var li = $('#toc li[data-li="' + i + '"]'); if (li) li.classList.add('seen');
+        history.replaceState(null, '', '#p=' + i);
+        bar.hidden = true; pop.hidden = true;
+        store.set(B.offlineKey + '-page', String(i));
+        try {
+            var seenArr = JSON.parse(store.get(B.offlineKey + '-seen') || '[]');
+            if (seenArr.indexOf(i) < 0) { seenArr.push(i); store.set(B.offlineKey + '-seen', JSON.stringify(seenArr)); }
+        } catch (e) {}
+    }
+    function go(n) { if (!pf) return; n = Math.max(0, Math.min(B.total - 1, n)); pf.flip(n); }
+    $('#prev').addEventListener('click', function () { pf && pf.flipPrev(); });
+    $('#next').addEventListener('click', function () { pf && pf.flipNext(); });
+    document.addEventListener('keydown', function (e) {
+        if (/input|textarea/i.test(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pf && pf.flipNext(); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pf && pf.flipPrev(); }
+        if (e.key === 'Escape') $('#toc').hidden = true;
+    });
+    ['touchstart', 'mousedown', 'pointerdown'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('.bk-mini-toc a')) e.stopPropagation(); }, true);
+    });
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); $('#toc').hidden = true;
+        var n = +a.dataset.go; if (pf) { pf.turnToPage(n); onPage(n); }
+    });
+    $('#tocBtn').addEventListener('click', function () { $('#toc').hidden = false; var c = $('#toc li.cur'); if (c) c.scrollIntoView({ block: 'center' }); });
+    $('#tocClose').addEventListener('click', function () { $('#toc').hidden = true; });
+    $('#toc').addEventListener('click', function (e) { if (e.target.id === 'toc') $('#toc').hidden = true; });
+    $('#modeBtn').addEventListener('click', function () {
+        store.set('bk-mode', mode === 2 ? '1' : '2');
+        location.hash = 'p=' + (pf ? pf.getCurrentPageIndex() : 0); location.reload();
+    });
+    // a text selection must never start a page turn
+    stage.addEventListener('touchstart', function (e) { var s = window.getSelection(); if ((s && !s.isCollapsed) || e.target.closest('button,a,pre,table,.bk-fig')) e.stopPropagation(); }, true);
+    stage.addEventListener('mousedown', function (e) { if (e.target.closest('button,a')) e.stopPropagation(); }, true);
+    var lastW = window.innerWidth, rT;
+    window.addEventListener('resize', function () {
+        clearTimeout(rT); rT = setTimeout(function () {
+            if (Math.abs(window.innerWidth - lastW) < 80 && pf) return;
+            location.hash = 'p=' + (pf ? pf.getCurrentPageIndex() : 0); location.reload();
+        }, 400);
+    });
+
+    function hint() {
+        if (store.get('bk-hint')) { $('#next').classList.add('bk-nudge'); return; }
+        $('#hint').hidden = false;
+        $('#hintOk').addEventListener('click', function () { $('#hint').hidden = true; store.set('bk-hint', '1'); $('#next').classList.add('bk-nudge'); });
+    }
+})();
+</script>
+</body>
+</html>
